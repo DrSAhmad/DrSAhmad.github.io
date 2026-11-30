@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mindful Interiors — AI Interior Designer</title>
+<title>DesignerApp — Complete Interior Design Solution</title>
 <meta name="description" content="Free AI interior designer: upload a photo of your room or house and get an honest audit, a makeover plan, a budget shopping list, layout ideas, lighting tricks and renter-friendly upgrades.">
 <style>
   :root{
@@ -153,7 +153,7 @@
 <header class="hero">
   <div class="wrap">
     <p class="brand">Mindful Designes</p>
-    <h1>Mindful Interiors — AI Interior Designer</h1>
+    <h1>DesignerApp — Complete Interior Design Solution</h1>
     <p>Upload a photo of your room or your house. Get an honest designer&rsquo;s audit, a makeover plan, a budget shopping list, layout ideas, lighting tricks and renter-friendly upgrades — written for your actual photo, not a generic list.</p>
     <span class="free">Free version — 10 designs a month</span>
   </div>
@@ -371,7 +371,7 @@
     <p class="sub">The same restyle, honest prices — checked against the paid apps&rsquo; own pricing in November 2026.</p>
     <div style="overflow-x:auto">
     <table class="shop">
-      <tr><th></th><th>Mindful Interiors</th><th>Interior AI</th><th>RoomGPT</th><th>Planner 5D</th></tr>
+      <tr><th></th><th>DesignerApp</th><th>Interior AI</th><th>RoomGPT</th><th>Planner 5D</th></tr>
       <tr><td><b>Price</b></td><td><b>Free forever</b></td><td>$49/mo (Pro) — no free tier</td><td>1 free credit, then ~$9 for 30 credits</td><td>Free plan; AI &amp; renders paid from $4.99/mo</td></tr>
       <tr><td><b>Sign-up / credits</b></td><td><b>Free account — 10 designs a month, no card required</b></td><td>Paid subscription</td><td>Credit packs</td><td>Account + paid Premium for AI</td></tr>
       <tr><td><b>Photo restyle</b></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes (paid)</td></tr>
@@ -388,7 +388,7 @@
   <footer>
     <p><b>An honest note.</b> Visualisations are AI images, not 3D Studio Max files. No video walkthroughs — images and written plans only. For old houses, get a structural check before major work. Prices are estimates from the AI and should be checked locally before you buy. Your API key and your photos stay on your device; only the photo you choose is sent to Google&rsquo;s Gemini when you run a design.</p>
     <p><b>Free forever.</b> A free account gives you 10 designs a month — no card required. The paid apps charge $13–$49 a month for the same restyle.</p>
-    <p>Mindful Interiors is a free tool from <a href="https://drsahmad.github.io/">Mindful Designes</a>.</p>
+    <p>DesignerApp is a free tool from <a href="https://drsahmad.github.io/">Mindful Designes</a>.</p>
   </footer>
 </div>
 
@@ -1050,7 +1050,7 @@ $("#copyBtn").addEventListener("click", function(){
 /* ---------- printable design brief ---------- */
 function buildPrintBrief(){
   var r = state.result;
-  var h = "<h1>Mindful Interiors — Design Brief</h1><p>" + esc(PROJECT_LABEL[state.project]) + " · " + esc(new Date().toLocaleDateString(undefined, { day:"numeric", month:"long", year:"numeric" })) + "</p>";
+  var h = "<h1>DesignerApp — Design Brief</h1><p>" + esc(PROJECT_LABEL[state.project]) + " · " + esc(new Date().toLocaleDateString(undefined, { day:"numeric", month:"long", year:"numeric" })) + "</p>";
   h += "<h2>Project</h2><p><b>Type:</b> " + esc(PROJECT_LABEL[state.project]) + "<br><b>Room:</b> " + esc(state.project === "exterior" ? "Exterior" : state.roomType) + "<br>";
   if (state.dimL && state.dimW){ h += "<b>Dimensions:</b> " + esc(state.dimL) + " × " + esc(state.dimW) + (state.dimH ? " × " + esc(state.dimH) : "") + " " + (state.dimUnit === "m" ? "metres" : "feet") + "<br>"; }
   if (state.tool === "makeover") h += "<b>Style:</b> " + esc(state.style) + "<br>";
@@ -1062,7 +1062,7 @@ function buildPrintBrief(){
     }).join("<br>") + "</p>";
   }
   h += "<h2>The plan</h2><div>" + plainFromResult().split("\n").map(function(l){ return "<p>" + esc(l) + "</p>"; }).join("") + "</div>";
-  h += "<p style=\"margin-top:16px;color:#5A6B64;font-size:12px\">Mindful Interiors — free tool from Mindful Designes. Visualisations are AI images, not 3D Studio Max files. Prices are estimates; check locally before buying. For old houses, get a structural check before major work.</p>";
+  h += "<p style=\"margin-top:16px;color:#5A6B64;font-size:12px\">DesignerApp — free tool from Mindful Designes. Visualisations are AI images, not 3D Studio Max files. Prices are estimates; check locally before buying. For old houses, get a structural check before major work.</p>";
   $("#printBrief").innerHTML = h;
 }
 $("#printBtn").addEventListener("click", function(){ buildPrintBrief(); window.print(); });
