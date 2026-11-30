@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindful Interiors — AI Interior Designer</title>
+<meta name="description" content="Free AI interior designer: upload a photo of your room or house and get an honest audit, a makeover plan, a budget shopping list, layout ideas, lighting tricks and renter-friendly upgrades.">
+<style>
+  :root{
+    --emerald:#0D5C46; --emerald-dark:#093D2F; --gold:#B98A1E; --gold-soft:#F3E9D2;
+    --ink:#1F2A26; --muted:#5A6B64; --bg:#FAF7F2; --card:#FFFFFF; --line:#E5DED2;
+    --red:#A33B2E; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px 48px}
+  header.hero{background:var(--emerald);color:#fff;padding:28px 0 24px}
+  header.hero .wrap{padding-bottom:0}
+  .brand{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#D9C58A;margin:0 0 6px}
+  h1{font-size:30px;line-height:1.15;margin:0 0 8px}
+  .hero p{margin:0;color:#E7F0EC;max-width:640px;font-size:16px}
+  .hero .free{ display:inline-block;margin-top:12px;background:var(--gold);color:#fff;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+  section{margin-top:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  h2{font-size:19px;margin:0 0 4px;color:var(--emerald-dark)}
+  h2 .stepnum{display:inline-block;background:var(--emerald);color:#fff;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;font-size:14px;margin-right:8px;vertical-align:2px}
+  .sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+  .grid{display:grid;gap:12px}
+  .grid.cols2{grid-template-columns:1fr 1fr}
+  .grid.cols3{grid-template-columns:1fr 1fr 1fr}
+  @media (max-width:640px){ .grid.cols2,.grid.cols3{grid-template-columns:1fr 1fr} }
+  @media (max-width:420px){ .grid.cols2,.grid.cols3{grid-template-columns:1fr} }
+  .pick{border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+  .pick:hover{border-color:var(--gold)}
+  .pick.sel{border-color:var(--gold);background:#FDF9EF;box-shadow:0 0 0 1px var(--gold)}
+  .pick:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .pick .badge{display:inline-block;background:var(--emerald);color:#fff;font-weight:700;font-size:12px;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;margin-right:6px}
+  .pick h3{margin:0 0 4px;font-size:16px}
+  .pick p{margin:0;font-size:13px;color:var(--muted)}
+  .pick .prompt{margin-top:8px;font-size:12.5px;color:#6B5B33;background:var(--gold-soft);border-radius:8px;padding:8px;font-style:italic}
+  .pick.sel .prompt{background:#F6ECD4}
+  label.lbl{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+  input[type=text],input[type=email],input[type=password],input[type=number],select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-block;border:0;border-radius:999px;padding:13px 24px;font:inherit;font-weight:700;cursor:pointer;text-align:center}
+  .btn-primary{background:var(--emerald);color:#fff}
+  .btn-primary:hover{background:var(--emerald-dark)}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-ghost{background:#fff;border:1.5px solid var(--emerald);color:var(--emerald)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn-sm{padding:8px 16px;font-size:14px}
+  .hint{font-size:13px;color:var(--muted)}
+  .keyrow{display:flex;gap:8px}
+  .keyrow input{flex:1}
+  .ok{color:var(--emerald);font-weight:700}
+  .err{color:var(--red);font-weight:600}
+  .authbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .authbar .who{font-weight:700}
+  .usage{display:inline-block;background:var(--gold-soft);border:1px solid var(--gold);color:#6B5B33;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+  .tabs{display:flex;gap:8px;margin-bottom:6px}
+  .tab{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px;font:inherit;font-weight:700;cursor:pointer;color:var(--muted)}
+  .tab.sel{border-color:var(--gold);background:var(--gold-soft);color:var(--emerald-dark)}
+  .field-err{color:var(--red);font-size:13px;margin:4px 0 0}
+  .field-err:empty{display:none}
+  .terms{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-size:14px}
+  .terms input{width:auto;margin-top:3px}
+  .google-btn{width:100%;background:#fff;border:1.5px solid var(--line);color:var(--ink);margin-top:10px}
+  .google-btn:hover{border-color:var(--gold)}
+  .auth-msg{font-size:14px;margin:10px 0 0}
+  .auth-msg.ok{color:var(--emerald)}
+  .auth-msg.err{color:var(--red)}
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  @media (max-width:520px){.tiers{grid-template-columns:1fr}}
+  .tier{border:1px solid var(--line);border-radius:10px;padding:12px}
+  .tier.pro{border-color:var(--gold);background:#FDF9EF}
+  .tier h4{margin:0 0 4px;font-size:15px}
+  .tier p{margin:0;font-size:13px;color:var(--muted)}
+  .tier .price{font-size:13px;font-weight:700;color:var(--emerald-dark)}
+  .pakz{border-left:5px solid var(--gold);background:#FDF9EF}
+  .pakz h2{margin-bottom:4px}
+  .pakz p{margin:0;font-size:15px}
+  .pakz a{color:var(--emerald);font-weight:700}
+  #drop{border:2px dashed var(--gold);border-radius:12px;padding:26px 16px;text-align:center;background:#FDF9EF;cursor:pointer}
+  #drop.drag{border-color:var(--emerald);background:#EAF3EE}
+  #drop input{display:none}
+  #preview{max-width:100%;border-radius:12px;margin-top:12px;display:none}
+  .hide{display:none !important}
+  .tool-extras{margin-top:12px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+  .chip.sel{border-color:var(--gold);background:var(--gold-soft);font-weight:700}
+  .budgetrow{display:flex;gap:10px}
+  .budgetrow input{flex:2}
+  .budgetrow select{flex:1}
+  .loading{padding:18px;text-align:center;color:var(--muted)}
+  .spinner{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--emerald);border-radius:50%;margin:0 auto 10px;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .result h3{color:var(--emerald-dark);margin:18px 0 8px;font-size:17px}
+  .result h3:first-child{margin-top:0}
+  .mistake,.arrange{border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:14px;margin:10px 0;background:#fff}
+  .mistake .rank{font-weight:800;color:var(--gold);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .mistake h4,.arrange h4{margin:4px 0 6px;font-size:16px}
+  .cost{font-weight:700;color:var(--emerald)}
+  table.shop{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+  table.shop th,table.shop td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  table.shop th{color:var(--emerald-dark);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  table.shop td.num,table.shop th.num{text-align:right;white-space:nowrap}
+  table.shop tr.total td{font-weight:800;border-top:2px solid var(--emerald)}
+  .swatches{display:flex;gap:12px;flex-wrap:wrap}
+  .swatch{flex:1;min-width:120px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .swatch .col{height:72px}
+  .swatch .meta{padding:10px;font-size:13px}
+  .swatch .meta b{display:block;font-size:14px}
+  .badge-rec{display:inline-block;background:var(--gold);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:6px;vertical-align:2px}
+  .proscons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  @media (max-width:520px){.proscons{grid-template-columns:1fr}}
+  .proscons h5{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  .proscons ul{margin:0;padding-left:18px;font-size:14px}
+  .ba{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#222;margin:12px 0}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .ba .after{clip-path:inset(0 0 0 50%)}
+  .ba .tag{position:absolute;top:10px;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px;z-index:3}
+  .ba .tag.b{left:10px}.ba .tag.a{right:10px}
+  .ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;z-index:2;transform:translateX(-50%);box-shadow:0 0 8px rgba(0,0,0,.4)}
+  .ba .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:var(--emerald);font-size:12px;font-weight:800;padding:7px 8px;border-radius:999px;box-shadow:0 1px 6px rgba(0,0,0,.35);white-space:nowrap}
+  .ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+  .visimg{max-width:100%;border-radius:12px;display:block;margin:12px 0}
+  .plain{background:#F7F3EA;border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font-size:14px}
+  .notice{background:#FDF3E7;border:1px solid #E8C98A;border-radius:10px;padding:12px 14px;font-size:14px;margin:12px 0}
+  .hist-item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer;background:#fff}
+  .hist-item:hover{border-color:var(--gold)}
+  .hist-item b{font-size:14px}
+  .hist-item span{color:var(--muted);font-size:13px}
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+  footer a{color:var(--emerald)}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  #printBrief{display:none}
+  @media print{
+    header.hero,.toolbar,#keyBox,#historySection,.btn,.no-print,.wrap,footer{display:none !important}
+    body{background:#fff}
+    #printBrief{display:block !important;color:#1F2A26;font-size:14px;line-height:1.55;padding:8px}
+    #printBrief h1{font-size:22px;color:#0D5C46;margin:0 0 4px}
+    #printBrief h2{font-size:16px;color:#0D5C46;margin:16px 0 6px;border-bottom:2px solid #B98A1E;padding-bottom:4px}
+    #printBrief table{width:100%;border-collapse:collapse;font-size:13px}
+    #printBrief th,#printBrief td{border-bottom:1px solid #ccc;padding:6px 4px;text-align:left}
+    #printBrief .sw{width:26px;height:26px;border-radius:4px;display:inline-block;vertical-align:middle;margin-right:6px;border:1px solid #ccc}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="brand">Mindful Designes</p>
+    <h1>Mindful Interiors — AI Interior Designer</h1>
+    <p>Upload a photo of your room or your house. Get an honest designer&rsquo;s audit, a makeover plan, a budget shopping list, layout ideas, lighting tricks and renter-friendly upgrades — written for your actual photo, not a generic list.</p>
+    <span class="free">Free version — 10 designs a month</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- ACCOUNT -->
+  <section id="authSection" class="card">
+    <h2>Your account</h2>
+    <p class="sub">Your account saves your designs. Your Gemini key powers the AI — it stays on your device.</p>
+    <div class="authbar">
+      <div id="authState"><span class="who">Browsing as a guest</span></div>
+      <div class="row" style="gap:8px">
+        <span class="usage" id="usagePill">1 free design as a guest</span>
+        <button class="btn btn-gold btn-sm" id="authOpenBtn" type="button">Sign up / Sign in</button>
+        <button class="btn btn-ghost btn-sm hide" id="signOutBtn" type="button">Sign out</button>
+      </div>
+    </div>
+    <div id="authPanel" class="hide" style="margin-top:16px">
+      <div class="tabs" role="tablist">
+        <button class="tab sel" id="tabSignup" type="button" role="tab">Sign up — it&rsquo;s free</button>
+        <button class="tab" id="tabSignin" type="button" role="tab">Sign in</button>
+      </div>
+      <form id="signupForm" class="authform" novalidate>
+        <label class="lbl" for="suName">Full name</label>
+        <input type="text" id="suName" placeholder="Your name" autocomplete="name">
+        <p class="field-err" id="suNameErr"></p>
+        <label class="lbl" for="suEmail">Email</label>
+        <input type="email" id="suEmail" placeholder="you@example.com" autocomplete="email">
+        <p class="field-err" id="suEmailErr"></p>
+        <label class="lbl" for="suPass">Password</label>
+        <input type="password" id="suPass" placeholder="At least 6 characters" autocomplete="new-password">
+        <p class="field-err" id="suPassErr"></p>
+        <label class="lbl" for="suPass2">Confirm password</label>
+        <input type="password" id="suPass2" placeholder="Type the password again" autocomplete="new-password">
+        <p class="field-err" id="suPass2Err"></p>
+        <label class="terms"><input type="checkbox" id="suTerms"> <span>I agree to use my own designs fairly.</span></label>
+        <p class="field-err" id="suTermsErr"></p>
+        <button class="btn btn-primary" id="signupBtn" type="submit" style="width:100%;margin-top:6px">Create my free account</button>
+        <p class="auth-msg" id="signupMsg"></p>
+      </form>
+      <form id="signinForm" class="authform hide" novalidate>
+        <label class="lbl" for="siEmail">Email</label>
+        <input type="email" id="siEmail" placeholder="you@example.com" autocomplete="email">
+        <p class="field-err" id="siEmailErr"></p>
+        <label class="lbl" for="siPass">Password</label>
+        <input type="password" id="siPass" placeholder="Your password" autocomplete="current-password">
+        <p class="field-err" id="siPassErr"></p>
+        <button class="btn btn-primary" id="signinBtn" type="submit" style="width:100%;margin-top:6px">Sign in</button>
+        <p class="auth-msg" id="signinMsg"></p>
+        <p style="margin:10px 0 0"><button class="btn btn-ghost btn-sm" id="forgotBtn" type="button">Forgot password?</button></p>
+        <p class="auth-msg" id="forgotMsg"></p>
+      </form>
+      <button class="btn google-btn" id="googleBtn" type="button">Continue with Google</button>
+      <p class="auth-msg" id="googleMsg"></p>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <h4>Free</h4>
+        <p class="price">Free — no card required</p>
+        <p>10 designs a month · all 6 tools · standard visualisations · designs saved on your device</p>
+      </div>
+      <div class="tier pro">
+        <h4>Pro — coming soon</h4>
+        <p>More designs each month, plus priority image generation. The free version stays free.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAKZAMEEN -->
+  <section class="card pakz">
+    <h2>Buying or selling a home?</h2>
+    <p>Browse verified DHA Islamabad listings on <a href="https://drsahmad.github.io/pakzameen-website/" target="_blank" rel="noopener">PakZameen</a> by Albadar Associates — call <a href="tel:+923329239355">+92 332 9239355</a>. Found a place you like? Paste its photo below and redesign it here before you buy.</p>
+  </section>
+
+  <!-- API KEY -->
+  <section id="keyBox" class="card">
+    <h2>Your free Gemini key</h2>
+    <p class="sub">This tool runs on Google&rsquo;s Gemini using <b>your own free key</b>. The key stays on your device only — it is never sent anywhere except Google&rsquo;s API when you press &ldquo;Design my room&rdquo;.</p>
+    <div class="keyrow">
+      <input type="password" id="apiKey" placeholder="Paste your Gemini API key here" autocomplete="off">
+      <button class="btn btn-gold btn-sm" id="saveKeyBtn" type="button">Save key</button>
+      <button class="btn btn-ghost btn-sm" id="clearKeyBtn" type="button">Clear</button>
+    </div>
+    <p class="hint" style="margin-top:10px">Get a free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> (sign in with Google, click &ldquo;Create API key&rdquo;). <span id="keyStatus"></span></p>
+  </section>
+
+  <!-- STEP 1 -->
+  <section class="card">
+    <h2><span class="stepnum">1</span>What are we designing?</h2>
+    <p class="sub">Pick the project type — it changes what the designer looks for.</p>
+    <div class="grid cols2" id="projectGrid">
+      <div class="pick sel" data-project="room" role="button" tabindex="0"><h3>Room Makeover</h3><p>One room, refreshed — furniture, colour, light and decor.</p></div>
+      <div class="pick" data-project="old" role="button" tabindex="0"><h3>Old House Redesign</h3><p>An older home with character. Structure first, then style.</p></div>
+      <div class="pick" data-project="new" role="button" tabindex="0"><h3>New House Interior</h3><p>A newly built home — a blank canvas, modern and efficient.</p></div>
+      <div class="pick" data-project="exterior" role="button" tabindex="0"><h3>New House Exterior &amp; Elevation</h3><p>Facade, entrance, windows, roofline and garden.</p></div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card">
+    <h2><span class="stepnum">2</span>Upload your photo</h2>
+    <p class="sub" id="uploadLabel">A clear photo of the room, taken from a corner so the whole room is visible. Good daylight helps.</p>
+    <div id="drop" tabindex="0" role="button" aria-label="Upload a photo">
+      <p style="margin:0;font-weight:700;color:var(--emerald-dark)">Tap to choose a photo, or drag one here</p>
+      <p class="hint" style="margin:6px 0 0">JPG or PNG. Your photo is sent to Google&rsquo;s Gemini only when you run a design — it is not uploaded anywhere else.</p>
+      <input type="file" id="fileInput" accept="image/*">
+    </div>
+    <img id="preview" alt="Your uploaded photo">
+    <p class="hint" id="photoName"></p>
+    <p class="hint" style="margin:14px 0 6px"><b>Or use a photo from a listing:</b> paste an image link — for example a PakZameen listing photo — and tap Load photo.</p>
+    <div class="keyrow">
+      <input type="text" id="photoUrl" placeholder="Paste an image URL (https://…jpg)" autocomplete="off">
+      <button class="btn btn-ghost btn-sm" id="loadUrlBtn" type="button">Load photo</button>
+    </div>
+    <p class="hint" id="urlMsg" style="margin-top:8px"></p>
+  </section>
+
+  <!-- ROOM DETAILS -->
+  <section class="card" id="roomDetails">
+    <h2>Room details <span class="hint" style="font-weight:400">(optional, but recommended)</span></h2>
+    <p class="sub">Real measurements make the layout and budget honest instead of guesses.</p>
+    <label class="lbl" for="roomTypeSelect">Room type</label>
+    <select id="roomTypeSelect">
+      <option>Living Room</option>
+      <option>Bedroom</option>
+      <option>Kitchen</option>
+      <option>Bathroom</option>
+      <option>Dining Room</option>
+      <option>Home Office</option>
+      <option>Drawing Room</option>
+      <option>Kids&rsquo; Room</option>
+    </select>
+    <label class="lbl">Room size</label>
+    <div class="budgetrow">
+      <input type="number" id="dimL" min="1" step="0.5" placeholder="Length">
+      <input type="number" id="dimW" min="1" step="0.5" placeholder="Width">
+      <input type="number" id="dimH" min="1" step="0.5" placeholder="Ceiling height">
+      <select id="dimUnit" aria-label="Units">
+        <option value="ft">Feet</option>
+        <option value="m">Metres</option>
+      </select>
+    </div>
+    <p class="hint" style="margin-top:8px">Leave blank if you do not know — the designer will use typical proportions and say so.</p>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card">
+    <h2><span class="stepnum">3</span>Choose your design tool</h2>
+    <p class="sub">Pick one. Each tool reads your photo and writes a plan for it.</p>
+    <div class="grid cols2" id="toolGrid">
+      <div class="pick" data-tool="audit" role="button" tabindex="0"><span class="badge">1</span><h3>The Brutally Honest Room Audit</h3><p>Three mistakes, ranked by impact, with fix costs.</p><p class="prompt">&ldquo;Act like an experienced interior designer visiting my home for the first time. Analyse this photo and tell me the 3 biggest design mistakes making my room look worse than it should. Rank them by impact and estimate what each would cost to fix.&rdquo;</p></div>
+      <div class="pick" data-tool="makeover" role="button" tabindex="0"><span class="badge">2</span><h3>The Jaw-Dropping Makeover</h3><p>A full redesign in your favourite style, before and after.</p><p class="prompt">&ldquo;Redesign this room in a [STYLE] aesthetic. Keep the walls, windows, flooring, and layout as close to the original as possible. Transform the furniture, lighting, colours, and decor. Generate a realistic before-and-after visualisation and explain your changes.&rdquo;</p>
+        <div class="tool-extras hide" id="styleExtras">
+          <label class="lbl" for="stylePicker">Style</label>
+          <div class="chips" id="stylePicker"></div>
+        </div>
+      </div>
+      <div class="pick" data-tool="budget" role="button" tabindex="0"><span class="badge">3</span><h3>The Broke-to-Beautiful Challenge</h3><p>A makeover that stays inside your budget, with a shopping list.</p><p class="prompt">&ldquo;My total makeover budget is [BUDGET]. Redesign this room without going over budget. Keep anything worth saving, replace only what makes the biggest difference, and create a shopping list with estimated prices and a running total.&rdquo;</p>
+        <div class="tool-extras hide" id="budgetExtras">
+          <label class="lbl" for="budgetInput">Your total budget</label>
+          <div class="budgetrow">
+            <input type="number" id="budgetInput" min="1" step="1" placeholder="e.g. 300">
+            <select id="currencySelect" aria-label="Currency">
+              <option value="USD">USD ($)</option>
+              <option value="PKR">PKR (Rs)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="pick" data-tool="layout" role="button" tabindex="0"><span class="badge">4</span><h3>The Secret Layout Upgrade</h3><p>Three new furniture arrangements, with the best one recommended.</p><p class="prompt">&ldquo;Show me 3 different furniture arrangements for this room that improve space, comfort, and functionality. Generate a visual for each layout, explain the pros and cons, and recommend the best arrangement for my lifestyle.&rdquo;</p></div>
+      <div class="pick" data-tool="lighting" role="button" tabindex="0"><span class="badge">5</span><h3>The Expensive-Looking Lighting Trick</h3><p>Three wall colours plus affordable lamps, bulbs and placement.</p><p class="prompt">&ldquo;Analyse the natural lighting in this photo. Show me 3 wall colours that would complement this room, then recommend affordable lamps, bulbs, and lighting placements to make the space feel warm, inviting, and professionally designed.&rdquo;</p></div>
+      <div class="pick" data-tool="renter" role="button" tabindex="0"><span class="badge">6</span><h3>The Renter-Friendly Transformation</h3><p>A new look with no drilling, no paint, no permanent changes.</p><p class="prompt">&ldquo;I rent this space and cannot drill, paint, or make permanent changes. Redesign this room using removable decor, affordable furniture, and renter-friendly upgrades. Generate a realistic visualisation showing how it could look.&rdquo;</p></div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="card">
+    <h2><span class="stepnum">4</span>Design my room</h2>
+    <p class="sub">The designer reads your photo and writes your plan. This usually takes 20–60 seconds.</p>
+    <button class="btn btn-primary" id="runBtn" type="button" style="width:100%;font-size:17px">Design my room</button>
+    <p class="hint" id="runHint" style="margin-top:10px"></p>
+  </section>
+
+  <!-- RESULT -->
+  <section id="resultSection" class="card hide">
+    <h2 id="resultTitle">Your design plan</h2>
+    <p class="sub" id="resultMeta"></p>
+    <div class="toolbar no-print">
+      <button class="btn btn-gold btn-sm" id="visBtn" type="button">Generate visualisation</button>
+      <button class="btn btn-ghost btn-sm" id="copyBtn" type="button">Copy plan</button>
+      <button class="btn btn-ghost btn-sm" id="printBtn" type="button">Print my design brief</button>
+    </div>
+    <div id="visArea"></div>
+    <div id="resultBody" class="result"></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="historySection" class="card hide">
+    <h2>Your past designs</h2>
+    <p class="sub">Saved on this device only. Tap one to open it again.</p>
+    <div id="historyList"></div>
+    <button class="btn btn-ghost btn-sm no-print" id="clearHistBtn" type="button">Clear history</button>
+  </section>
+
+  <!-- PAKZAMEEN — BUYERS -->
+  <section class="card pakz">
+    <h2>Just bought a plot or a house?</h2>
+    <p>Design it here first, then furnish it. And if you are still looking, browse verified DHA Islamabad listings on <a href="https://drsahmad.github.io/pakzameen-website/" target="_blank" rel="noopener">PakZameen</a> by Albadar Associates — call <a href="tel:+923329239355">+92 332 9239355</a>.</p>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="card">
+    <h2>Why this beats the paid apps</h2>
+    <p class="sub">The same restyle, honest prices — checked against the paid apps&rsquo; own pricing in November 2026.</p>
+    <div style="overflow-x:auto">
+    <table class="shop">
+      <tr><th></th><th>Mindful Interiors</th><th>Interior AI</th><th>RoomGPT</th><th>Planner 5D</th></tr>
+      <tr><td><b>Price</b></td><td><b>Free forever</b></td><td>$49/mo (Pro) — no free tier</td><td>1 free credit, then ~$9 for 30 credits</td><td>Free plan; AI &amp; renders paid from $4.99/mo</td></tr>
+      <tr><td><b>Sign-up / credits</b></td><td><b>Free account — 10 designs a month, no card required</b></td><td>Paid subscription</td><td>Credit packs</td><td>Account + paid Premium for AI</td></tr>
+      <tr><td><b>Photo restyle</b></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes (paid)</td></tr>
+      <tr><td><b>Budget cap + shopping list</b></td><td>Yes — hard cap, running total</td><td>No</td><td>No</td><td>No</td></tr>
+      <tr><td><b>Renter-friendly mode</b></td><td>Yes — no drill, no paint</td><td>No</td><td>No</td><td>No</td></tr>
+      <tr><td><b>Old-house structural-first</b></td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+      <tr><td><b>Honest ranked audit</b></td><td>Yes — 3 mistakes, fix costs</td><td>No</td><td>No</td><td>No</td></tr>
+      <tr><td><b>Lighting + real paint codes</b></td><td>Yes — Berger, Dulux, Nippon, Farrow &amp; Ball, Benjamin Moore</td><td>No</td><td>No</td><td>No</td></tr>
+    </table>
+    </div>
+    <p class="hint" style="margin-top:10px">Also on the market: Remodel AI $29/mo (3 free designs), REimagine Home $19/mo (5 free designs), Ludwig $20 pay-as-you-go (1 free design). None of them offers a hard budget cap, a renter mode, or old-house structural-first guidance either.</p>
+  </section>
+
+  <footer>
+    <p><b>An honest note.</b> Visualisations are AI images, not 3D Studio Max files. No video walkthroughs — images and written plans only. For old houses, get a structural check before major work. Prices are estimates from the AI and should be checked locally before you buy. Your API key and your photos stay on your device; only the photo you choose is sent to Google&rsquo;s Gemini when you run a design.</p>
+    <p><b>Free forever.</b> A free account gives you 10 designs a month — no card required. The paid apps charge $13–$49 a month for the same restyle.</p>
+    <p>Mindful Interiors is a free tool from <a href="https://drsahmad.github.io/">Mindful Designes</a>.</p>
+  </footer>
+</div>
+
+<div id="printBrief"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+"use strict";
+/* ---------- Firebase Auth (signup) ---------- */
+/* FIREBASE_CONFIG: the user's existing Firebase project "HIRE ME" (hire-me-58146).
+   This is public client config, already embedded in the live HIRE ME page.
+   To move Mindful Interiors to a dedicated Firebase project later, swap these
+   values for that project's config — this one block is the only place that changes. */
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCNmS-HAry2I130erq_kIr6rCzUEWZM6P8",
+  authDomain: "hire-me-58146.firebaseapp.com",
+  projectId: "hire-me-58146",
+  storageBucket: "hire-me-58146.firebasestorage.app",
+  messagingSenderId: "978697184190",
+  appId: "1:978697184190:web:a44f12ac44b594a93b4fef"
+};
+/* ---------- helpers ---------- */
+function $(s){ return document.querySelector(s); }
+function $all(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function money(n, cur){
+  var v = Number(n);
+  if (!isFinite(v)) return String(n == null ? "" : n);
+  if (cur === "PKR") return "Rs " + Math.round(v).toLocaleString("en-PK");
+  return "$" + (Math.round(v * 100) / 100).toLocaleString("en-US");
+}
+
+/* ---------- state ---------- */
+var LS_KEY = "mi_api_key", LS_HIST_BASE = "mi_history_v1";
+function histKey(){ return LS_HIST_BASE + "_" + (currentUser ? currentUser.uid : "guest"); }
+var state = {
+  project: "room", photo: null, photoName: "", tool: null,
+  style: "Modern", budget: "", currency: "USD",
+  roomType: "Living Room", dimL: "", dimW: "", dimH: "", dimUnit: "ft",
+  result: null, resultPlain: "", aiImage: null, imagePrompt: "", imageTried: false
+};
+var STYLES = ["Modern","Scandinavian","Japandi","Wabi-Sabi","Minimalist","Mid-Century Modern","Industrial","Bohemian","Traditional","Luxury","Art Deco","Farmhouse","Coastal","Mediterranean","Moroccan","Islamic Contemporary","Pakistani Contemporary","Biophilic","Rustic","Bauhaus","Victorian"];
+var PROJECT_LABEL = { room:"Room Makeover", old:"Old House Redesign", new:"New House Interior", exterior:"New House Exterior & Elevation" };
+var TOOL_TITLE = {
+  audit:"The Brutally Honest Room Audit",
+  makeover:"The Jaw-Dropping Makeover",
+  budget:"The Broke-to-Beautiful Challenge",
+  layout:"The Secret Layout Upgrade",
+  lighting:"The Expensive-Looking Lighting Trick",
+  renter:"The Renter-Friendly Transformation"
+};
+
+/* ---------- API key ---------- */
+function loadKey(){
+  try { var k = localStorage.getItem(LS_KEY) || ""; $("#apiKey").value = k; updateKeyStatus(); } catch(e){}
+}
+function updateKeyStatus(){
+  var k = $("#apiKey").value.trim();
+  $("#keyStatus").innerHTML = k ? '<span class="ok">Key saved on this device.</span>' : '<span class="err">No key saved yet — add one above to run a design.</span>';
+}
+$("#saveKeyBtn").addEventListener("click", function(){
+  var k = $("#apiKey").value.trim();
+  if (!k){ $("#keyStatus").innerHTML = '<span class="err">Paste a key first.</span>'; return; }
+  try { localStorage.setItem(LS_KEY, k); } catch(e){}
+  updateKeyStatus();
+});
+$("#clearKeyBtn").addEventListener("click", function(){
+  try { localStorage.removeItem(LS_KEY); } catch(e){}
+  $("#apiKey").value = ""; updateKeyStatus();
+});
+
+/* ---------- project type ---------- */
+$("#projectGrid").addEventListener("click", function(e){
+  var b = e.target.closest("[data-project]"); if (!b) return;
+  $all("#projectGrid .pick").forEach(function(x){ x.classList.remove("sel"); });
+  b.classList.add("sel");
+  state.project = b.getAttribute("data-project");
+  $("#uploadLabel").textContent = state.project === "exterior"
+    ? "A clear photo of the house exterior, taken straight on so the whole facade, entrance and garden are visible. Good daylight helps."
+    : "A clear photo of the room, taken from a corner so the whole room is visible. Good daylight helps.";
+  $("#runBtn").textContent = state.project === "exterior" ? "Design my house" : "Design my room";
+  var rd = $("#roomDetails"); if (rd) rd.classList.toggle("hide", state.project === "exterior");
+});
+
+/* ---------- room details ---------- */
+$("#roomTypeSelect").addEventListener("change", function(){ state.roomType = $("#roomTypeSelect").value; });
+["dimL","dimW","dimH"].forEach(function(id){
+  $("#" + id).addEventListener("input", function(){ state[id] = $("#" + id).value; });
+});
+$("#dimUnit").addEventListener("change", function(){ state.dimUnit = $("#dimUnit").value; });
+function dimsText(){
+  if (state.dimL && state.dimW){
+    var u = state.dimUnit === "m" ? "metres" : "feet";
+    var h = state.dimH ? ", ceiling height " + state.dimH + " " + u : "";
+    return "Room: " + state.roomType + ". Dimensions: " + state.dimL + " × " + state.dimW + " " + u + h + ". ";
+  }
+  return "Room: " + state.roomType + ". No dimensions were given, so use typical proportions for this room type and say so. ";
+}
+
+/* ---------- photo upload ---------- */
+var drop = $("#drop"), fileInput = $("#fileInput");
+drop.addEventListener("click", function(){ fileInput.click(); });
+drop.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); fileInput.click(); } });
+["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("drag"); }); });
+["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("drag"); }); });
+drop.addEventListener("drop", function(e){ var f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) readPhoto(f); });
+fileInput.addEventListener("change", function(){ if (fileInput.files[0]) readPhoto(fileInput.files[0]); });
+
+function readPhoto(file){
+  if (!file.type || file.type.indexOf("image/") !== 0){ alert("Please choose an image file (JPG or PNG)."); return; }
+  var r = new FileReader();
+  r.onload = function(){
+    state.photo = r.result; state.photoName = file.name || "photo";
+    var pv = $("#preview"); pv.src = state.photo; pv.style.display = "block";
+    $("#photoName").textContent = state.photoName;
+  };
+  r.readAsDataURL(file);
+}
+function resizeImage(dataUrl, maxDim){
+  return new Promise(function(resolve, reject){
+    var img = new Image();
+    img.onload = function(){
+      var w = img.naturalWidth, h = img.naturalHeight, scale = Math.min(1, maxDim / Math.max(w, h));
+      var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+      var c = document.createElement("canvas"); c.width = cw; c.height = ch;
+      c.getContext("2d").drawImage(img, 0, 0, cw, ch);
+      resolve(c.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = function(){ reject(new Error("Could not read that photo.")); };
+    img.src = dataUrl;
+  });
+}
+function dataUrlParts(dataUrl){
+  var parts = dataUrl.split(",");
+  var m = parts[0].match(/:(.*?);/);
+  return { mime: m ? m[1] : "image/jpeg", b64: parts[1] || "" };
+}
+
+/* ---------- photo from a pasted image URL (e.g. a PakZameen listing photo) ---------- */
+function loadPhotoFromUrl(){
+  var url = $("#photoUrl").value.trim();
+  var msg = $("#urlMsg");
+  if (!url){ msg.innerHTML = '<span class="err">Paste an image link first.</span>'; return; }
+  if (!/^https?:\/\//i.test(url)){ msg.innerHTML = '<span class="err">That link doesn&rsquo;t look like a web address — it should start with https://</span>'; return; }
+  msg.textContent = "Loading photo…";
+  var img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = function(){
+    try {
+      var maxDim = 1024;
+      var w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h) throw new Error("empty image");
+      var scale = Math.min(1, maxDim / Math.max(w, h));
+      var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+      var c = document.createElement("canvas"); c.width = cw; c.height = ch;
+      c.getContext("2d").drawImage(img, 0, 0, cw, ch);
+      state.photo = c.toDataURL("image/jpeg", 0.85);
+      state.photoName = "photo from link";
+      var pv = $("#preview"); pv.src = state.photo; pv.style.display = "block";
+      $("#photoName").textContent = "Photo loaded from link";
+      msg.innerHTML = '<span class="ok">Photo loaded — ready for step 3.</span>';
+    } catch(e){
+      msg.innerHTML = '<span class="err">That photo could not be read. Try uploading the file instead.</span>';
+    }
+  };
+  img.onerror = function(){
+    msg.innerHTML = '<span class="err">Couldn&rsquo;t load that link — the host may block it, or the link may not be an image. Try uploading the file instead.</span>';
+  };
+  img.src = url;
+}
+$("#loadUrlBtn").addEventListener("click", loadPhotoFromUrl);
+$("#photoUrl").addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ e.preventDefault(); loadPhotoFromUrl(); }
+});
+
+/* keyboard: Enter/Space activates a focused pick card */
+function pickKeys(grid){
+  grid.addEventListener("keydown", function(e){
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var p = e.target.closest(".pick");
+    if (!p || e.target !== p) return;
+    e.preventDefault(); p.click();
+  });
+}
+pickKeys($("#projectGrid")); pickKeys($("#toolGrid"));
+
+/* ---------- tool selection ---------- */
+var stylePicker = $("#stylePicker");
+STYLES.forEach(function(s){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip" + (s === state.style ? " sel" : ""); b.textContent = s;
+  b.addEventListener("click", function(e){
+    e.stopPropagation();
+    state.style = s;
+    $all("#stylePicker .chip").forEach(function(x){ x.classList.remove("sel"); });
+    b.classList.add("sel");
+  });
+  stylePicker.appendChild(b);
+});
+$("#toolGrid").addEventListener("click", function(e){
+  var b = e.target.closest("[data-tool]"); if (!b) return;
+  $all("#toolGrid .pick").forEach(function(x){ x.classList.remove("sel"); });
+  b.classList.add("sel");
+  state.tool = b.getAttribute("data-tool");
+  $("#styleExtras").classList.toggle("hide", state.tool !== "makeover");
+  $("#budgetExtras").classList.toggle("hide", state.tool !== "budget");
+});
+$("#budgetInput").addEventListener("input", function(){ state.budget = $("#budgetInput").value; });
+$("#currencySelect").addEventListener("change", function(){ state.currency = $("#currencySelect").value; });
+
+/* ---------- prompts ---------- */
+function projectContext(){
+  if (state.project === "old") return "This is an OLD house. Check structure first: look for damp, cracks, old wiring and damaged plaster. Preserve the house's character. Budget structural repairs before decoration. Do not suggest knocking down walls or replacing original features unless they are unsafe.";
+  if (state.project === "new") return "This is a NEWLY BUILT house. It is a blank canvas with modern systems. Suggest energy-efficient choices, a cohesive modern look, and finishes that will last.";
+  if (state.project === "exterior") return "This is the EXTERIOR of a house. Focus on the facade, materials, windows, entrance, roofline, landscaping and colour palette. This is an elevation redesign, not an interior one.";
+  return "This is a single room makeover.";
+}
+function roomWord(){ return state.project === "exterior" ? "house exterior" : "room"; }
+
+function buildPrompt(){
+  var ctx = projectContext(), cur = state.currency, rw = roomWord();
+  var base = "You are an experienced interior designer and architect. " + ctx + " " +
+    (state.project === "exterior" ? "" : dimsText()) +
+    " Look carefully at the photo. Be specific to what you can actually see in this photo — do not invent rooms, windows or features that are not visible. Use plain, warm English. Do not hype anything." +
+    " Also give a phased plan: Phase 1 (do now), Phase 2 (next), Phase 3 (later) — each a short list of steps in the right order.";
+  var p = { text: "", shape: "" };
+  if (state.tool === "audit"){
+    p.shape = '{"mistakes":[{"rank":1,"title":"","whatsWrong":"","fix":"","estimatedCost":""}],"phases":{"phase1":[""],"phase2":[""],"phase3":[""]}}';
+    p.text = base + " Act like an experienced interior designer visiting this home for the first time. Tell me the 3 biggest design mistakes making this " + rw +
+      " look worse than it should. Rank them by impact (1 = biggest impact). For each mistake give: a short title, what is wrong, the fix, and an estimated cost to fix in " + cur +
+      ". Keep costs realistic and honest — give a range if you are unsure. Respond with JSON only, exactly in this shape: " + p.shape;
+  } else if (state.tool === "makeover"){
+    p.shape = '{"summary":"","changes":[{"area":"","change":""}],"phases":{"phase1":[""],"phase2":[""],"phase3":[""]}}';
+    p.text = base + " Redesign this " + rw + " in a " + state.style + " aesthetic. Keep the walls, windows, flooring and layout as close to the original as possible. Transform the furniture, lighting, colours and decor. " +
+      (state.project === "exterior" ? "For the exterior, redesign the facade material, colours, windows, entrance and landscaping in that style." : "") +
+      " Give a one-paragraph summary, then a list of changes grouped by area (for example furniture, lighting, colour, decor). Respond with JSON only, exactly in this shape: " + p.shape;
+  } else if (state.tool === "budget"){
+    var b = state.budget || "300";
+    p.shape = '{"keep":[""],"replace":[""],"shoppingList":[{"item":"","price":0}],"total":0,"notes":"","phases":{"phase1":[""],"phase2":[""],"phase3":[""]}}';
+    p.text = base + " My total makeover budget is " + b + " " + cur + ". Redesign this " + rw + " without going over budget. Use the room dimensions to work out realistic quantities for paint, flooring and curtains. Keep anything worth saving, replace only what makes the biggest difference, and create a shopping list with estimated prices in " + cur +
+      " and a running total. The prices in the shopping list must add up to no more than " + b + " " + cur + ". Respond with JSON only, exactly in this shape: " + p.shape;
+  } else if (state.tool === "layout"){
+    p.shape = '{"arrangements":[{"name":"","description":"","pros":[""],"cons":[""],"recommended":false}],"phases":{"phase1":[""],"phase2":[""],"phase3":[""]}}';
+    p.text = base + (state.project === "exterior"
+      ? " Show me 3 different front-of-house arrangements (entrance, driveway, porch and garden zones) that improve space, comfort and functionality."
+      : " Show me 3 different furniture arrangements for this room that improve space, comfort and functionality.") +
+      " For each arrangement give: a name, a short description of where the main pieces go, 2-3 pros, 2-3 cons, and mark exactly one arrangement as recommended (the best for everyday living). State real measurements in each arrangement: walkway clearances about 75–90 cm (30–36 in), sofa to coffee table about 35–45 cm (14–18 in), and TV viewing distance about 1.5–2.5 times the screen diagonal. Size the furniture to the room dimensions given. Respond with JSON only, exactly in this shape: " + p.shape;
+  } else if (state.tool === "lighting"){
+    p.shape = '{"wallColors":[{"name":"","brand":"","code":"","hex":"","why":""}],"lighting":[{"item":"","type":"","placement":"","estimatedPrice":""}],"phases":{"phase1":[""],"phase2":[""],"phase3":[""]}}';
+    p.text = base + " Analyse the natural lighting in this photo. Recommend exactly 3 wall colours that would complement this " + rw +
+      ", each with a name, a real paint brand and code, a hex code and one line on why it works here. Use real brands — Pakistani brands (Berger, Dulux, Nippon Paint Pakistan) and international brands (Farrow & Ball, Benjamin Moore) — and use at least one Pakistani brand. Then recommend affordable lamps, bulbs and lighting placements to make the space feel warm, inviting and professionally designed, each with an estimated price in " + cur + ". Respond with JSON only, exactly in this shape: " + p.shape;
+  } else if (state.tool === "renter"){
+    p.shape = '{"changes":[{"area":"","change":""}],"notes":"","phases":{"phase1":[""],"phase2":[""],"phase3":[""]}}';
+    p.text = base + " I rent this space and cannot drill, paint, or make permanent changes. Redesign this " + rw +
+      " using removable decor, affordable furniture and renter-friendly upgrades only. Nothing that drills, paints, glues permanently or damages the property. Give the changes grouped by area, plus a short notes line with the most important renter tip. Respond with JSON only, exactly in this shape: " + p.shape;
+  }
+  return p;
+}
+function buildImagePrompt(){
+  var r = state.result, rw = roomWord();
+  function changesText(){
+    if (!r) return "";
+    if (r.changes) return r.changes.map(function(c){ return c.area + ": " + c.change; }).join("; ");
+    if (r.mistakes) return "Fixes applied: " + r.mistakes.map(function(m){ return m.fix; }).join("; ");
+    if (r.shoppingList) return "Using these items: " + r.shoppingList.map(function(i){ return i.item; }).join(", ");
+    if (r.wallColors) return "Walls in " + r.wallColors.map(function(c){ return c.name + " (" + c.hex + ")"; }).join(", ") + " with warm professional lighting.";
+    if (r.arrangements){ var rec = r.arrangements.filter(function(a){ return a.recommended; })[0] || r.arrangements[0]; return "Arranged as: " + rec.name + " — " + rec.description; }
+    return "";
+  }
+  var keep = "Photorealistic redesign of this exact " + rw + " from the photo. Keep the walls, windows, flooring and overall layout exactly as in the photo. ";
+  var styleBit = state.tool === "makeover" ? "Style: " + state.style + ". " : "";
+  var detail = changesText();
+  if (state.project === "exterior") return "Photorealistic redesign of this exact house exterior from the photo. Keep the same structure, roofline and plot. " + styleBit + detail + " Realistic daylight, professional architectural photography.";
+  return keep + styleBit + detail + " Realistic, well-lit, professional interior photography. No text or watermark in the image.";
+}
+
+/* ---------- Gemini calls ---------- */
+function geminiUrl(model, key){
+  return "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key);
+}
+function geminiError(status, bodyText){
+  if (status === 429) return "Image quota used up for today — your written plan below is complete; try the image again tomorrow.";
+  if (status === 400 || status === 403) return "Google did not accept the key (error " + status + "). Check the key in the box at the top — it must be a Gemini API key from Google AI Studio.";
+  if (status === 404) return "That Gemini model was not found (error 404).";
+  return "Google returned error " + status + ". " + (bodyText || "").slice(0, 200);
+}
+function extractText(data){
+  try {
+    var cands = data.candidates || [];
+    if (!cands.length) return "";
+    var parts = cands[0].content && cands[0].content.parts || [];
+    return parts.map(function(p){ return p.text || ""; }).join("");
+  } catch(e){ return ""; }
+}
+function extractImage(data){
+  try {
+    var cands = data.candidates || [];
+    for (var i = 0; i < cands.length; i++){
+      var parts = (cands[i].content && cands[i].content.parts) || [];
+      for (var j = 0; j < parts.length; j++){
+        var d = parts[j].inlineData || parts[j].inline_data;
+        if (d && d.data) return "data:" + (d.mimeType || d.mime_type || "image/png") + ";base64," + d.data;
+      }
+    }
+  } catch(e){}
+  return null;
+}
+function callGeminiText(key, model, parts){
+  return fetch(geminiUrl(model, key), {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contents: [{ parts: parts }] })
+  }).then(function(res){
+    if (!res.ok) return res.text().then(function(t){ throw new Error(geminiError(res.status, t)); });
+    return res.json();
+  });
+}
+function callGeminiImage(key, model, parts){
+  return fetch(geminiUrl(model, key), {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: parts }],
+      generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: "4:3" } }
+    })
+  }).then(function(res){
+    if (!res.ok) return res.text().then(function(t){ throw { status: res.status, msg: geminiError(res.status, t) }; });
+    return res.json();
+  });
+}
+function parseJsonLoose(text){
+  var t = String(text || "").trim();
+  t = t.replace(/^```(?:json)?/i, "").replace(/```$/,"").trim();
+  var start = t.indexOf("{"), end = t.lastIndexOf("}");
+  if (start >= 0 && end > start){ t = t.slice(start, end + 1); }
+  return JSON.parse(t);
+}
+
+/* ---------- run analysis ---------- */
+$("#runBtn").addEventListener("click", function(){
+  var key = $("#apiKey").value.trim();
+  var hint = $("#runHint");
+  if (!key){ hint.innerHTML = '<span class="err">Add your free Gemini key at the top first.</span>'; $("#apiKey").focus(); return; }
+  if (!state.photo){ hint.innerHTML = '<span class="err">Upload a photo first (step 2).</span>'; return; }
+  if (!state.tool){ hint.innerHTML = '<span class="err">Choose one of the six design tools (step 3).</span>'; return; }
+  if (state.tool === "budget" && (!state.budget || Number(state.budget) <= 0)){
+    hint.innerHTML = '<span class="err">Enter your budget for the Broke-to-Beautiful Challenge.</span>'; $("#budgetInput").focus(); return;
+  }
+  if (remainingDesigns() <= 0){
+    if (currentUser){
+      hint.innerHTML = '<span class="err">You&rsquo;ve used your 10 free designs for this month — Pro is coming soon.</span>';
+    } else {
+      hint.innerHTML = '<span class="err">Your free guest design is used up — sign up free to get 10 designs a month.</span>';
+      $("#authPanel").classList.remove("hide");
+      showAuthTab("signup");
+      $("#authSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    return;
+  }
+  hint.textContent = "";
+  var btn = $("#runBtn"); btn.disabled = true; btn.textContent = "Designing…";
+  var body = $("#resultBody"), section = $("#resultSection");
+  section.classList.remove("hide");
+  $("#visArea").innerHTML = "";
+  body.innerHTML = '<div class="loading"><div class="spinner"></div>Reading your photo and writing your plan…</div>';
+  state.aiImage = null; state.imageTried = false; state.imagePrompt = "";
+  $("#resultTitle").textContent = TOOL_TITLE[state.tool];
+  $("#resultMeta").textContent = PROJECT_LABEL[state.project] + " · " + (state.tool === "makeover" ? state.style + " style" : state.tool === "budget" ? "Budget " + money(state.budget, state.currency) : "");
+
+  resizeImage(state.photo, 1024).then(function(small){
+    var parts = dataUrlParts(small);
+    var p = buildPrompt();
+    return callGeminiText(key, "gemini-3.5-flash", [
+      { inlineData: { mimeType: parts.mime, data: parts.b64 } },
+      { text: p.text }
+    ]);
+  }).then(function(data){
+    var text = extractText(data);
+    if (!text) throw new Error("Gemini returned an empty answer. Please try again.");
+    state.resultPlain = text;
+    var parsed = null;
+    try { parsed = parseJsonLoose(text); } catch(e){ parsed = null; }
+    state.result = parsed;
+    state.imagePrompt = buildImagePrompt();
+    renderResult();
+    bumpUsage();
+    saveHistory();
+    body.scrollIntoView({ behavior: "smooth", block: "start" });
+  }).catch(function(err){
+    body.innerHTML = '<div class="notice"><b>Something went wrong.</b><br>' + esc(err && err.message ? err.message : err) + '</div>';
+  }).then(function(){
+    btn.disabled = false; btn.textContent = state.project === "exterior" ? "Design my house" : "Design my room";
+  });
+});
+
+/* ---------- render results ---------- */
+function plainFromResult(){
+  var r = state.result;
+  if (!r) return state.resultPlain;
+  var lines = [];
+  if (r.summary) lines.push(r.summary);
+  if (r.mistakes) r.mistakes.forEach(function(m){
+    lines.push((m.rank ? "#" + m.rank + " " : "") + (m.title || "") + " — " + (m.whatsWrong || "") + " Fix: " + (m.fix || "") + " (" + (m.estimatedCost || "") + ")");
+  });
+  if (r.changes) r.changes.forEach(function(c){ lines.push((c.area || "") + ": " + (c.change || "")); });
+  if (r.keep) lines.push("Keep: " + r.keep.join(", "));
+  if (r.replace) lines.push("Replace: " + r.replace.join(", "));
+  if (r.shoppingList){
+    var run = 0;
+    r.shoppingList.forEach(function(i){ run += Number(i.price) || 0; lines.push("- " + i.item + " — " + money(i.price, state.currency) + " (running total " + money(run, state.currency) + ")"); });
+    lines.push("Total: " + money(r.total != null ? r.total : run, state.currency));
+  }
+  if (r.notes) lines.push("Note: " + r.notes);
+  if (r.arrangements) r.arrangements.forEach(function(a){
+    lines.push((a.recommended ? "[RECOMMENDED] " : "") + a.name + " — " + (a.description || "") + " Pros: " + (a.pros || []).join("; ") + " Cons: " + (a.cons || []).join("; "));
+  });
+  if (r.wallColors) r.wallColors.forEach(function(c){ lines.push("Wall colour: " + c.name + " (" + c.hex + ") — " + (c.why || "")); });
+  if (r.lighting) r.lighting.forEach(function(l){ lines.push("Lighting: " + l.item + " (" + (l.type || "") + ") — " + (l.placement || "") + " — " + (l.estimatedPrice || "")); });
+  if (r.phases){
+    [["phase1","Phase 1 — do now: "],["phase2","Phase 2 — next: "],["phase3","Phase 3 — later: "]].forEach(function(pair){
+      if (r.phases[pair[0]] && r.phases[pair[0]].length) lines.push(pair[1] + r.phases[pair[0]].join("; "));
+    });
+  }
+  return lines.join("\n");
+}
+function listHtml(items){
+  return "<ul>" + (items || []).map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+}
+function phasesHtml(r){
+  if (!r.phases) return "";
+  var labels = [["phase1","Phase 1 — Do now"],["phase2","Phase 2 — Next"],["phase3","Phase 3 — Later"]];
+  var h = "", any = false;
+  labels.forEach(function(pair){
+    var items = r.phases[pair[0]];
+    if (items && items.length){ any = true; h += "<p><b>" + pair[1] + ":</b></p>" + listHtml(items); }
+  });
+  return any ? "<h3>Your phased plan</h3>" + h : "";
+}
+function styleOptions(sel){
+  return STYLES.map(function(s){ return '<option value="' + esc(s) + '"' + (s === sel ? " selected" : "") + ">" + esc(s) + "</option>"; }).join("");
+}
+function renderResult(){
+  var body = $("#resultBody"), r = state.result;
+  if (!r){
+    body.innerHTML = '<h3>Your plan</h3><div class="plain">' + esc(state.resultPlain) + '</div>' +
+      '<p class="hint" style="margin-top:10px">The designer answered in plain text this time, so the plan is shown as written. You can still generate a visualisation below.</p>';
+    return;
+  }
+  var h = "";
+  if (state.tool === "audit" && r.mistakes){
+    h += "<h3>The 3 biggest mistakes — ranked by impact</h3>";
+    r.mistakes.forEach(function(m){
+      h += '<div class="mistake"><span class="rank">Mistake ' + esc(m.rank || "") + '</span><h4>' + esc(m.title) + '</h4>' +
+        "<p><b>What&rsquo;s wrong:</b> " + esc(m.whatsWrong) + "</p>" +
+        "<p><b>The fix:</b> " + esc(m.fix) + "</p>" +
+        '<p>Estimated cost to fix: <span class="cost">' + esc(m.estimatedCost) + "</span></p></div>";
+    });
+  } else if (state.tool === "makeover"){
+    if (r.summary) h += "<h3>The vision</h3><p>" + esc(r.summary) + "</p>";
+    if (r.changes){
+      h += "<h3>What changes</h3>";
+      r.changes.forEach(function(c){ h += "<p><b>" + esc(c.area) + ":</b> " + esc(c.change) + "</p>"; });
+    }
+    h += '<p class="hint">Use &ldquo;Generate visualisation&rdquo; above to see the before-and-after.</p>';
+    h += '<h3>Compare two styles side by side</h3><p class="hint">Pick two styles and generate both visualisations to compare them.</p>' +
+      '<div class="row"><label>Variant A <select id="varA">' + styleOptions(state.style) + '</select></label>' +
+      '<label>Variant B <select id="varB">' + styleOptions(state.style === "Scandinavian" ? "Modern" : "Scandinavian") + '</select></label></div>' +
+      '<div class="toolbar"><button class="btn btn-gold btn-sm no-print" type="button" id="varBtn">Generate both visualisations</button></div>' +
+      '<div id="variantArea"></div>';
+  } else if (state.tool === "budget"){
+    if (r.keep && r.keep.length) h += "<h3>Keep these</h3>" + listHtml(r.keep);
+    if (r.replace && r.replace.length) h += "<h3>Replace these</h3>" + listHtml(r.replace);
+    if (r.shoppingList){
+      var run = 0;
+      h += "<h3>Shopping list</h3><table class=\"shop\"><tr><th>Item</th><th class=\"num\">Price</th><th class=\"num\">Running total</th></tr>";
+      r.shoppingList.forEach(function(i){
+        run += Number(i.price) || 0;
+        h += "<tr><td>" + esc(i.item) + "</td><td class=\"num\">" + esc(money(i.price, state.currency)) + "</td><td class=\"num\">" + esc(money(run, state.currency)) + "</td></tr>";
+      });
+      var tot = r.total != null ? r.total : run;
+      h += '<tr class="total"><td>Total</td><td></td><td class="num">' + esc(money(tot, state.currency)) + "</td></tr></table>";
+      var b = Number(state.budget);
+      if (isFinite(b) && tot <= b) h += '<p class="ok">Inside your budget of ' + esc(money(b, state.currency)) + ' — ' + esc(money(b - tot, state.currency)) + ' left over.</p>';
+      else if (isFinite(b)) h += '<p class="err">This total is over your budget of ' + esc(money(b, state.currency)) + ' — trim the lowest-impact item first.</p>';
+    }
+    if (r.notes) h += "<p><b>Note:</b> " + esc(r.notes) + "</p>";
+  } else if (state.tool === "layout" && r.arrangements){
+    h += "<h3>Three arrangements</h3>";
+    r.arrangements.forEach(function(a, idx){
+      h += '<div class="arrange"><h4>' + esc(a.name) + (a.recommended ? '<span class="badge-rec">Recommended</span>' : "") + "</h4>" +
+        "<p>" + esc(a.description) + "</p><div class=\"proscons\"><div><h5>Pros</h5>" + listHtml(a.pros) + "</div><div><h5>Cons</h5>" + listHtml(a.cons) + "</div></div>" +
+        '<button class="btn btn-ghost btn-sm no-print" type="button" data-vis-layout="' + idx + '">Visualise this layout</button></div>';
+    });
+  } else if (state.tool === "lighting"){
+    if (r.wallColors){
+      h += "<h3>Three wall colours for this room</h3><div class=\"swatches\">";
+      r.wallColors.forEach(function(c){
+        h += '<div class="swatch"><div class="col" style="background:' + esc(c.hex) + '"></div><div class="meta"><b>' + esc(c.name) + '</b>' + (c.brand ? esc(c.brand) + (c.code ? " · " + esc(c.code) : "") : "") + "<br>" + esc(c.hex) + "<br>" + esc(c.why) + "</div></div>";
+      });
+      h += "</div>";
+    }
+    if (r.lighting){
+      h += "<h3>Lamps, bulbs and placement</h3><table class=\"shop\"><tr><th>Item</th><th>Type</th><th>Placement</th><th class=\"num\">Est. price</th></tr>";
+      r.lighting.forEach(function(l){
+        h += "<tr><td>" + esc(l.item) + "</td><td>" + esc(l.type) + "</td><td>" + esc(l.placement) + "</td><td class=\"num\">" + esc(l.estimatedPrice) + "</td></tr>";
+      });
+      h += "</table>";
+    }
+  } else if (state.tool === "renter"){
+    if (r.changes){
+      h += "<h3>Removable-only plan</h3>";
+      r.changes.forEach(function(c){ h += "<p><b>" + esc(c.area) + ":</b> " + esc(c.change) + "</p>"; });
+    }
+    if (r.notes) h += "<p><b>Most important renter tip:</b> " + esc(r.notes) + "</p>";
+    h += '<p class="hint">Everything here is removable — no drilling, no paint, no permanent changes.</p>';
+  } else {
+    h = '<div class="plain">' + esc(state.resultPlain) + "</div>";
+  }
+  h += phasesHtml(r);
+  body.innerHTML = h;
+}
+
+/* ---------- visualisation ---------- */
+function showSlider(){
+  var area = $("#visArea");
+  area.innerHTML =
+    '<div class="ba"><img src="' + esc(state.photo) + '" alt="Before">' +
+    '<img class="after" src="' + esc(state.aiImage) + '" alt="After">' +
+    '<span class="tag b">Before</span><span class="tag a">After</span>' +
+    '<div class="handle" id="baHandle"></div>' +
+    '<input type="range" id="baRange" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>' +
+    '<p class="hint">Drag across the image to compare before and after.</p>';
+  var range = $("#baRange");
+  range.addEventListener("input", function(){
+    var v = range.value;
+    var after = area.querySelector(".after");
+    var handle = $("#baHandle");
+    if (after) after.style.clipPath = "inset(0 0 0 " + v + "%)";
+    if (handle) handle.style.left = v + "%";
+  });
+}
+$("#visBtn").addEventListener("click", function(){ generateVisual(null); });
+$("#resultBody").addEventListener("click", function(e){
+  var b = e.target.closest("[data-vis-layout]");
+  if (b){ generateVisual(Number(b.getAttribute("data-vis-layout"))); return; }
+  if (e.target.closest("#varBtn")) generateVariants();
+});
+function generateVariants(){
+  var key = $("#apiKey").value.trim();
+  var area = $("#variantArea");
+  if (!key){ area.innerHTML = '<div class="notice">Add your free Gemini key at the top first.</div>'; return; }
+  if (!state.photo){ area.innerHTML = '<div class="notice">Upload a photo first.</div>'; return; }
+  var a = $("#varA").value, b = $("#varB").value;
+  var btn = $("#varBtn"); btn.disabled = true; btn.textContent = "Generating both…";
+  area.innerHTML = '<div class="loading"><div class="spinner"></div>Painting variant A (' + esc(a) + ')…</div>';
+  var parts = dataUrlParts(state.photo);
+  function one(style){
+    var prompt = "Photorealistic redesign of this exact " + roomWord() + " from the photo in " + style + " style. Keep the walls, windows, flooring and overall layout exactly as in the photo. Change the furniture, lighting, colours and decor to match the style. Realistic, well-lit, professional interior photography. No text or watermark in the image.";
+    var imgParts = [
+      { inlineData: { mimeType: parts.mime, data: parts.b64 } },
+      { text: prompt }
+    ];
+    return callGeminiImage(key, "gemini-2.5-flash-image", imgParts).catch(function(err){
+      if (err && err.status === 404) return callGeminiImage(key, "gemini-3.1-flash-image", imgParts);
+      throw err;
+    }).then(function(data){
+      var img = extractImage(data);
+      if (!img) throw new Error("no-image");
+      return { style: style, img: img, prompt: prompt };
+    });
+  }
+  one(a).then(function(ra){
+    area.innerHTML = '<div class="loading"><div class="spinner"></div>Variant A done. Painting variant B (' + esc(b) + ')…</div>';
+    return one(b).then(function(rb){ return [ra, rb]; });
+  }).then(function(pair){
+    area.innerHTML = '<div class="grid cols2">' +
+      pair.map(function(v){ return '<div><img class="visimg" src="' + esc(v.img) + '" alt="' + esc(v.style) + ' visualisation"><p style="text-align:center;font-weight:700;margin:4px 0 0">' + esc(v.style) + '</p></div>'; }).join("") + '</div>';
+  }).catch(function(err){
+    var msg;
+    if (err && err.status === 429) msg = "Image quota used up for today — your written plan above is complete; try the images again tomorrow.";
+    else if (err && err.message === "no-image") msg = "Gemini answered but returned no image. Your written plan above is complete.";
+    else msg = (err && err.msg) || "Image generation failed.";
+    area.innerHTML = '<div class="notice"><b>Visualisation not generated.</b><br>' + esc(msg) + '</div>';
+  }).then(function(){
+    btn.disabled = false; btn.textContent = "Generate both visualisations";
+  });
+}
+function generateVisual(layoutIdx){
+  var key = $("#apiKey").value.trim();
+  var area = $("#visArea");
+  if (!key){ area.innerHTML = '<div class="notice">Add your free Gemini key at the top first.</div>'; return; }
+  if (!state.photo){ area.innerHTML = '<div class="notice">Upload a photo first.</div>'; return; }
+  if (!state.imagePrompt) state.imagePrompt = buildImagePrompt();
+  var prompt = state.imagePrompt;
+  if (layoutIdx != null && state.result && state.result.arrangements){
+    var a = state.result.arrangements[layoutIdx];
+    prompt = "Photorealistic view of this exact " + roomWord() + " rearranged as: " + a.name + " — " + a.description +
+      ". Keep the walls, windows, flooring and overall layout as in the photo. Realistic, well-lit, professional interior photography. No text or watermark in the image.";
+  }
+  var btn = $("#visBtn"); btn.disabled = true; btn.textContent = "Generating image…";
+  area.innerHTML = '<div class="loading"><div class="spinner"></div>Painting your new look… (this can take a minute)</div>';
+  var parts = dataUrlParts(state.photo);
+  var imgParts = [
+    { inlineData: { mimeType: parts.mime, data: parts.b64 } },
+    { text: prompt }
+  ];
+  function tryModel(model){
+    return callGeminiImage(key, model, imgParts);
+  }
+  tryModel("gemini-2.5-flash-image").catch(function(err){
+    if (err && err.status === 404) return tryModel("gemini-3.1-flash-image");
+    throw err;
+  }).then(function(data){
+    var img = extractImage(data);
+    if (!img) throw new Error("no-image");
+    state.aiImage = img;
+    showSlider();
+    saveHistory();
+  }).catch(function(err){
+    var msg;
+    if (err && err.status === 429){
+      msg = "Image quota used up for today — your written plan below is complete; try the image again tomorrow.";
+    } else if (err && err.message === "no-image"){
+      msg = "Gemini answered but returned no image. Your written plan below is complete — try the image again, or use the prompt below in any image tool.";
+    } else {
+      msg = (err && err.msg) || (err && err.message) || "Image generation failed.";
+    }
+    area.innerHTML = '<div class="notice"><b>Visualisation not generated.</b><br>' + esc(msg) + '</div>' +
+      '<p style="margin:10px 0 4px"><b>Image prompt — copy and paste it into any image tool:</b></p>' +
+      '<div class="plain">' + esc(prompt) + '</div>' +
+      '<button class="btn btn-ghost btn-sm" type="button" id="copyPromptBtn">Copy image prompt</button>';
+    var cp = $("#copyPromptBtn");
+    if (cp) cp.addEventListener("click", function(){ copyText(prompt, cp); });
+  }).then(function(){
+    btn.disabled = false; btn.textContent = "Generate visualisation";
+  });
+}
+
+/* ---------- copy / print ---------- */
+function copyText(text, btn){
+  function done(){ if (btn){ var o = btn.textContent; btn.textContent = "Copied!"; setTimeout(function(){ btn.textContent = o; }, 1500); } }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch(e){}
+  document.body.removeChild(ta);
+}
+$("#copyBtn").addEventListener("click", function(){
+  copyText(plainFromResult(), $("#copyBtn"));
+});
+/* ---------- printable design brief ---------- */
+function buildPrintBrief(){
+  var r = state.result;
+  var h = "<h1>Mindful Interiors — Design Brief</h1><p>" + esc(PROJECT_LABEL[state.project]) + " · " + esc(new Date().toLocaleDateString(undefined, { day:"numeric", month:"long", year:"numeric" })) + "</p>";
+  h += "<h2>Project</h2><p><b>Type:</b> " + esc(PROJECT_LABEL[state.project]) + "<br><b>Room:</b> " + esc(state.project === "exterior" ? "Exterior" : state.roomType) + "<br>";
+  if (state.dimL && state.dimW){ h += "<b>Dimensions:</b> " + esc(state.dimL) + " × " + esc(state.dimW) + (state.dimH ? " × " + esc(state.dimH) : "") + " " + (state.dimUnit === "m" ? "metres" : "feet") + "<br>"; }
+  if (state.tool === "makeover") h += "<b>Style:</b> " + esc(state.style) + "<br>";
+  if (state.tool === "budget") h += "<b>Budget:</b> " + esc(money(state.budget, state.currency)) + "<br>";
+  h += "<b>Tool:</b> " + esc(TOOL_TITLE[state.tool] || "") + "</p>";
+  if (r && r.wallColors){
+    h += "<h2>Wall colours</h2><p>" + r.wallColors.map(function(c){
+      return '<span class="sw" style="background:' + esc(c.hex) + '"></span>' + esc(c.name) + (c.brand ? " — " + esc(c.brand) + (c.code ? " " + esc(c.code) : "") : "") + " (" + esc(c.hex) + ")";
+    }).join("<br>") + "</p>";
+  }
+  h += "<h2>The plan</h2><div>" + plainFromResult().split("\n").map(function(l){ return "<p>" + esc(l) + "</p>"; }).join("") + "</div>";
+  h += "<p style=\"margin-top:16px;color:#5A6B64;font-size:12px\">Mindful Interiors — free tool from Mindful Designes. Visualisations are AI images, not 3D Studio Max files. Prices are estimates; check locally before buying. For old houses, get a structural check before major work.</p>";
+  $("#printBrief").innerHTML = h;
+}
+$("#printBtn").addEventListener("click", function(){ buildPrintBrief(); window.print(); });
+
+/* ---------- history ---------- */
+function loadHistory(){
+  try {
+    var raw = localStorage.getItem(histKey());
+    if (raw == null){
+      var old = localStorage.getItem(LS_HIST_BASE);
+      if (old){ localStorage.setItem(histKey(), old); localStorage.removeItem(LS_HIST_BASE); raw = old; }
+    }
+    return JSON.parse(raw || "[]");
+  } catch(e){ return []; }
+}
+function saveHistory(){
+  if (!state.result && !state.resultPlain) return;
+  var item = {
+    id: Date.now(), date: new Date().toISOString(),
+    project: state.project, tool: state.tool, title: TOOL_TITLE[state.tool] || "Design",
+    result: state.result, plain: state.resultPlain, image: state.aiImage,
+    style: state.style, budget: state.budget, currency: state.currency, photo: state.photo,
+    roomType: state.roomType, dimL: state.dimL, dimW: state.dimW, dimH: state.dimH, dimUnit: state.dimUnit
+  };
+  var hist = loadHistory();
+  hist.unshift(item); hist = hist.slice(0, 8);
+  try { localStorage.setItem(histKey(), JSON.stringify(hist)); }
+  catch(e){
+    item.image = null; item.photo = null;
+    try { localStorage.setItem(histKey(), JSON.stringify(hist)); } catch(e2){}
+  }
+  renderHistory();
+}
+function renderHistory(){
+  var hist = loadHistory();
+  var sec = $("#historySection"), list = $("#historyList");
+  if (!hist.length){ sec.classList.add("hide"); return; }
+  sec.classList.remove("hide");
+  list.innerHTML = hist.map(function(it){
+    var d = new Date(it.date);
+    var when = d.toLocaleDateString(undefined, { day:"numeric", month:"short" }) + " " + d.toLocaleTimeString(undefined, { hour:"2-digit", minute:"2-digit" });
+    return '<div class="hist-item" data-hist="' + it.id + '"><b>' + esc(it.title) + '</b> <span>· ' + esc(PROJECT_LABEL[it.project] || it.project) + ' · ' + esc(when) + '</span></div>';
+  }).join("");
+}
+$("#historyList").addEventListener("click", function(e){
+  var el = e.target.closest("[data-hist]"); if (!el) return;
+  var hist = loadHistory();
+  var it = null;
+  for (var i = 0; i < hist.length; i++){ if (String(hist[i].id) === el.getAttribute("data-hist")){ it = hist[i]; break; } }
+  if (!it) return;
+  state.project = it.project; state.tool = it.tool; state.result = it.result;
+  state.resultPlain = it.plain || ""; state.aiImage = it.image || null;
+  state.style = it.style || "Modern"; state.budget = it.budget || ""; state.currency = it.currency || "USD";
+  state.roomType = it.roomType || "Living Room"; state.dimL = it.dimL || ""; state.dimW = it.dimW || ""; state.dimH = it.dimH || ""; state.dimUnit = it.dimUnit || "ft";
+  $("#roomTypeSelect").value = state.roomType; $("#dimL").value = state.dimL; $("#dimW").value = state.dimW; $("#dimH").value = state.dimH; $("#dimUnit").value = state.dimUnit;
+  state.photo = it.photo || state.photo;
+  state.imagePrompt = buildImagePrompt();
+  $all("#projectGrid .pick").forEach(function(x){ x.classList.toggle("sel", x.getAttribute("data-project") === state.project); });
+  $all("#toolGrid .pick").forEach(function(x){ x.classList.toggle("sel", x.getAttribute("data-tool") === state.tool); });
+  $("#styleExtras").classList.toggle("hide", state.tool !== "makeover");
+  $("#budgetExtras").classList.toggle("hide", state.tool !== "budget");
+  if (state.photo){ var pv = $("#preview"); pv.src = state.photo; pv.style.display = "block"; }
+  $("#resultTitle").textContent = it.title;
+  $("#resultMeta").textContent = PROJECT_LABEL[state.project] + " · saved " + new Date(it.date).toLocaleString();
+  $("#resultSection").classList.remove("hide");
+  $("#visArea").innerHTML = "";
+  if (state.aiImage && state.photo) showSlider();
+  renderResult();
+  $("#resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("#clearHistBtn").addEventListener("click", function(){
+  try { localStorage.removeItem(histKey()); } catch(e){}
+  renderHistory();
+});
+
+/* ---------- account / signup (Firebase Auth) ---------- */
+var FREE_DESIGNS_PER_MONTH = 10, GUEST_DESIGNS = 1;
+var LS_USAGE = "mi_usage_v1_";
+var auth = null, currentUser = null;
+
+function initFirebase(){
+  try {
+    if (typeof firebase === "undefined"){
+      setAuthMsg("signup", "Sign-up needs an internet connection to reach Google — the guest design below still works.", "err");
+      return;
+    }
+    if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    auth = firebase.auth();
+    auth.onAuthStateChanged(function(user){
+      currentUser = user || null;
+      renderAuthState();
+      renderHistory();
+    });
+  } catch(e){
+    setAuthMsg("signup", "Sign-up is unavailable right now — the guest design below still works.", "err");
+  }
+}
+function displayNameOf(user){
+  return (user && (user.displayName || user.email)) || "";
+}
+function renderAuthState(){
+  var stateEl = $("#authState"), openBtn = $("#authOpenBtn"), outBtn = $("#signOutBtn");
+  if (!stateEl || !openBtn || !outBtn) return;
+  if (currentUser){
+    stateEl.innerHTML = '<span class="who">Signed in as ' + esc(displayNameOf(currentUser)) + '</span>';
+    openBtn.classList.add("hide");
+    outBtn.classList.remove("hide");
+  } else {
+    stateEl.innerHTML = '<span class="who">Browsing as a guest</span>';
+    openBtn.classList.remove("hide");
+    outBtn.classList.add("hide");
+  }
+  updateUsagePill();
+}
+
+/* ----- free-version usage: per account, resets each calendar month ----- */
+function usageKey(){ return LS_USAGE + (currentUser ? currentUser.uid : "guest"); }
+function monthStamp(d){ var x = d || new Date(); return x.getFullYear() + "-" + (x.getMonth() + 1); }
+function getUsage(){
+  try {
+    var u = JSON.parse(localStorage.getItem(usageKey()) || "null");
+    if (u && u.month === monthStamp()) return u.count || 0;
+  } catch(e){}
+  return 0;
+}
+function bumpUsage(){
+  var c = getUsage() + 1;
+  try { localStorage.setItem(usageKey(), JSON.stringify({ month: monthStamp(), count: c })); } catch(e){}
+  updateUsagePill();
+}
+function designsLimit(){ return currentUser ? FREE_DESIGNS_PER_MONTH : GUEST_DESIGNS; }
+function remainingDesigns(){ return Math.max(0, designsLimit() - getUsage()); }
+function updateUsagePill(){
+  var pill = $("#usagePill");
+  if (!pill) return;
+  var left = remainingDesigns();
+  pill.textContent = currentUser
+    ? left + " of " + FREE_DESIGNS_PER_MONTH + " free designs left this month"
+    : (left > 0 ? "1 free design as a guest" : "Guest design used up — sign up free to continue");
+}
+
+/* ----- auth panel UI ----- */
+function setAuthMsg(which, text, kind){
+  var el = $("#" + which + "Msg");
+  if (!el) return;
+  el.textContent = text || "";
+  el.className = "auth-msg" + (kind ? " " + kind : "");
+}
+function setFieldErr(id, text){ var el = $("#" + id); if (el) el.textContent = text || ""; }
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+function setBusy(btn, busy, busyText){
+  if (!btn) return;
+  if (busy){ btn.dataset.orig = btn.textContent; btn.disabled = true; btn.textContent = busyText; }
+  else { btn.disabled = false; btn.textContent = btn.dataset.orig || btn.textContent; }
+}
+function authErrorMessage(code){
+  var map = {
+    "auth/email-already-in-use": "An account with this email already exists — try signing in instead.",
+    "auth/invalid-email": "That email address doesn't look right — check it and try again.",
+    "auth/weak-password": "That password is too short — use at least 6 characters.",
+    "auth/wrong-password": "That password doesn't match this email.",
+    "auth/user-not-found": "No account with this email yet — sign up below.",
+    "auth/invalid-credential": "That email or password doesn't match — check them and try again.",
+    "auth/too-many-requests": "Too many tries — wait a few minutes and try again.",
+    "auth/network-request-failed": "No connection — check your internet and try again.",
+    "auth/popup-closed-by-user": "The Google sign-in window was closed — try again.",
+    "auth/popup-blocked": "Your browser blocked the Google sign-in popup — allow popups for this page and try again.",
+    "auth/cancelled-popup-request": "The sign-in window was closed — try again.",
+    "auth/operation-not-allowed": "That sign-in method is not turned on for this app yet."
+  };
+  return map[code] || "Something went wrong — please try again.";
+}
+function showAuthTab(which){
+  var su = which === "signup";
+  $("#tabSignup").classList.toggle("sel", su);
+  $("#tabSignin").classList.toggle("sel", !su);
+  $("#signupForm").classList.toggle("hide", !su);
+  $("#signinForm").classList.toggle("hide", su);
+}
+$("#tabSignup").addEventListener("click", function(){ showAuthTab("signup"); });
+$("#tabSignin").addEventListener("click", function(){ showAuthTab("signin"); });
+$("#authOpenBtn").addEventListener("click", function(){
+  var p = $("#authPanel");
+  p.classList.toggle("hide");
+  if (!p.classList.contains("hide")) p.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("#signOutBtn").addEventListener("click", function(){
+  if (!auth) return;
+  auth.signOut().catch(function(){});
+});
+
+/* ----- sign-up ----- */
+$("#signupForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if (!auth){ setAuthMsg("signup", "Sign-up needs an internet connection — try again when you are online.", "err"); return; }
+  var name = $("#suName").value.trim();
+  var email = $("#suEmail").value.trim();
+  var pass = $("#suPass").value, pass2 = $("#suPass2").value;
+  var ok = true;
+  if (!name){ setFieldErr("suNameErr", "Please enter your name."); ok = false; } else setFieldErr("suNameErr", "");
+  if (!validEmail(email)){ setFieldErr("suEmailErr", "That email address doesn't look right."); ok = false; } else setFieldErr("suEmailErr", "");
+  if (pass.length < 6){ setFieldErr("suPassErr", "Use at least 6 characters."); ok = false; } else setFieldErr("suPassErr", "");
+  if (pass2 !== pass){ setFieldErr("suPass2Err", "The two passwords don't match."); ok = false; } else setFieldErr("suPass2Err", "");
+  if (!$("#suTerms").checked){ setFieldErr("suTermsErr", "Please tick the box to continue."); ok = false; } else setFieldErr("suTermsErr", "");
+  if (!ok) return;
+  setAuthMsg("signup", "", "");
+  var btn = $("#signupBtn");
+  setBusy(btn, true, "Creating your account…");
+  auth.createUserWithEmailAndPassword(email, pass).then(function(cred){
+    return cred.user.updateProfile({ displayName: name }).then(function(){ return cred.user; });
+  }).then(function(){
+    setAuthMsg("signup", "Welcome, " + name + "! Your free account is ready — 10 designs a month.", "ok");
+    $("#authPanel").classList.add("hide");
+  }).catch(function(err){
+    var code = err && err.code ? err.code : "";
+    setAuthMsg("signup", authErrorMessage(code), "err");
+    if (code === "auth/email-already-in-use") showAuthTab("signin");
+  }).then(function(){ setBusy(btn, false); });
+});
+
+/* ----- sign-in ----- */
+$("#signinForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if (!auth){ setAuthMsg("signin", "Sign-in needs an internet connection — try again when you are online.", "err"); return; }
+  var email = $("#siEmail").value.trim();
+  var pass = $("#siPass").value;
+  var ok = true;
+  if (!validEmail(email)){ setFieldErr("siEmailErr", "That email address doesn't look right."); ok = false; } else setFieldErr("siEmailErr", "");
+  if (!pass){ setFieldErr("siPassErr", "Please enter your password."); ok = false; } else setFieldErr("siPassErr", "");
+  if (!ok) return;
+  setAuthMsg("signin", "", "");
+  var btn = $("#signinBtn");
+  setBusy(btn, true, "Signing you in…");
+  auth.signInWithEmailAndPassword(email, pass).then(function(){
+    setAuthMsg("signin", "", "");
+    $("#authPanel").classList.add("hide");
+  }).catch(function(err){
+    var code = err && err.code ? err.code : "";
+    setAuthMsg("signin", authErrorMessage(code), "err");
+    if (code === "auth/user-not-found") showAuthTab("signup");
+  }).then(function(){ setBusy(btn, false); });
+});
+
+/* ----- forgot password ----- */
+$("#forgotBtn").addEventListener("click", function(){
+  if (!auth){ setAuthMsg("forgot", "You need an internet connection to reset your password.", "err"); return; }
+  var email = $("#siEmail").value.trim();
+  if (!validEmail(email)){ setFieldErr("siEmailErr", "Enter your email above first, then tap this again."); $("#siEmail").focus(); return; }
+  setFieldErr("siEmailErr", "");
+  var btn = $("#forgotBtn");
+  setBusy(btn, true, "Sending…");
+  auth.sendPasswordResetEmail(email).then(function(){
+    setAuthMsg("forgot", "Reset email sent — check your inbox.", "ok");
+  }).catch(function(err){
+    setAuthMsg("forgot", authErrorMessage(err && err.code ? err.code : ""), "err");
+  }).then(function(){ setBusy(btn, false); });
+});
+
+/* ----- Continue with Google ----- */
+$("#googleBtn").addEventListener("click", function(){
+  if (!auth){ setAuthMsg("google", "Google sign-in needs an internet connection — try again when you are online.", "err"); return; }
+  var btn = $("#googleBtn");
+  setBusy(btn, true, "Opening Google sign-in…");
+  var provider = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provider).then(function(){
+    setAuthMsg("google", "", "");
+    $("#authPanel").classList.add("hide");
+  }).catch(function(err){
+    var code = err && err.code ? err.code : "";
+    var msg = code === "auth/operation-not-allowed"
+      ? "Google sign-in is not turned on for this app yet — sign up with email instead."
+      : authErrorMessage(code);
+    setAuthMsg("google", msg, "err");
+  }).then(function(){ setBusy(btn, false); });
+});
+
+/* ----- clear inline errors as the user types ----- */
+["suName","suEmail","suPass","suPass2","siEmail","siPass"].forEach(function(id){
+  var el = $("#" + id);
+  if (!el) return;
+  el.addEventListener("input", function(){
+    var map = { suName:"suNameErr", suEmail:"suEmailErr", suPass:"suPassErr", suPass2:"suPass2Err", siEmail:"siEmailErr", siPass:"siPassErr" };
+    setFieldErr(map[id], "");
+  });
+});
+$("#suTerms").addEventListener("change", function(){ setFieldErr("suTermsErr", ""); });
+
+/* ---------- init ---------- */
+loadKey();
+renderAuthState();
+initFirebase();
+renderHistory();
+</script>
+</body>
+</html>
