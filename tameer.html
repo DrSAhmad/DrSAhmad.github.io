@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tameer — Describe It. Tameer Builds It. | AI App Builder</title>
+<meta name="description" content="Tameer turns one plain sentence into a working app prototype: blueprint, live preview and downloadable code. Free, no sign-up — bring your own free Gemini key.">
+<style>
+:root{--emerald:#0D5C46;--emerald-d:#093D2F;--emerald-l:#E7F2ED;--gold:#B98A1E;--gold-l:#F7EED2;--ink:#1C2B25;--muted:#5A6B62;--line:#DCE6DF;--bg:#F7F8F6;--card:#FFFFFF;--red:#B3261E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--emerald)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:var(--emerald);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+header .wrap{display:flex;align-items:center;gap:14px;padding:12px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:.3px;text-decoration:none;color:#fff}
+.logo .mark{width:36px;height:36px;border-radius:9px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:#D9EDE3;text-decoration:none;font-size:14px;padding:7px 10px;border-radius:8px}
+nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.keybtn{background:var(--gold);color:#fff;border:0;border-radius:8px;padding:8px 13px;font-weight:700;cursor:pointer;font-size:14px}
+.keybtn.set{background:transparent;border:1.5px solid var(--gold);color:var(--gold-l)}
+.hero{background:linear-gradient(160deg,var(--emerald) 0%,var(--emerald-d) 100%);color:#fff;padding:52px 0 46px;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.12;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{max-width:640px;margin:14px auto 0;color:#D9EDE3;font-size:17px}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 18px;font-size:14px}
+.stat b{display:block;font-size:20px;color:var(--gold-l)}
+section{padding:44px 0}
+h2{font-size:26px;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:22px;max-width:680px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(13,92,70,.06)}
+textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:16px;font-family:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--emerald);border-color:var(--emerald)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.buildbtn{display:block;width:100%;background:var(--emerald);color:#fff;border:0;border-radius:12px;padding:15px;font-size:18px;font-weight:800;cursor:pointer;margin-top:6px}
+.buildbtn:hover{background:var(--emerald-d)}
+.buildbtn:disabled{opacity:.6;cursor:wait}
+.examples{margin-top:12px;font-size:14px;color:var(--muted)}
+.examples button{background:none;border:0;color:var(--emerald);text-decoration:underline;cursor:pointer;font-size:14px;padding:0 2px}
+#status{margin-top:14px;font-size:15px}
+#status.err{color:var(--red)}
+#status.ok{color:var(--emerald)}
+.output{display:none;margin-top:26px}
+.output.show{display:block}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:8px 16px;font-size:15px;cursor:pointer;font-weight:600}
+.tab.on{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.pane{display:none}
+.pane.on{display:block}
+iframe.preview{width:100%;height:560px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+pre.code{white-space:pre-wrap;word-break:break-word;background:#10201A;color:#D9EDE3;border-radius:12px;padding:16px;font-size:12.5px;max-height:480px;overflow:auto}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1.5px solid var(--emerald);background:#fff;color:var(--emerald);border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.btn.fill{background:var(--emerald);color:#fff}
+.btn.gold{border-color:var(--gold);color:var(--gold)}
+.bp h3{margin:18px 0 8px;font-size:18px}
+.bp h3:first-child{margin-top:0}
+.bp ul{margin-left:20px}
+.bp li{margin-bottom:5px}
+.bp table{width:100%;border-collapse:collapse;font-size:14px}
+.bp th,.bp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.bp th{background:var(--emerald-l)}
+.refine{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.refine input{flex:1;min-width:220px;border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:15px;font-family:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.tpl{cursor:pointer;text-align:left}
+.tpl:hover{border-color:var(--emerald)}
+.tpl b{display:block;font-size:16px;margin-bottom:4px}
+.tpl span{color:var(--muted);font-size:14px}
+.tpl .go{color:var(--gold);font-weight:700;font-size:13px;display:block;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step b{font-size:19px;color:var(--emerald)}
+.step .n{font-size:34px;font-weight:800;color:var(--gold)}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:12px;overflow:hidden}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+table.cmp th{background:var(--emerald);color:#fff}
+table.cmp td:first-child{font-weight:700}
+.yes{color:var(--emerald);font-weight:700}
+.no{color:var(--muted)}
+.pricegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.price .amt{font-size:34px;font-weight:800;color:var(--emerald)}
+.price .amt small{font-size:15px;color:var(--muted);font-weight:400}
+details{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;font-size:16px}
+details p{margin-top:8px;color:var(--muted)}
+.note{background:var(--gold-l);border:1px solid var(--gold);border-radius:12px;padding:16px 18px;font-size:14.5px}
+footer{background:var(--emerald-d);color:#BFD8CC;padding:30px 0;text-align:center;font-size:14px}
+footer a{color:#fff}
+#keybox{display:none;margin-top:14px;background:var(--emerald-l);border:1px solid var(--emerald);border-radius:12px;padding:16px}
+#keybox.show{display:block}
+#keybox input{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:11px;font-size:15px;margin:8px 0}
+#keybox small{color:var(--muted)}
+.hist{margin-top:14px;font-size:14px}
+.hist button{background:none;border:0;color:var(--emerald);text-decoration:underline;cursor:pointer;padding:2px 6px;font-size:14px}
+@media(max-width:640px){iframe.preview{height:480px}section{padding:32px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark">🔨</span> Tameer</a>
+    <nav>
+      <a href="#studio">Studio</a><a href="#templates">Templates</a><a href="#compare">Compare</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="keybtn" id="keyBtn" onclick="toggleKeybox()">+ Add Gemini key</button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <h1>Describe it.<br><em>Tameer builds it.</em></h1>
+    <p>One plain sentence becomes a working app prototype — blueprint, live preview and downloadable code. No sign-up, no card, no waiting room.</p>
+    <div class="stats">
+      <div class="stat"><b>Free</b> to start</div>
+      <div class="stat"><b>~60 sec</b> first prototype</div>
+      <div class="stat"><b>Your key</b> your data</div>
+      <div class="stat"><b>Download</b> yours forever</div>
+    </div>
+  </div>
+</div>
+
+<section id="studio">
+  <div class="wrap">
+    <h2>The Studio</h2>
+    <p class="sub">Type what you want in plain words — the way you would explain it to a friend. Tameer writes the plan and builds a working prototype you can preview, copy and download.</p>
+    <div class="card">
+      <textarea id="idea" placeholder="e.g. A simple online store for my homemade pickles — customers browse, add to cart, and order on WhatsApp. I need a product list, prices in rupees, and an order form."></textarea>
+      <div class="chips" id="typeChips">
+        <button class="chip on" data-v="web app">🌐 Web app</button>
+        <button class="chip" data-v="online store">🛒 Online store</button>
+        <button class="chip" data-v="dashboard">📊 Dashboard</button>
+        <button class="chip" data-v="booking system">📅 Booking</button>
+        <button class="chip" data-v="tracker">✅ Tracker</button>
+        <button class="chip" data-v="website">🖥️ Website</button>
+      </div>
+      <button class="buildbtn" id="buildBtn" onclick="buildApp()">🔨 Build my app</button>
+      <div class="examples">Try one:
+        <button onclick="fillExample(0)">pickle store</button> ·
+        <button onclick="fillExample(1)">habit tracker</button> ·
+        <button onclick="fillExample(2)">tuition manager</button> ·
+        <button onclick="fillExample(3)">property listings</button>
+      </div>
+      <div id="keybox">
+        <b>Your free Gemini key</b> — Tameer runs on your own key, so nothing of yours is stored on any server. Get one free in a minute:
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>
+        <input type="password" id="keyInput" placeholder="Paste your Gemini API key here">
+        <button class="btn fill" onclick="saveKey()">Save key on this device only</button>
+        <button class="btn" onclick="toggleKeybox()">Close</button><br>
+        <small>Saved in this browser only (localStorage). Tameer never sees it, sends it nowhere except Google's API, and you can delete it any time from this same box.</small>
+      </div>
+      <div id="status"></div>
+      <div class="hist" id="hist"></div>
+    </div>
+
+    <div class="output card" id="output">
+      <div class="tabs">
+        <button class="tab on" onclick="showPane('preview')">👀 Live preview</button>
+        <button class="tab" onclick="showPane('blueprint')">📋 Blueprint</button>
+        <button class="tab" onclick="showPane('code')">💻 Code</button>
+      </div>
+      <div class="pane on" id="pane-preview"><iframe class="preview" id="previewFrame" sandbox="allow-scripts allow-modals allow-forms allow-same-origin"></iframe></div>
+      <div class="pane bp" id="pane-blueprint"></div>
+      <div class="pane" id="pane-code"><pre class="code" id="codePre"></pre></div>
+      <div class="btnrow">
+        <button class="btn fill" onclick="downloadCode()">⬇ Download .html</button>
+        <button class="btn" onclick="copyCode()">📋 Copy code</button>
+        <button class="btn" onclick="copyBlueprint()">📋 Copy blueprint</button>
+      </div>
+      <div class="refine">
+        <input id="refineInput" placeholder="Refine it — e.g. add a dark mode, or make the cart show a total…">
+        <button class="btn gold" onclick="refineApp()">✨ Refine</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="templates">
+  <div class="wrap">
+    <h2>Start from a template</h2>
+    <p class="sub">Eight ready ideas. Tap one and it loads into the Studio — change any word before you build.</p>
+    <div class="grid" id="tplGrid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Three steps, about a minute, no account.</p>
+    <div class="steps">
+      <div class="card step"><div class="n">1</div><b>Describe it</b><p>One sentence in plain words. Pick a type — store, dashboard, booking, tracker — or just write it.</p></div>
+      <div class="card step"><div class="n">2</div><b>Tameer builds it</b><p>Your free Gemini key writes the blueprint and a complete working prototype — features, screens, data, and real code.</p></div>
+      <div class="card step"><div class="n">3</div><b>Preview &amp; keep it</b><p>Try it live in the preview, refine it in plain words, then download the file. It is yours forever — host it anywhere, free.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <h2>Tameer vs the others</h2>
+    <p class="sub">Checked against the builders' own pages, 3 Dec 2026. AgentR figures are from agentr.net; Lovable / Bolt figures are their public starter terms.</p>
+    <table class="cmp">
+      <tr><th></th><th>Tameer</th><th>AgentR</th><th>Lovable / Bolt</th></tr>
+      <tr><td>Start</td><td class="yes">Free, no sign-up</td><td>Free tier: 1,000 tokens, 1 project</td><td>Free tier, then from ~$20/mo</td></tr>
+      <tr><td>What you get</td><td>Blueprint + working prototype + code to download</td><td>Website / Android app, DB + hosting included</td><td>Hosted web app, DB + hosting included</td></tr>
+      <tr><td>Your key</td><td class="yes">Your own free Gemini key</td><td>Theirs (token metered)</td><td>Theirs (credit metered)</td></tr>
+      <tr><td>Live hosting included</td><td class="no">No — download &amp; host free (e.g. GitHub Pages)</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Android APK build</td><td class="no">No</td><td class="yes">Yes (paid plans)</td><td class="no">No</td></tr>
+      <tr><td>Paid plans from</td><td class="yes">Free — Pro coming soon, no price yet</td><td>$10/month</td><td>~$20/month</td></tr>
+    </table>
+    <p style="margin-top:12px;color:var(--muted);font-size:14px">Honest note: Tameer does not host your app or build APKs. What it does — a complete working prototype and its full code, free, in about a minute — is the part most people actually need first.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="sub">Simple on purpose. No card, no trial clock, no token meter.</p>
+    <div class="pricegrid">
+      <div class="card price"><b>Free</b><div class="amt">$0 <small>forever</small></div><ul style="margin:12px 0 0 20px"><li>Unlimited blueprints &amp; prototypes</li><li>Live preview + download the code</li><li>Refine in plain words</li><li>Your own free Gemini key</li><li>No sign-up, no card</li></ul></div>
+      <div class="card price"><b>Pro</b><div class="amt">Coming soon</div><ul style="margin:12px 0 0 20px"><li>Save projects in the cloud</li><li>One-click publish to a live link</li><li>Team workspaces</li><li>Priority builds</li></ul><p style="margin-top:10px;color:var(--muted);font-size:14px">No price yet — it will be announced here, not by surprise email.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions, answered straight</h2>
+    <details><summary>Is Tameer really free?</summary><p>Yes. The Studio is free and unlimited. You bring your own free Gemini key from Google AI Studio — Google's free tier covers it — and Tameer never charges you, meters you, or asks for a card.</p></details>
+    <details><summary>Does Tameer host my app or build an APK?</summary><p>No — and any tool that claims otherwise for free is worth a second look. Tameer builds a complete working prototype and gives you the full code file. Host it free on GitHub Pages, Netlify or any static host in minutes, or wrap it for Android with a tool like Capacitor. The prototype's data lives in your browser (localStorage), so for real user accounts and payments you would add a backend such as Firebase or Supabase.</p></details>
+    <details><summary>Who owns what Tameer builds for me?</summary><p>You do. The code it generates is yours to use, change, sell or publish, with no claim from Tameer.</p></details>
+    <details><summary>What if my key runs out (quota error)?</summary><p>Google's free tier has daily limits. Tameer will tell you plainly, show the exact prompt it tried, and you can copy it into any AI chat yourself — or wait for the quota to reset. Your key stays on your device either way.</p></details>
+    <details><summary>Can it build anything — a full store, a school system?</summary><p>It builds a working front-end prototype with real features (lists, forms, carts, search, saved data). A full production system — logins, payments, admin panels, multi-user data — is a bigger job: Tameer gives you the blueprint and the first working version, and the plan for the rest.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="note"><b>Built the honest way.</b> Tameer generates working prototypes with your own free Gemini key. It does not pretend to host, deploy or publish for you, and it never invents users, earnings or reviews. Figures about other builders on this page are from their own sites, checked 3 Dec 2026.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b style="color:#fff">Tameer</b> — Describe it. Tameer builds it.<br>
+    A Mindful Designes project · Free forever · Your key, your data, your code<br>
+    <a href="https://drsahmad.github.io/">drsahmad.github.io</a>
+  </div>
+</footer>
+<script>
+const TEMPLATES=[
+{n:"Homemade Pickle Store",d:"Customers browse pickles, add to cart and order on WhatsApp.",p:"A simple online store for my homemade pickles — customers browse products, add to cart, and order on WhatsApp. Product list with prices in rupees, cart with total, and an order form that sends the order via WhatsApp."},
+{n:"Daily Habit Tracker",d:"Tick habits daily, keep a streak, see the week at a glance.",p:"A daily habit tracker — add habits like exercise, reading and prayer, tick them off each day, keep a streak count, and see this week's progress in a simple chart."},
+{n:"Tuition Class Manager",d:"Students, fees, attendance and test marks in one place.",p:"A tuition class manager for a home tutor — student list with fees paid and due, daily attendance marking, and test marks with a simple report per student."},
+{n:"Property Listings Board",d:"Plots and houses with photos, prices and a contact button.",p:"A property listings board for a small estate agency — plots and houses with price, size, sector and a WhatsApp contact button, plus search by sector and price range."},
+{n:"Restaurant Menu & Orders",d:"Menu with prices, table orders and a bill total.",p:"A restaurant menu and order app — food menu with prices and photos, customers pick items and quantity, and the bill total updates live with a print-friendly receipt."},
+{n:"Prayer & Dhikr Tracker",d:"Five daily prayers, dhikr counter and streaks.",p:"A prayer and dhikr tracker — tick the five daily prayers, a dhikr counter with targets, streaks for perfect days, and a weekly summary."},
+{n:"Invoice Generator",d:"Items, tax, totals and a printable invoice.",p:"A simple invoice generator for a freelancer — add items with quantity and rate, automatic subtotal and tax, client details, and a clean printable invoice."},
+{n:"School Fee Reminder",d:"Who paid, who is due, and WhatsApp reminders.",p:"A school fee reminder app — list of students with monthly fee status, mark paid or due, and a button that opens a WhatsApp reminder message for each parent."}
+];
+const EXAMPLES=[TEMPLATES[0].p,TEMPLATES[1].p,TEMPLATES[2].p,TEMPLATES[3].p];
+let appType="web app";
+let current={code:"",blueprint:null,name:"tameer-app"};
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function $(id){return document.getElementById(id)}
+function status(msg,cls){const el=$("status");el.textContent=msg;el.className=cls||""}
+function getKey(){return (localStorage.getItem("tameer_gemini_key")||"").trim()}
+function toggleKeybox(){$("keybox").classList.toggle("show");const k=getKey();if(k){$("keyInput").value=k;$("keyInput").type="text"}}
+function saveKey(){const k=$("keyInput").value.trim();if(!k){status("Paste your key first — get one free at aistudio.google.com/apikey.","err");return}localStorage.setItem("tameer_gemini_key",k);updateKeyBtn();$("keybox").classList.remove("show");status("Key saved on this device only. You can build now.","ok")}
+function updateKeyBtn(){const b=$("keyBtn");if(getKey()){b.textContent="✓ Key saved";b.classList.add("set")}else{b.textContent="+ Add Gemini key";b.classList.remove("set")}}
+function fillExample(i){$("idea").value=EXAMPLES[i];$("idea").focus();window.scrollTo({top:$("studio").offsetTop-70,behavior:"smooth"})}
+function renderTemplates(){$("tplGrid").innerHTML=TEMPLATES.map((t,i)=>'<div class="card tpl" onclick="loadTpl('+i+')"><b>'+esc(t.n)+'</b><span>'+esc(t.d)+'</span><span class="go">Use this template →</span></div>').join("")}
+function loadTpl(i){$("idea").value=TEMPLATES[i].p;$("idea").focus();window.scrollTo({top:$("studio").offsetTop-70,behavior:"smooth"})}
+document.querySelectorAll("#typeChips .chip").forEach(c=>c.addEventListener("click",()=>{document.querySelectorAll("#typeChips .chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");appType=c.dataset.v}));
+
+function geminiPrompt(idea,isRefine,prevCode){
+  if(isRefine){
+    return "You are Tameer, an AI app builder. The user has a working single-file HTML app (code below) and wants this change: \""+idea+"\". Return the COMPLETE updated single-file HTML app in one ```html fenced block, and nothing else except one short ```json block first with keys: appName, pitch, features (array of short strings), screens (array of {name,purpose}), dataModel (array of {table,fields}). Keep the design: mobile-first, emerald #0D5C46 + gold #B98A1E, real working features with localStorage, no external images, no lorem ipsum, no placeholder text.\n\nCURRENT CODE:\n```html\n"+prevCode+"\n```";
+  }
+  return "You are Tameer, an AI app builder. Build a complete working single-file HTML app for this idea: \""+idea+"\" (type: "+appType+"). First output one ```json fenced block with keys: appName (short, no spaces), pitch (one sentence), features (array of 5-8 short strings), screens (array of {name,purpose}), dataModel (array of {table,fields}). Then output the COMPLETE single-file HTML app in one ```html fenced block: mobile-first, emerald #0D5C46 + gold #B98A1E styling, real working features (forms, lists, search, cart/totals where relevant), data saved in localStorage, no external images, no lorem ipsum, no placeholder text. Keep the code compact but complete.";
+}
+function extractBlocks(text){
+  const j=text.match(/```json\s*([\s\S]*?)```/i);
+  const h=text.match(/```html\s*([\s\S]*?)```/i);
+  return {json:j?j[1].trim():null, html:h?h[1].trim():null, raw:text};
+}
+async function callGemini(prompt){
+  const key=getKey();
+  const url="https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key="+encodeURIComponent(key);
+  const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.7,maxOutputTokens:8192}})});
+  const data=await res.json().catch(()=>null);
+  if(!res.ok){
+    const msg=data&&data.error?data.error.message:"HTTP "+res.status;
+    const err=new Error(msg);err.status=res.status;throw err;
+  }
+  const parts=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts;
+  return parts?parts.map(p=>p.text||"").join(""):"";
+}
+function renderBlueprint(bp){
+  let h="";
+  if(bp.appName)h+="<h3>"+esc(bp.appName)+"</h3>";
+  if(bp.pitch)h+="<p>"+esc(bp.pitch)+"</p>";
+  if(bp.features&&bp.features.length)h+="<h3>Features</h3><ul>"+bp.features.map(f=>"<li>"+esc(f)+"</li>").join("")+"</ul>";
+  if(bp.screens&&bp.screens.length)h+="<h3>Screens</h3><table><tr><th>Screen</th><th>What it does</th></tr>"+bp.screens.map(s=>"<tr><td>"+esc(s.name)+"</td><td>"+esc(s.purpose)+"</td></tr>").join("")+"</table>";
+  if(bp.dataModel&&bp.dataModel.length)h+="<h3>Data model</h3><table><tr><th>Collection</th><th>Fields</th></tr>"+bp.dataModel.map(d=>"<tr><td>"+esc(d.table)+"</td><td>"+esc(d.fields)+"</td></tr>").join("")+"</table>";
+  h+="<h3>What it is — and is not</h3><p>This is a working front-end prototype: real features, data saved in this browser. It is not a hosted app, and it has no user accounts or payments — add Firebase or Supabase for that, or download the code and extend it.</p>";
+  $("pane-blueprint").innerHTML=h||"<p>Blueprint unavailable for this build.</p>";
+}
+function showOutput(){
+  $("output").classList.add("show");
+  $("output").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showPane(name){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("on"));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.remove("on"));
+  event.target.classList.add("on");
+  $("pane-"+name).classList.add("on");
+}
+function saveHistory(name,idea){
+  try{
+    const h=JSON.parse(localStorage.getItem("tameer_history")||"[]");
+    h.unshift({name:name,idea:idea,at:new Date().toLocaleDateString()});
+    localStorage.setItem("tameer_history",JSON.stringify(h.slice(0,5)));
+    renderHistory();
+  }catch(e){}
+}
+function renderHistory(){
+  try{
+    const h=JSON.parse(localStorage.getItem("tameer_history")||"[]");
+    $("hist").innerHTML=h.length?"Recent builds: "+h.map(x=>"<button onclick=\"document.getElementById('idea').value="+JSON.stringify(x.idea).replace(/"/g,"&quot;")+";window.scrollTo({top:document.getElementById('studio').offsetTop-70,behavior:'smooth'})\">"+esc(x.name)+"</button>").join(" · "):"";
+  }catch(e){}
+}
+async function buildApp(){
+  const idea=$("idea").value.trim();
+  if(idea.length<8){status("Describe your idea first — one sentence is enough.","err");return}
+  if(!getKey()){toggleKeybox();status("Add your free Gemini key first — it takes a minute, and it stays on your device.","err");return}
+  const btn=$("buildBtn");btn.disabled=true;btn.textContent="🔨 Building…";
+  status("Tameer is writing your blueprint and prototype…");
+  try{
+    const raw=await callGemini(geminiPrompt(idea,false));
+    const b=extractBlocks(raw);
+    if(!b.html){throw new Error("The model returned no code. Try again, or rephrase the idea.")}
+    let bp=null;try{bp=b.json?JSON.parse(b.json):null}catch(e){}
+    current={code:b.html,blueprint:bp,name:(bp&&bp.appName?bp.appName.replace(/[^A-Za-z0-9-]/g,""):"tameer-app")};
+    $("previewFrame").srcdoc=b.html;
+    $("codePre").textContent=b.html;
+    renderBlueprint(bp||{});
+    showOutput();showPane("preview");
+    status("Built. Preview it above, refine it below, or download the code — it is yours.","ok");
+    saveHistory(current.name,idea);
+  }catch(err){
+    if(err.status===429){
+      status("Gemini's free quota is full right now (429). Wait a little, or copy your idea into any AI chat with this prompt: “Build a complete single-file HTML app for: "+idea+"”. Your key is fine — this is Google's daily limit.","err");
+    }else if(err.status===400){
+      status("Google rejected the key (400). Check it in the key box — get a fresh one free at aistudio.google.com/apikey.","err");
+    }else{
+      status("Build failed: "+err.message,"err");
+    }
+  }finally{btn.disabled=false;btn.textContent="🔨 Build my app"}
+}
+async function refineApp(){
+  const change=$("refineInput").value.trim();
+  if(!current.code){status("Build an app first, then refine it.","err");return}
+  if(change.length<3){status("Tell me the change in a few words.","err");return}
+  if(!getKey()){toggleKeybox();status("Add your free Gemini key first.","err");return}
+  status("Refining your app…");
+  try{
+    const raw=await callGemini(geminiPrompt(change,true,current.code));
+    const b=extractBlocks(raw);
+    if(!b.html){throw new Error("The model returned no code. Try again.")}
+    let bp=current.blueprint;try{if(b.json)bp=JSON.parse(b.json)}catch(e){}
+    current.code=b.html;current.blueprint=bp;
+    $("previewFrame").srcdoc=b.html;
+    $("codePre").textContent=b.html;
+    renderBlueprint(bp||{});
+    $("refineInput").value="";
+    status("Refined. Preview it above.","ok");
+  }catch(err){
+    status("Refine failed: "+(err.status===429?"Gemini's free quota is full right now — try again shortly.":err.message),"err");
+  }
+}
+function downloadCode(){
+  if(!current.code){status("Nothing to download yet — build an app first.","err");return}
+  const blob=new Blob([current.code],{type:"text/html"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=current.name+".html";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+function copyCode(){
+  if(!current.code){status("Nothing to copy yet — build an app first.","err");return}
+  navigator.clipboard.writeText(current.code).then(()=>status("Code copied.","ok"),()=>status("Copy failed — select the code tab and copy it by hand.","err"));
+}
+function copyBlueprint(){
+  const bp=current.blueprint;if(!bp){status("No blueprint yet — build an app first.","err");return}
+  const txt=bp.appName+"\n"+(bp.pitch||"")+"\n\nFeatures:\n"+(bp.features||[]).map(f=>"• "+f).join("\n")+"\n\nScreens:\n"+(bp.screens||[]).map(s=>"• "+s.name+" — "+s.purpose).join("\n");
+  navigator.clipboard.writeText(txt).then(()=>status("Blueprint copied.","ok"),()=>status("Copy failed.","err"));
+}
+renderTemplates();updateKeyBtn();renderHistory();
+</script>
+</body>
+</html>
