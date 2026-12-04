@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manazir — Free AI Video Studio</title>
+<meta name="description" content="Manazir is a free AI video studio in your browser: write scripts, make images, turn photos into motion video, edit on a timeline, export free, and download social videos from a link.">
+<style>
+:root{--em:#0D5C46;--emd:#0A4636;--gold:#B98A1E;--goldl:#E8C86A;--bg:#F7F5EF;--card:#FFFFFF;--ink:#1E2A26;--mut:#5A6B64;--line:#E3DDCF;--red:#B3261E;--green:#1B7A43}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--em)}
+header{background:linear-gradient(160deg,var(--em),var(--emd));color:#fff;padding:28px 18px 22px;text-align:center}
+header h1{margin:0;font-size:34px;letter-spacing:.5px}
+header h1 .ur{font-size:26px;color:var(--goldl)}
+header p{margin:8px auto 0;max-width:640px;color:#DCEBE4;font-size:16px}
+.badges{margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.badges span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 12px;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 10px}
+nav button{border:1px solid var(--line);background:#fff;color:var(--em);border-radius:20px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--em);color:#fff;border-color:var(--em)}
+main{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+section h2{margin:0 0 6px;color:var(--em);font-size:22px}
+section h3{margin:16px 0 6px;color:var(--em);font-size:17px}
+section p{margin:6px 0}
+.mut{color:var(--mut);font-size:14px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
+input[type=text],input[type=password],input[type=url],textarea,select{width:100%;padding:10px 12px;border:1px solid #C9C2AE;border-radius:9px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+button.btn{background:var(--em);color:#fff;border:0;border-radius:9px;padding:11px 18px;font-size:15px;cursor:pointer;margin:6px 6px 6px 0}
+button.btn.gold{background:var(--gold)}
+button.btn.ghost{background:#fff;color:var(--em);border:1px solid var(--em)}
+button.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1;min-width:140px}
+.log{background:#10201A;color:#CFE8DC;border-radius:9px;padding:12px;font-size:13px;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto;margin-top:10px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.log:empty{display:none}
+.out{margin-top:10px}
+.out img,.out video{max-width:100%;border-radius:10px;border:1px solid var(--line);display:block;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.grid figure{margin:0}
+.grid img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.grid figcaption{font-size:12px;color:var(--mut);margin-top:4px}
+.clip{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:#FBFAF6}
+.clip .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.clip img,.clip video{width:84px;height:60px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.clip input[type=text]{width:120px;padding:6px 8px;font-size:13px}
+.clip input[type=number]{width:74px;padding:6px 8px;font-size:13px;border:1px solid #C9C2AE;border-radius:9px}
+.clip .x{background:none;border:0;color:var(--red);font-size:18px;cursor:pointer;padding:4px 8px}
+canvas#stage{width:100%;background:#000;border-radius:10px;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--em);color:#fff}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#FBFAF6}
+details summary{font-weight:700;cursor:pointer;color:var(--em)}
+.tpl{border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;background:#FBFAF6}
+.tpl b{color:var(--em)}
+.note{background:#FFF8E1;border:1px solid var(--gold);border-radius:10px;padding:12px;font-size:14px;margin:10px 0}
+.warn{background:#FDECEA;border:1px solid #E8A49E;border-radius:10px;padding:12px;font-size:14px;margin:10px 0}
+.ok{color:var(--green);font-weight:700}
+.err{color:var(--red);font-weight:700}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+.pill{display:inline-block;background:#EAF3ED;color:var(--em);border-radius:14px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
+</style>
+</head>
+<body>
+<header>
+<h1>Manazir <span class="ur">مناظر</span></h1>
+<p>Free AI video studio in your browser — write the script, make the pictures, turn photos into motion video, edit it on a timeline, export it free, and download social videos from a link.</p>
+<div class="badges"><span>$0 forever</span><span>No sign-up</span><span>No watermark</span><span>Your files never leave your browser</span></div>
+</header>
+<nav id="tabs">
+<button data-tab="studio" class="on">Studio</button>
+<button data-tab="editor">Editor</button>
+<button data-tab="downloader">Downloader</button>
+<button data-tab="templates">Templates</button>
+<button data-tab="how">How it works</button>
+<button data-tab="compare">Compare</button>
+<button data-tab="pricing">Pricing</button>
+<button data-tab="faq">FAQ</button>
+</nav>
+<main>
+
+<section id="tab-studio">
+<h2>🎬 Studio — make a video from an idea</h2>
+<p class="mut">Type your idea. The Studio writes the script, makes the pictures, and turns them into a moving video — free, in your browser.</p>
+
+<label for="key">Your free Gemini key (BYOK)</label>
+<input type="password" id="key" placeholder="Paste your free Gemini API key — AI Studio" autocomplete="off">
+<p class="mut">Get one free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. It is saved only in this browser (localStorage) and sent only to Google. Script writing and image making use the free tier of your key. True AI motion video is a paid Google feature — see the gold button below, the cost is shown before you generate.</p>
+<div class="row"><button class="btn" id="saveKey">Save key</button><button class="btn ghost" id="clearKey">Forget key</button></div>
+<p id="keyState" class="mut"></p>
+
+<label for="idea">Your video idea</label>
+<textarea id="idea" placeholder="e.g. A 30-second ad for wireless earbuds — show the touchscreen case, ANC and battery, end with a call to action."></textarea>
+<div class="row">
+<div><label for="aud">Audience</label><input type="text" id="aud" value="Shoppers on TikTok and Instagram"></div>
+<div><label for="style">Style</label><select id="style"><option>Energetic ad</option><option>Calm explainer</option><option>Islamic reminder</option><option>Tutorial</option><option>Story / vlog</option><option>Product demo</option></select></div>
+<div><label for="dur">Length</label><select id="dur"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option></select></div>
+</div>
+<div class="row">
+<button class="btn" id="btnScript">1 · Write the script</button>
+<button class="btn" id="btnImages">2 · Make the pictures</button>
+<button class="btn gold" id="btnMotion">3 · Make motion video — FREE</button>
+</div>
+<p class="mut">Step 3 turns your pictures into a moving video (slow zoom and pan, crossfades, captions, your music if you add it) and renders it right here. No key needed, no cost, no waiting on a server.</p>
+<div class="out" id="scriptOut"></div>
+<div class="grid" id="imgGrid"></div>
+<div class="out" id="motionOut"></div>
+
+<h3>True AI motion video (optional, paid by Google)</h3>
+<p class="mut">This button calls Google's current video model, <b>Gemini Omni 1.2 Flash</b>, through the Interactions API. It makes a real 3–15 second clip with motion and sound from your prompt. <b>There is no free tier for it</b> — Google charges about <b>$0.07 a second at 720p</b> (about $0.56 for an 8-second clip), and your key must be on a billing-enabled project. The app shows the exact cost before it runs.</p>
+<div class="row">
+<div><label for="omniDur">Clip length</label><select id="omniDur"><option value="8">8 seconds (~$0.56)</option><option value="5">5 seconds (~$0.35)</option><option value="15">15 seconds (~$1.05)</option></select></div>
+<div><label for="omniAr">Shape</label><select id="omniAr"><option value="9:16">Vertical 9:16 (Reels / Shorts)</option><option value="16:9">Wide 16:9</option></select></div>
+</div>
+<button class="btn gold" id="btnOmni">Make AI motion clip — paid, about $0.56 for 8s</button>
+<div class="out" id="omniOut"></div>
+<div class="log" id="log"></div>
+</section>
+
+<section id="tab-editor" hidden>
+<h2>✂️ Editor — cut, caption, export</h2>
+<p class="mut">Add clips or photos, trim each one, add a caption line, pick the shape, add music, preview, and export. Export renders in your browser and downloads a WebM video — free, no watermark.</p>
+<label for="upMedia">Add clips or photos</label>
+<input type="file" id="upMedia" accept="video/*,image/*" multiple>
+<label for="upMusic">Add music (optional, mp3)</label>
+<input type="file" id="upMusic" accept="audio/*">
+<div class="row">
+<div><label for="aspect">Shape</label><select id="aspect"><option value="9:16" selected>Vertical 9:16 — Reels / Shorts / TikTok</option><option value="1:1">Square 1:1 — Feed</option><option value="16:9">Wide 16:9 — YouTube</option></select></div>
+<div><label for="expName">File name</label><input type="text" id="expName" value="manazir-video"></div>
+</div>
+<div id="clipList"><p class="mut">No clips yet. Add a video or a photo above — or send one here from the Downloader.</p></div>
+<canvas id="stage" width="720" height="1280"></canvas>
+<div class="row"><button class="btn" id="btnPreview">Preview</button><button class="btn gold" id="btnExport">Export video — FREE</button></div>
+<p class="mut" id="expState"></p>
+<div class="out" id="expOut"></div>
+</section>
+
+<section id="tab-downloader" hidden>
+<h2>⬇️ Downloader — save a social video from a link</h2>
+<p class="mut">Paste a link from YouTube, TikTok, Instagram, Facebook, X, Snapchat, Reddit, Pinterest and more. Manazir asks a free public Cobalt instance to find the video file, then you download it — or send it straight into the Editor.</p>
+<div class="note"><b>Only download videos you own or have permission to use.</b> Creators' work belongs to them; this tool is for your own clips, your own posts, and videos you have the right to reuse.</div>
+<label for="dlUrl">Video link</label>
+<input type="url" id="dlUrl" placeholder="https://www.tiktok.com/@someone/video/123…  or  https://youtu.be/…">
+<div class="row">
+<div><label for="dlQ">Quality</label><select id="dlQ"><option value="720" selected>720p</option><option value="1080">1080p</option><option value="480">480p</option><option value="max">Best available</option></select></div>
+<div><label for="dlMode">What to get</label><select id="dlMode"><option value="auto" selected>Video with sound</option><option value="audio">Audio only (mp3)</option><option value="mute">Video, no sound</option></select></div>
+</div>
+<button class="btn" id="btnDl">Get the video</button>
+<p class="mut">How it works: the link is sent to a free public Cobalt instance (tried in order: co.wuk.sh, cobalt.api.timelessnesses.me, api.cobalt.tools). Cobalt is open-source software; its public instances are free, rate-limited, and sometimes busy — if one fails, Manazir tries the next and tells you plainly. You can also paste your own Cobalt instance URL below. The video file itself comes from the platform's own servers.</p>
+<label for="dlInstance">Your own Cobalt instance (optional)</label>
+<input type="url" id="dlInstance" placeholder="https://your-instance.example — leave blank to use the public ones">
+<div class="out" id="dlOut"></div>
+<div class="log" id="dlLog"></div>
+</section>
+
+<section id="tab-templates" hidden>
+<h2>📋 Templates — start from a proven video</h2>
+<p class="mut">Pick one and the Studio fills in the idea for you.</p>
+<div class="tpl"><b>🛍️ Product ad</b><p>A 30-second ad for wireless earbuds — show the touchscreen case, ANC and battery, end with a call to action.</p><button class="btn" data-tpl="product">Use this template</button></div>
+<div class="tpl"><b>🪝 Reel hook</b><p>A 15-second hook reel: three mistakes beginners make with AI tools — fast cuts, bold captions, one clear takeaway.</p><button class="btn" data-tpl="hook">Use this template</button></div>
+<div class="tpl"><b>📖 Tutorial explainer</b><p>A 60-second tutorial: how to make a free AI video from a photo, step by step, in plain words.</p><button class="btn" data-tpl="tutorial">Use this template</button></div>
+<div class="tpl"><b>🌙 Islamic reminder</b><p>A 30-second reminder: the value of the morning adhkar, calm voice, simple words, one ayah at the end.</p><button class="btn" data-tpl="islamic">Use this template</button></div>
+<div class="tpl"><b>🎉 Promo / sale</b><p>A 15-second sale announcement: 50% off this week only, show three products, end with the shop link.</p><button class="btn" data-tpl="promo">Use this template</button></div>
+<div class="tpl"><b>📚 Story / vlog</b><p>A 30-second story: how I built my first product in one morning — the idea, the build, the lesson.</p><button class="btn" data-tpl="story">Use this template</button></div>
+</section>
+
+<section id="tab-how" hidden>
+<h2>⚙️ How it works</h2>
+<p><b>1. Describe it.</b> Type your idea in the Studio, or pick a template.</p>
+<p><b>2. AI writes and draws.</b> Your free Gemini key writes the script and makes the pictures (image generation uses the free tier of your key).</p>
+<p><b>3. Photos become motion video.</b> The free motion button pans, zooms and crossfades your pictures into a moving video with captions — rendered in your browser, no server, no cost.</p>
+<p><b>4. Edit and export.</b> Trim clips, add captions and music in the Editor, pick 9:16, 1:1 or 16:9, and export a WebM video — free, no watermark.</p>
+<p><b>5. Download social videos.</b> Paste any video link in the Downloader. A free public Cobalt instance finds the file; you download it or send it straight into the Editor.</p>
+<p><b>6. True AI motion (optional, paid).</b> If your key has billing enabled, the gold button calls Gemini Omni 1.2 Flash for a real 3–15 second clip with sound — about $0.07 a second at 720p. The cost is shown before it runs.</p>
+<div class="note"><b>Your key and your files stay yours.</b> The key lives only in this browser's storage. Your videos and photos are never uploaded to any server by Manazir — the AI calls go to Google, the downloads go through the public Cobalt instance you see, and everything else runs on your own machine.</div>
+</section>
+
+<section id="tab-compare" hidden>
+<h2>⚖️ Manazir vs the others</h2>
+<p class="mut">Figures checked 4 Dec 2026. Cardboard's prices are from its own pricing page; other tools' free tiers change, so check theirs before you pay.</p>
+<table>
+<tr><th></th><th>Manazir</th><th>Cardboard</th><th>Kling</th><th>CapCut</th></tr>
+<tr><td><b>Price</b></td><td>Free $0 forever</td><td>$8–$175 a month</td><td>Free plan with daily credits on the web</td><td>Free plan; some AI features paid</td></tr>
+<tr><td><b>AI video editor</b></td><td>Yes — timeline, trim, captions, music</td><td>Yes — the main product</td><td>No editor</td><td>Yes — the main product</td></tr>
+<tr><td><b>Video from a photo</b></td><td>Yes — free motion video in the browser</td><td>Yes — needs Starter $29/mo for generative credits</td><td>Yes — image-to-video, uses credits</td><td>Yes — some templates and effects</td></tr>
+<tr><td><b>True AI motion video</b></td><td>Yes — Gemini Omni, paid by Google (~$0.07/sec), your key</td><td>Yes — generative credits on paid plans</td><td>Yes — Kling models, uses credits</td><td>Yes — some AI generation, paid</td></tr>
+<tr><td><b>Social video downloader</b></td><td>Yes — YouTube, TikTok, Instagram, Facebook, X and more</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td><b>Watermark</b></td><td>None</td><td>Lite exports carry a watermark</td><td>Free exports may carry one</td><td>Some exports carry one</td></tr>
+<tr><td><b>Sign-up</b></td><td>None — your own Gemini key only</td><td>Account + card for paid plans</td><td>Account needed</td><td>Account needed</td></tr>
+</table>
+</section>
+
+<section id="tab-pricing" hidden>
+<h2>💰 Pricing</h2>
+<p><b>Free — $0, forever.</b> The whole Studio, the Editor, the motion-video render, the Downloader and the templates. No account, no card, no watermark. AI script writing and image making run on your own free Gemini key; if Google's free tier is busy, the app says so and you retry.</p>
+<p><b>Pro — coming soon.</b> No price yet. The idea is a hosted version with a shared key pool and higher limits for people who don't want to bring their own key. It will only be announced when it exists — nothing to pay for today.</p>
+<p class="mut">The only money in this app today is Google's own charge for true AI motion video: about $0.07 a second at 720p through Gemini Omni 1.2 Flash, paid to Google on your key, shown before you generate. Manazir takes nothing.</p>
+</section>
+
+<section id="tab-faq" hidden>
+<h2>❓ Straight answers</h2>
+<details><summary>Is it really free?</summary><p>Yes. The Studio, Editor, motion video and Downloader cost nothing and run in your browser. AI scripts and images use the free tier of your own Gemini key. The only paid part is true AI motion video — Google charges about $0.07 a second for it and your key must have billing on. That button shows the cost before it runs, and you can ignore it forever.</p></details>
+<details><summary>Why no Veo?</summary><p>Google shut down the Veo 3.1 preview models on the Gemini API on 22 October 2026. The current video model on an AI Studio key is Gemini Omni 1.2 Flash — paid only, no free tier. Manazir uses it, and says so plainly.</p></details>
+<details><summary>What can the Downloader get?</summary><p>Links from YouTube, TikTok, Instagram, Facebook, X, Snapchat, Reddit, Pinterest and more. It asks a free public Cobalt instance to find the video file. If an instance is busy or a platform blocks the request, the app tells you and tries the next one. Some platforms change their defences often — a link that fails today may work tomorrow, and the app never pretends otherwise.</p></details>
+<details><summary>Can I download anyone's video?</summary><p>Only videos you own or have permission to use. Downloading someone else's work to repost as your own is not what this is for.</p></details>
+<details><summary>What format does Export use?</summary><p>WebM (VP9 video). It plays on phones, in browsers and in most editors. If you need MP4, convert it free with HandBrake or an online converter — the file is yours.</p></details>
+<details><summary>Where do my files go?</summary><p>Nowhere. Everything runs in your browser. Your Gemini key stays in your browser's storage, your clips stay on your machine, and Manazir has no server and no account system.</p></details>
+<details><summary>Why does the free motion video look like a slideshow?</summary><p>Because it is one, honestly: your pictures, moving with slow zooms, pans and crossfades, plus captions and music. It is the free way to turn photos into video. True AI motion — where the picture itself moves — is the paid Omni button.</p></details>
+</section>
+
+</main>
+<footer>Manazir مناظر — a free video studio by Dr. S. Ahmad · Mindful Designes · Built 4 Dec 2026 · Runs on your own free Gemini key · True AI motion video is paid by Google, about $0.07/sec at 720p, no free tier · Downloader uses free public Cobalt instances — only download videos you own or have permission to use.</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const logEl=$("log"), dlLogEl=$("dlLog");
+function log(m){ if(logEl){ logEl.textContent+=(logEl.textContent?"\n":"")+m; logEl.scrollTop=logEl.scrollHeight; } }
+function dlog(m){ if(dlLogEl){ dlLogEl.textContent+=(dlLogEl.textContent?"\n":"")+m; dlLogEl.scrollTop=dlLogEl.scrollHeight; } }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+/* Tabs */
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  document.querySelectorAll("main>section").forEach(s=>s.hidden=true);
+  const t=$("tab-"+b.dataset.tab); if(t) t.hidden=false;
+  window.scrollTo({top:0,behavior:"smooth"});
+}));
+
+/* Gemini key */
+const KEY_LS="manazir_gemini_key";
+function getKey(){ return ($("key").value||"").trim() || (localStorage.getItem(KEY_LS)||""); }
+function refreshKeyState(){ const k=localStorage.getItem(KEY_LS); $("keyState").textContent = k ? "Key saved in this browser. (Hidden for safety.)" : "No key saved yet — paste one above to use the AI features."; }
+$("saveKey").addEventListener("click",()=>{ const k=($("key").value||"").trim(); if(!k){ alert("Paste your Gemini key first."); return; } localStorage.setItem(KEY_LS,k); $("key").value=""; refreshKeyState(); log("Key saved in this browser."); });
+$("clearKey").addEventListener("click",()=>{ localStorage.removeItem(KEY_LS); $("key").value=""; refreshKeyState(); log("Key forgotten."); });
+refreshKeyState();
+
+/* Gemini calls */
+async function geminiText(prompt){
+  const key=getKey(); if(!key) throw new Error("Add your free Gemini key first (top of the Studio).");
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error("Gemini: "+(j.error&&j.error.message?j.error.message:"HTTP "+r.status));
+  const t=j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts?j.candidates[0].content.parts.map(p=>p.text||"").join(""):"";
+  if(!t) throw new Error("Gemini returned no text. Try again.");
+  return t;
+}
+async function geminiImage(prompt){
+  const key=getKey(); if(!key) throw new Error("Add your free Gemini key first (top of the Studio).");
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:["TEXT","IMAGE"]}})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error("Gemini image: "+(j.error&&j.error.message?j.error.message:"HTTP "+r.status));
+  const parts=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];
+  for(const p of parts){ if(p.inlineData&&p.inlineData.data) return "data:"+(p.inlineData.mimeType||"image/png")+";base64,"+p.inlineData.data; }
+  throw new Error("Gemini returned no image. The free image tier may be busy — try again in a minute.");
+}
+
+/* Studio state */
+let studioScript="";
+let studioImages=[]; /* {src, caption} */
+
+/* 1. Script */
+$("btnScript").addEventListener("click",async()=>{
+  const idea=($("idea").value||"").trim(); if(!idea){ alert("Type your video idea first."); return; }
+  const btn=$("btnScript"); btn.disabled=true; log("Writing your script…");
+  try{
+    const prompt="Write a short video script for this idea: \""+idea+"\"\nAudience: "+$("aud").value+"\nStyle: "+$("style").value+"\nLength: about "+$("dur").value+" seconds.\nGive: a hook line, then 4-6 short scenes, each with one line of on-screen caption and one line of voiceover, then a closing call to action. Plain words, no jargon. Keep every caption under 8 words.";
+    studioScript=await geminiText(prompt);
+    $("scriptOut").innerHTML="<h3>Your script</h3><pre style='white-space:pre-wrap;font-family:inherit'>"+esc(studioScript)+"</pre><button class='btn ghost' id='copyScript'>Copy script</button>";
+    $("copyScript").addEventListener("click",()=>{ navigator.clipboard.writeText(studioScript); log("Script copied."); });
+    log("Script ready.");
+  }catch(e){ log("Script failed: "+e.message); alert(e.message); }
+  btn.disabled=false;
+});
+
+/* 2. Images */
+$("btnImages").addEventListener("click",async()=>{
+  const idea=($("idea").value||"").trim(); if(!idea){ alert("Type your video idea first."); return; }
+  const btn=$("btnImages"); btn.disabled=true; log("Making 4 pictures… (one at a time, this takes a minute)");
+  try{
+    const scenes=[
+      "Opening hero shot, bold and bright, vertical 9:16 feel",
+      "Close-up product or subject detail, warm light",
+      "A person using it / the benefit in real life",
+      "Closing shot with space at the bottom for a call to action"
+    ];
+    studioImages=[];
+    $("imgGrid").innerHTML="";
+    for(let i=0;i<4;i++){
+      log("Picture "+(i+1)+" of 4…");
+      const src=await geminiImage("Vertical social-media video still, "+scenes[i]+", for this video: \""+idea+"\" Style: "+$("style").value+". Photorealistic, clean, no text or watermark in the image.");
+      studioImages.push({src:src,caption:scenes[i]});
+      const fig=document.createElement("figure");
+      fig.innerHTML="<img src='"+src+"' alt=''><figcaption>"+esc(scenes[i])+"</figcaption>";
+      $("imgGrid").appendChild(fig);
+    }
+    log("4 pictures ready. Step 3 turns them into motion video.");
+  }catch(e){ log("Pictures failed: "+e.message); alert(e.message); }
+  btn.disabled=false;
+});
+</script>
+
+<script>
+"use strict";
+/* ---------- shared render engine: clips -> canvas -> WebM ---------- */
+function loadImage(src){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>rej(new Error("Could not load an image.")); im.src=src; }); }
+function dimsFor(aspect){ if(aspect==="1:1") return [720,720]; if(aspect==="16:9") return [1280,720]; return [720,1280]; }
+function pickMime(){ const c=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"]; for(const m of c){ try{ if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m)) return m; }catch(e){} } return ""; }
+function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function wrapText(ctx,text,maxW){ const words=String(text).split(/\s+/); const lines=[]; let cur=""; for(const w of words){ const t=cur?cur+" "+w:w; if(ctx.measureText(t).width>maxW&&cur){ lines.push(cur); cur=w; } else cur=t; } if(cur) lines.push(cur); return lines; }
+function drawCaption(ctx,text,W,H){
+  if(!text) return;
+  const fs=Math.round(W*0.045);
+  ctx.font="bold "+fs+"px system-ui, sans-serif";
+  const lines=wrapText(ctx,text,W*0.86);
+  const lh=fs*1.25, pad=14, bh=lines.length*lh+pad*2, y=H-bh-40;
+  ctx.fillStyle="rgba(0,0,0,0.55)"; roundRect(ctx,W*0.05,y,W*0.9,bh,12); ctx.fill();
+  ctx.fillStyle="#fff"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  lines.forEach((ln,i)=>ctx.fillText(ln,W/2,y+pad+lh*(i+0.5)));
+}
+function drawCover(ctx,src,W,H,scale,dx,dy){
+  const s=Math.max(W/src.width,H/src.height)*scale;
+  const w=src.width*s, h=src.height*s;
+  ctx.drawImage(src,(W-w)/2+dx,(H-h)/2+dy,w,h);
+}
+function raf(){ return new Promise(r=>requestAnimationFrame(r)); }
+async function drawImageSlide(ctx,im,clip,W,H){
+  const dur=Math.max(1,clip.dur||3);
+  const t0=performance.now();
+  const zoomIn=clip.dir!==1; /* alternate direction */
+  while(true){
+    const t=(performance.now()-t0)/1000;
+    if(t>=dur) break;
+    const p=t/dur;
+    const scale=zoomIn?1.0+0.10*p:1.10-0.10*p;
+    const dx=(zoomIn?-1:1)*10*p, dy=(zoomIn?1:-1)*6*p;
+    ctx.fillStyle="#000"; ctx.fillRect(0,0,W,H);
+    drawCover(ctx,im,W,H,scale,dx,dy);
+    const fade=Math.min(1,Math.min(t, dur-t)/0.4);
+    if(fade<1){ ctx.fillStyle="rgba(0,0,0,"+(1-fade)+")"; ctx.fillRect(0,0,W,H); }
+    drawCaption(ctx,clip.caption,W,H);
+    await raf();
+  }
+}
+async function drawVideoClip(ctx,clip,W,H){
+  const v=document.createElement("video");
+  v.src=clip.src; v.muted=true; v.playsInline=true; v.preload="auto";
+  await new Promise((res,rej)=>{ v.onloadedmetadata=()=>res(); v.onerror=()=>rej(new Error("Could not load a video clip.")); });
+  const start=Math.max(0,clip.start||0), end=Math.min(v.duration||0, clip.end||v.duration||0);
+  if(!(end>start)) throw new Error("Clip end must be after its start.");
+  v.currentTime=start;
+  await new Promise((res)=>{ v.onseeked=()=>res(); });
+  await v.play().catch(()=>{});
+  while(true){
+    if(v.currentTime>=end||v.ended) break;
+    ctx.fillStyle="#000"; ctx.fillRect(0,0,W,H);
+    drawCover(ctx,v,W,H,1,0,0);
+    drawCaption(ctx,clip.caption,W,H);
+    await raf();
+  }
+  v.pause();
+}
+let stopRender=false;
+async function renderClips(clips,aspect,musicFile,record){
+  if(!clips.length) throw new Error("Add a clip first.");
+  const wh=dimsFor(aspect), W=wh[0], H=wh[1];
+  const canvas=$("stage"); canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext("2d");
+  const stream=canvas.captureStream(30);
+  let rec=null, chunks=[];
+  let audioCtx=null, musicEl=null;
+  if(musicFile){
+    try{
+      musicEl=new Audio(URL.createObjectURL(musicFile)); musicEl.loop=true;
+      audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      const src=audioCtx.createMediaElementSource(musicEl);
+      const dest=audioCtx.createMediaStreamDestination();
+      src.connect(dest); src.connect(audioCtx.destination);
+      dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+    }catch(e){ log("Music could not be attached: "+e.message); musicEl=null; }
+  }
+  if(record){
+    const mime=pickMime();
+    rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:5000000}:{videoBitsPerSecond:5000000});
+    rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+    rec.start(250);
+  }
+  if(musicEl){ try{ await musicEl.play(); }catch(e){} }
+  stopRender=false;
+  try{
+    for(let i=0;i<clips.length;i++){
+      if(stopRender) break;
+      const c=clips[i];
+      if(c.kind==="image"){ const im=await loadImage(c.src); await drawImageSlide(ctx,im,c,W,H); }
+      else { await drawVideoClip(ctx,c,W,H); }
+    }
+  } finally {
+    if(musicEl){ musicEl.pause(); }
+    if(rec&&rec.state!=="inactive"){ await new Promise(res=>{ rec.onstop=res; rec.stop(); }); }
+    if(audioCtx){ audioCtx.close().catch(()=>{}); }
+  }
+  if(record) return new Blob(chunks,{type:(rec&&rec.mimeType)||"video/webm"});
+  return null;
+}
+
+/* ---------- Studio step 3: free motion video ---------- */
+$("btnMotion").addEventListener("click",async()=>{
+  if(!studioImages.length){ alert("Make the pictures first (step 2)."); return; }
+  const btn=$("btnMotion"); btn.disabled=true;
+  const total=parseInt($("dur").value,10)||30;
+  const per=Math.max(2,total/studioImages.length);
+  log("Rendering motion video ("+total+"s, "+studioImages.length+" pictures)… this takes about "+total+" seconds. Keep this tab open.");
+  try{
+    const clips=studioImages.map((im,i)=>({kind:"image",src:im.src,dur:per,caption:(studioScript?studioScript.split("\n").filter(l=>l.trim())[i]||"":"")||im.caption,dir:i%2}));
+    const blob=await renderClips(clips,$("aspect").value,null,true);
+    const url=URL.createObjectURL(blob);
+    $("motionOut").innerHTML="<h3>Your motion video — free</h3><video controls src='"+url+"'></video><p><a download='manazir-motion-video.webm' href='"+url+"'>Download the video (.webm)</a></p><p class='mut'>Add it to the Editor to trim it or add music.</p>";
+    $("motionOut").querySelector("video").scrollIntoView({behavior:"smooth",block:"center"});
+    log("Motion video ready.");
+  }catch(e){ log("Motion video failed: "+e.message); alert(e.message); }
+  btn.disabled=false;
+});
+
+/* ---------- True AI motion video (Gemini Omni, paid) ---------- */
+function findVideoInJson(j){
+  let found=null;
+  (function walk(x){
+    if(found||x==null) return;
+    if(typeof x==="string"){
+      if(x.indexOf("data:video")===0){ found={dataUrl:x}; return; }
+      if(/generativelanguage\.googleapis\.com\/v1beta\/files\//.test(x)){ found={uri:x}; return; }
+      return;
+    }
+    if(Array.isArray(x)){ x.forEach(walk); return; }
+    if(typeof x==="object"){
+      if(x.data&&typeof x.data==="string"&&x.data.length>1000){ found={b64:x.data,mime:x.mimeType||"video/mp4"}; return; }
+      if(x.uri&&typeof x.uri==="string"){ found={uri:x.uri}; return; }
+      Object.keys(x).forEach(k=>walk(x[k]));
+    }
+  })(j);
+  return found;
+}
+$("btnOmni").addEventListener("click",async()=>{
+  const secs=parseInt($("omniDur").value,10)||8;
+  const ar=$("omniAr").value;
+  const cost=(secs*0.07).toFixed(2);
+  const idea=($("idea").value||"").trim();
+  if(!idea){ alert("Type your video idea first."); return; }
+  if(!confirm("This uses your billing-enabled Gemini key. Google charges about $0.07 a second at 720p — about $"+cost+" for a "+secs+"-second clip. There is no free tier for video. Continue?")) return;
+  const btn=$("btnOmni"); btn.disabled=true; log("Asking Gemini Omni for a "+secs+"s "+ar+" clip… this takes 60–90 seconds.");
+  try{
+    const key=getKey(); if(!key) throw new Error("Add your Gemini key first (top of the Studio).");
+    const ctrl=new AbortController(); const to=setTimeout(()=>ctrl.abort(),240000);
+    let r,j;
+    try{
+      r=await fetch("https://generativelanguage.googleapis.com/v1beta/interactions?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"gemini-omni-1.2-flash",input:idea,response_format:{type:"video",duration:secs+"s",aspect_ratio:ar,delivery:"uri"}}),signal:ctrl.signal});
+      j=await r.json().catch(()=>({}));
+    } finally { clearTimeout(to); }
+    if(!r.ok) throw new Error("Gemini: "+(j.error&&j.error.message?j.error.message:"HTTP "+r.status)+" — video needs a billing-enabled key; a free key is rejected.");
+    const found=findVideoInJson(j);
+    let blob=null;
+    if(found&&found.dataUrl){ const b64=found.dataUrl.split(",")[1]; const bin=atob(b64); const arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i); blob=new Blob([arr],{type:"video/mp4"}); }
+    else if(found&&found.b64){ const bin=atob(found.b64); const arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i); blob=new Blob([arr],{type:found.mime}); }
+    else if(found&&found.uri){
+      const sep=found.uri.indexOf("?")>=0?"&":"?";
+      const fr=await fetch(found.uri+sep+"key="+encodeURIComponent(key));
+      if(!fr.ok) throw new Error("Got the video link but the file download failed (HTTP "+fr.status+").");
+      blob=await fr.blob();
+    }
+    if(!blob){ log("Omni answered, but I could not read a video out of its reply. First 500 characters: "+JSON.stringify(j).slice(0,500)); throw new Error("Gemini answered but no video file came back in a form I recognise. The reply is in the log above."); }
+    const url=URL.createObjectURL(blob);
+    $("omniOut").innerHTML="<h3>Your AI motion clip</h3><video controls src='"+url+"'></video><p><a download='manazir-ai-clip.mp4' href='"+url+"'>Download the clip (.mp4)</a></p>";
+    log("AI motion clip ready — about $"+cost+" on your key.");
+  }catch(e){ log("AI motion clip failed: "+e.message); alert(e.message); }
+  btn.disabled=false;
+});
+
+/* ---------- Editor ---------- */
+let clips=[]; let musicFile=null;
+function addClip(c){ clips.push(c); renderClipList(); }
+$("upMedia").addEventListener("change",async e=>{
+  const files=Array.from(e.target.files||[]);
+  for(const f of files){
+    const url=URL.createObjectURL(f);
+    const isVideo=f.type.indexOf("video")===0;
+    let dur=3;
+    if(isVideo){
+      const v=document.createElement("video"); v.preload="metadata"; v.src=url;
+      await new Promise(res=>{ v.onloadedmetadata=()=>res(); v.onerror=()=>res(); });
+      dur=v.duration||0;
+      addClip({kind:"video",src:url,name:f.name,start:0,end:Math.min(dur,30),caption:""});
+    } else {
+      addClip({kind:"image",src:url,name:f.name,start:0,end:0,dur:3,caption:""});
+    }
+  }
+  e.target.value="";
+  log(files.length+" file(s) added to the Editor.");
+});
+$("upMusic").addEventListener("change",e=>{ musicFile=(e.target.files||[])[0]||null; log(musicFile?("Music attached: "+musicFile.name):"Music removed."); });
+function renderClipList(){
+  const box=$("clipList");
+  if(!clips.length){ box.innerHTML="<p class='mut'>No clips yet. Add a video or a photo above — or send one here from the Downloader.</p>"; return; }
+  box.innerHTML="";
+  clips.forEach((c,i)=>{
+    const d=document.createElement("div"); d.className="clip";
+    const thumb=c.kind==="video"?"<video src='"+c.src+"#t=0.1' muted playsinline></video>":"<img src='"+c.src+"' alt=''>";
+    let fields="";
+    if(c.kind==="video"){
+      fields="<label style='display:inline'>Start <input type='number' step='0.1' min='0' value='"+c.start+"' data-f='start'></label> <label style='display:inline'>End <input type='number' step='0.1' min='0' value='"+c.end+"' data-f='end'></label>";
+    } else {
+      fields="<label style='display:inline'>Seconds <input type='number' step='0.5' min='1' max='30' value='"+c.dur+"' data-f='dur'></label>";
+    }
+    fields+="<label style='display:inline'>Caption <input type='text' placeholder='on-screen line' value='"+esc(c.caption||"")+"' data-f='caption'></label>";
+    d.innerHTML="<div class='top'>"+thumb+"<b>"+esc(c.name)+"</b> "+fields+"<button class='x' title='Remove'>×</button></div>";
+    d.querySelector(".x").addEventListener("click",()=>{ clips.splice(i,1); renderClipList(); });
+    d.querySelectorAll("input").forEach(inp=>inp.addEventListener("change",()=>{
+      const f=inp.dataset.f;
+      if(f==="caption") c.caption=inp.value;
+      else c[f]=parseFloat(inp.value)||0;
+      if(f==="start"&&c.end<=c.start) c.end=c.start+1;
+    }));
+    box.appendChild(d);
+  });
+}
+$("btnPreview").addEventListener("click",async()=>{
+  const btn=$("btnPreview"); btn.disabled=true; $("expState").textContent="Playing the preview on the canvas…";
+  try{ await renderClips(clips,$("aspect").value,musicFile,false); $("expState").textContent="Preview finished."; }
+  catch(e){ $("expState").textContent="Preview failed: "+e.message; }
+  btn.disabled=false;
+});
+$("btnExport").addEventListener("click",async()=>{
+  if(!clips.length){ alert("Add a clip first."); return; }
+  const btn=$("btnExport"); btn.disabled=true; $("expState").textContent="Rendering your video… this takes as long as the video is. Keep this tab open.";
+  try{
+    const blob=await renderClips(clips,$("aspect").value,musicFile,true);
+    const url=URL.createObjectURL(blob);
+    const name=(($("expName").value||"manazir-video").replace(/[^a-z0-9-_]+/gi,"-")||"manazir-video")+".webm";
+    $("expOut").innerHTML="<h3>Your video is ready</h3><video controls src='"+url+"'></video><p><a download='"+name+"' href='"+url+"'>Download "+esc(name)+"</a></p>";
+    $("expState").textContent="Done — free, no watermark.";
+  }catch(e){ $("expState").textContent="Export failed: "+e.message; alert(e.message); }
+  btn.disabled=false;
+});
+
+/* ---------- Downloader (Cobalt public instances) ---------- */
+const COBALT_INSTANCES=["https://co.wuk.sh","https://cobalt.api.timelessnesses.me","https://api.cobalt.tools"];
+function detectPlatform(u){
+  const s=u.toLowerCase();
+  if(/youtu\.?be/.test(s)) return "YouTube";
+  if(/tiktok\.com/.test(s)) return "TikTok";
+  if(/instagram\.com/.test(s)) return "Instagram";
+  if(/facebook\.com|fb\.watch/.test(s)) return "Facebook";
+  if(/x\.com|twitter\.com/.test(s)) return "X / Twitter";
+  if(/snapchat\.com/.test(s)) return "Snapchat";
+  if(/reddit\.com/.test(s)) return "Reddit";
+  if(/pinterest\./.test(s)) return "Pinterest";
+  if(/vimeo\.com/.test(s)) return "Vimeo";
+  if(/soundcloud\.com/.test(s)) return "SoundCloud";
+  return "Link";
+}
+async function cobaltResolve(link,quality,mode){
+  const custom=($("dlInstance").value||"").trim().replace(/\/+$/,"");
+  const instances=custom?[custom].concat(COBALT_INSTANCES):COBALT_INSTANCES;
+  for(const inst of instances){
+    dlog("Trying "+inst+" …");
+    try{
+      const r=await fetch(inst+"/",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({url:link,videoQuality:quality,filenameStyle:"basic",downloadMode:mode})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok){ dlog(inst+" said HTTP "+r.status+"."); continue; }
+      if(j.status==="error"){ dlog(inst+": "+(j.error&&j.error.code?j.error.code:"error")); continue; }
+      if(j.url||(j.picker&&j.picker.length)){ dlog("Got it from "+inst+"."); return {inst:inst,data:j}; }
+      dlog(inst+" returned nothing usable.");
+    }catch(e){ dlog(inst+" failed: "+e.message); }
+  }
+  return null;
+}
+async function fetchBlobOrOpen(url,filename){
+  try{
+    const r=await fetch(url);
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return await r.blob();
+  }catch(e){
+    window.open(url,"_blank");
+    return null;
+  }
+}
+function dlButtons(container,items){
+  items.forEach(it=>{
+    const row=document.createElement("div"); row.className="clip";
+    const isVid=it.type!=="audio";
+    row.innerHTML="<div class='top'><b>"+esc(it.label||(isVid?"Video":"Audio"))+"</b><button class='btn' data-a='dl'>Download</button>"+(isVid?"<button class='btn ghost' data-a='edit'>Send to Editor</button>":"")+"</div>";
+    if(it.thumb){ const im=document.createElement("img"); im.src=it.thumb; im.style.width="120px"; im.style.height="auto"; row.appendChild(im); }
+    row.querySelector("[data-a=dl]").addEventListener("click",async ev=>{
+      ev.target.disabled=true; ev.target.textContent="Getting it…";
+      const blob=await fetchBlobOrOpen(it.url,it.filename||"manazir-download");
+      if(blob){ const u=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=u; a.download=it.filename||"manazir-download"; a.click(); }
+      ev.target.disabled=false; ev.target.textContent="Download";
+    });
+    const ed=row.querySelector("[data-a=edit]");
+    if(ed) ed.addEventListener("click",async ev=>{
+      ev.target.disabled=true; ev.target.textContent="Sending…";
+      const blob=await fetchBlobOrOpen(it.url,it.filename||"manazir-download");
+      if(blob){
+        const u=URL.createObjectURL(blob);
+        const v=document.createElement("video"); v.preload="metadata"; v.src=u;
+        await new Promise(res=>{ v.onloadedmetadata=()=>res(); v.onerror=()=>res(); });
+        addClip({kind:"video",src:u,name:it.filename||"downloaded-video",start:0,end:Math.min(v.duration||30,30),caption:""});
+        document.querySelector("[data-tab=editor]").click();
+        log("Sent to the Editor.");
+      }
+      ev.target.disabled=false; ev.target.textContent="Send to Editor";
+    });
+    container.appendChild(row);
+  });
+}
+$("btnDl").addEventListener("click",async()=>{
+  const link=($("dlUrl").value||"").trim();
+  if(!/^https?:\/\//i.test(link)){ alert("Paste a full link starting with https://"); return; }
+  const btn=$("btnDl"); btn.disabled=true; $("dlOut").innerHTML=""; dlLogEl.textContent="";
+  const platform=detectPlatform(link);
+  dlog("Platform: "+platform);
+  dlog("Asking a free public Cobalt instance to find the video…");
+  try{
+    const res=await cobaltResolve(link,$("dlQ").value,$("dlMode").value);
+    if(!res){ $("dlOut").innerHTML="<div class='warn'><b>Could not get this one.</b> All three public instances failed or the platform blocked the request. Try again in a minute, try a different link, or paste your own Cobalt instance above. The app never pretends a failed download worked.</div>"; btn.disabled=false; return; }
+    const j=res.data;
+    $("dlOut").innerHTML="<p><span class='pill'>"+esc(platform)+"</span> <span class='ok'>Found it</span> <span class='mut'>via "+esc(res.inst)+"</span></p>";
+    if(j.picker&&j.picker.length){
+      dlButtons($("dlOut"),j.picker.map(p=>({url:p.url,label:(p.type||"media")+" — "+(p.url||"").split("/").pop().slice(0,40),filename:j.filename||"manazir-download",thumb:p.thumb,type:p.type})));
+    } else if(j.url){
+      if(j.filename) dlog("File: "+j.filename);
+      dlButtons($("dlOut"),[{url:j.url,label:($("dlMode").value==="audio"?"Audio (mp3)":"Video"),filename:j.filename||"manazir-download",type:$("dlMode").value==="audio"?"audio":"video"}]);
+      if(/\.(mp4|webm|mov)($|\?)/i.test(j.url)||j.status==="stream"||j.status==="redirect"){
+        const v=document.createElement("video"); v.controls=true; v.src=j.url; v.style.marginTop="10px"; $("dlOut").appendChild(v);
+      }
+    }
+  }catch(e){ dlog("Download failed: "+e.message); $("dlOut").innerHTML="<div class='warn'><b>Something went wrong:</b> "+esc(e.message)+"</div>"; }
+  btn.disabled=false;
+});
+
+/* ---------- Templates ---------- */
+const TPLS={
+  product:{idea:"A 30-second ad for wireless earbuds — show the touchscreen case, ANC and battery, end with a call to action.",style:"Product demo"},
+  hook:{idea:"A 15-second hook reel: three mistakes beginners make with AI tools — fast cuts, bold captions, one clear takeaway.",style:"Energetic ad"},
+  tutorial:{idea:"A 60-second tutorial: how to make a free AI video from a photo, step by step, in plain words.",style:"Tutorial"},
+  islamic:{idea:"A 30-second reminder: the value of the morning adhkar, calm voice, simple words, one ayah at the end.",style:"Islamic reminder"},
+  promo:{idea:"A 15-second sale announcement: 50% off this week only, show three products, end with the shop link.",style:"Energetic ad"},
+  story:{idea:"A 30-second story: how I built my first product in one morning — the idea, the build, the lesson.",style:"Story / vlog"}
+};
+document.querySelectorAll("[data-tpl]").forEach(b=>b.addEventListener("click",()=>{
+  const t=TPLS[b.dataset.tpl]; if(!t) return;
+  $("idea").value=t.idea; $("style").value=t.style;
+  document.querySelector("[data-tab=studio]").click();
+  log("Template loaded in the Studio. Press 1 to write the script.");
+}));
+renderClipList();
+</script>
+</body>
+</html>
