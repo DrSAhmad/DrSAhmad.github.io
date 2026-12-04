@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasneef — Research-to-Book Studio | Pick a topic, get a checked, illustrated eBook</title>
+<meta name="description" content="Tasneef turns a topic into a researched, fact-checked, illustrated non-fiction eBook. Live web research, sources on every claim, cover and print-ready export. Free — runs on your own Gemini key.">
+<style>
+:root{--emerald:#0D5C46;--emerald-d:#093f31;--gold:#B98A1E;--gold-l:#f3e3b3;--cream:#FAF7F0;--ink:#1d2b26;--muted:#5c6b64;--line:#e3ddd0;--card:#ffffff;--red:#a33327;--green:#1e7a4c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{background:var(--emerald);color:#fff;padding:34px 0 30px}
+header .kicker{color:var(--gold-l);letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-family:Arial,sans-serif}
+header h1{font-size:44px;line-height:1.05;margin:8px 0 6px}
+header h1 .ar{font-size:26px;color:var(--gold-l);font-weight:400}
+header p.lede{font-size:18px;opacity:.94;max-width:640px}
+header .cta-row{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--gold);color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-family:Arial,sans-serif;font-weight:700;font-size:15px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid #fff;color:#fff}
+.btn.dark{background:var(--emerald);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+section{padding:30px 0}
+h2{font-size:26px;color:var(--emerald);margin-bottom:10px}
+h3{font-size:19px;color:var(--emerald);margin:16px 0 6px}
+p{margin-bottom:10px}
+.muted{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+label{display:block;font-family:Arial,sans-serif;font-weight:700;font-size:13px;margin:14px 0 5px}
+input[type=text],input[type=password],textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;font-family:Georgia,serif;background:#fff;color:var(--ink)}
+textarea{min-height:74px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row{grid-template-columns:1fr}header h1{font-size:34px}}
+.check{display:flex;gap:8px;align-items:flex-start;font-family:Arial,sans-serif;font-size:14px;margin-top:12px}
+.check input{margin-top:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--emerald);color:var(--emerald);background:#fff;border-radius:999px;padding:7px 13px;font-family:Arial,sans-serif;font-size:13px;cursor:pointer}
+.chip:hover{background:var(--emerald);color:#fff}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media(max-width:640px){.stages{grid-template-columns:repeat(2,1fr)}}
+.stage{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;font-family:Arial,sans-serif;font-size:13px;background:#fff}
+.stage .n{font-size:20px;font-weight:700;color:var(--gold)}
+.stage.done{border-color:var(--green);background:#eef7f1}
+.stage.active{border-color:var(--gold);background:#fdf6e3}
+.stage.err{border-color:var(--red);background:#fbeeea}
+#log{background:#10201a;color:#cfe8d8;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;border-radius:10px;padding:14px;max-height:220px;overflow:auto;white-space:pre-wrap;display:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--emerald);background:#fff;color:var(--emerald);border-radius:999px;padding:8px 16px;font-family:Arial,sans-serif;font-size:14px;cursor:pointer}
+.tab.on{background:var(--emerald);color:#fff}
+.book-chapter{margin-bottom:22px}
+.book-chapter img{max-width:100%;border-radius:10px;margin:10px 0}
+.book-chapter h3{font-size:21px}
+.cover-img{max-width:320px;width:100%;border-radius:10px;display:block;margin:10px auto}
+.src{font-size:14px;margin-bottom:6px}
+.src a{color:var(--emerald)}
+.flag{background:#fdf6e3;border:1px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:14px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left}
+th{background:var(--emerald);color:#fff;font-family:Arial,sans-serif;font-size:13px}
+.faq-q{font-weight:700;margin-top:14px}
+footer{background:var(--emerald-d);color:#cfe8d8;padding:26px 0;font-size:13px;font-family:Arial,sans-serif}
+footer a{color:var(--gold-l)}
+.hidden{display:none}
+@media print{header,.no-print,footer{display:none!important}body{background:#fff}.card{border:0}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="kicker">Research-to-Book Studio</div>
+<h1>Tasneef <span class="ar">تصنیف</span></h1>
+<p class="lede">Pick a topic. Tasneef researches it on the live web, writes the book, checks the claims against the sources, illustrates it, and hands you a print-ready file. A real non-fiction book — not a guess dressed as one.</p>
+<div class="cta-row"><a class="btn" href="#studio">Build a book</a><a class="btn ghost" href="#how">How it works</a></div>
+</div>
+</header>
+
+<div class="wrap">
+<section id="studio">
+<h2>The Studio</h2>
+<p class="muted">Free, forever. Tasneef runs on <strong>your own free Gemini key</strong> — your key stays in your browser, never on our server. Research uses live web search; illustrations use your key's image quota.</p>
+
+<div class="card">
+<label for="apiKey">Your Gemini API key (free from Google AI Studio)</label>
+<input type="password" id="apiKey" placeholder="Paste your key here — stored only in this browser">
+<p class="muted">No key yet? Get one free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Tasneef never sends your key anywhere except Google's API.</p>
+
+<label for="topic">Book topic</label>
+<textarea id="topic" placeholder="e.g. The history of Islamic architecture — from Cordoba to Lahore"></textarea>
+<div class="chips" id="templates"></div>
+
+<div class="row">
+<div>
+<label for="audience">Who is it for?</label>
+<select id="audience">
+<option>General readers</option>
+<option>Adults</option>
+<option>Children (ages 8–12)</option>
+<option>Students</option>
+<option>Teachers &amp; parents</option>
+</select>
+</div>
+<div>
+<label for="tone">Tone</label>
+<select id="tone">
+<option>Warm &amp; clear</option>
+<option>Storytelling</option>
+<option>Academic</option>
+<option>Simple &amp; practical</option>
+</select>
+</div>
+</div>
+
+<div class="row">
+<div>
+<label for="chapters">Chapters</label>
+<select id="chapters"><option value="3">3 chapters — short book</option><option value="5" selected>5 chapters — standard</option><option value="8">8 chapters — full book</option></select>
+</div>
+<div>
+<label for="words">Words per chapter</label>
+<select id="words"><option value="400">~400 words</option><option value="700" selected>~700 words</option><option value="1000">~1,000 words</option></select>
+</div>
+</div>
+
+<label class="check"><input type="checkbox" id="doResearch" checked> <span><strong>Research first</strong> — search the live web and ground the book in real sources</span></label>
+<label class="check"><input type="checkbox" id="doImages" checked> <span><strong>Illustrate it</strong> — one picture per chapter plus a cover (uses your key's image quota)</span></label>
+<label class="check"><input type="checkbox" id="doVerify" checked> <span><strong>Verify pass</strong> — re-check the claims against the research and flag anything uncertain</span></label>
+
+<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn dark" id="buildBtn" onclick="runPipeline()">Build my book</button>
+<button class="btn ghost" style="color:var(--emerald);border-color:var(--emerald)" onclick="resetStudio()">Clear</button>
+</div>
+<p class="muted" id="keyNote"></p>
+</div>
+
+<div class="card" id="progressCard" style="display:none">
+<h3>Pipeline</h3>
+<div class="stages">
+<div class="stage" id="st1"><div class="n">1</div>Research</div>
+<div class="stage" id="st2"><div class="n">2</div>Outline</div>
+<div class="stage" id="st3"><div class="n">3</div>Chapters</div>
+<div class="stage" id="st4"><div class="n">4</div>Verify &amp; Illustrate</div>
+</div>
+<div id="log"></div>
+<div id="retryRow" style="margin-top:12px;display:none"><button class="btn dark" onclick="runPipeline(true)">Retry from the failed step</button></div>
+</div>
+
+<div id="output" style="display:none">
+<div class="tabs no-print">
+<button class="tab on" onclick="showTab('book',this)">The Book</button>
+<button class="tab" onclick="showTab('sources',this)">Sources &amp; Checks</button>
+<button class="tab" onclick="showTab('export',this)">Export</button>
+</div>
+<div id="tab-book" class="card"></div>
+<div id="tab-sources" class="card" style="display:none"></div>
+<div id="tab-export" class="card" style="display:none">
+<h3>Take your book with you</h3>
+<p>Tasneef does not host or publish your book. Download the file and publish it wherever you like — Gumroad, Etsy, your own site, or print.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn dark" onclick="downloadHTML()">Download print-ready HTML</button>
+<button class="btn dark" onclick="copyMarkdown()">Copy as Markdown</button>
+<button class="btn dark" onclick="window.print()">Print / Save as PDF</button>
+</div>
+<p class="muted" style="margin-top:12px">The HTML file is self-contained: text, cover and pictures included. Open it in any browser and print to PDF for a print-ready copy.</p>
+</div>
+</div>
+</section>
+
+<section id="how">
+<h2>How it works</h2>
+<div class="card">
+<p><strong>1. Research.</strong> Tasneef searches the live web for your topic and pulls the facts, dates and names that matter — with the source links kept.</p>
+<p><strong>2. Outline.</strong> From the research it builds a chapter plan, so the book has a spine before a single chapter is written.</p>
+<p><strong>3. Chapters.</strong> Each chapter is written against the research notes, in the tone and length you chose.</p>
+<p><strong>4. Verify.</strong> A second pass re-checks the claims against the research and flags anything uncertain, instead of letting a confident-sounding error into your book.</p>
+<p><strong>5. Illustrate &amp; export.</strong> One picture per chapter, a cover, and a print-ready file you own outright.</p>
+<div class="flag"><strong>Honest limit:</strong> research is only as good as the sources it finds, and the verify pass catches mistakes, not all of them. Read the book before you publish it — especially names, dates and numbers.</div>
+</div>
+
+<h2>Tasneef vs the alternatives</h2>
+<div class="card">
+<table>
+<tr><th></th><th>Tasneef</th><th>The viral video method</th><th>Hiring a ghostwriter</th></tr>
+<tr><td>Live web research with sources</td><td>Yes</td><td>No</td><td>Yes, if you pay for it</td></tr>
+<tr><td>Fact-check pass before export</td><td>Yes</td><td>No</td><td>Rarely</td></tr>
+<tr><td>Illustrations + cover</td><td>Yes</td><td>Yes</td><td>Extra cost</td></tr>
+<tr><td>Print-ready file you own</td><td>Yes</td><td>Partly</td><td>Yes</td></tr>
+<tr><td>Cost to you</td><td>$0 — your own free Gemini key</td><td>Artlist from $11.99/mo</td><td>Typically $1,000s</td></tr>
+<tr><td>Time to first draft</td><td>Minutes</td><td>Minutes</td><td>Weeks</td></tr>
+</table>
+<p class="muted">Artlist pricing checked 4 Dec 2026 (AI Starter $11.99/mo on annual billing). Ghostwriter figure is a typical range, not a quote.</p>
+</div>
+
+<h2>The pro route: run it in Claude Desktop</h2>
+<div class="card">
+<p>If you already use Claude Desktop, the same pipeline runs there with the Artlist MCP — the method from the viral video, done properly:</p>
+<p>1. In Claude, go to <strong>Settings → Connectors → Add custom connector</strong>, name it <strong>Artlist</strong>, and paste the server URL <strong>https://mcp.artlist.io/mcp</strong>.<br>
+2. Sign in with your Artlist account and approve the connection. (Image generation uses paid AI credits — AI Starter from $11.99/mo.)<br>
+3. Then ask Claude to: research the topic on the web, write an outline, draft each chapter, verify the claims against the sources, and generate one illustration per chapter plus a cover with Artlist.</p>
+<p class="muted">Artlist is a real platform (founded 2016) and the MCP is official — artlist.io/mcp. The app above gives you the same result without a Claude subscription, on your own free Gemini key.</p>
+</div>
+
+<h2>Pricing</h2>
+<div class="card">
+<p><strong>Free — $0, forever.</strong> The full studio: research, outline, chapters, verify pass, illustrations, cover, export. You bring your own free Gemini key.</p>
+<p><strong>Pro — coming soon.</strong> No price set yet. It will add saved projects, longer books and batch series (one pipeline, a whole series of books). The free studio stays free.</p>
+</div>
+
+<h2>Questions, answered straight</h2>
+<div class="card">
+<p class="faq-q">Is the research always right?</p>
+<p>No. Live search finds real sources, but sources can be wrong and the model can misread them. The verify pass flags weak claims — still read the book before publishing, especially names, dates and numbers.</p>
+<p class="faq-q">Who owns the book?</p>
+<p>You do. Text, pictures and cover are yours to sell, print or give away.</p>
+<p class="faq-q">Does Tasneef publish the book for me?</p>
+<p>No. It hands you the file. You publish it wherever you like.</p>
+<p class="faq-q">What does it cost?</p>
+<p>Nothing here. You use your own free Gemini key; image generation draws on your key's quota. If your key runs out, the text still works — illustrations just wait.</p>
+<p class="faq-q">Can it make colouring books or fiction?</p>
+<p>Not in this version. Tasneef is built for non-fiction. A colouring-book mode is on the list, not in the app.</p>
+<p class="faq-q">Why is my key safe?</p>
+<p>It lives in your browser's local storage and is sent only to Google's API. Tasneef has no server and never sees your key.</p>
+</div>
+</section>
+</div>
+
+<footer>
+<div class="wrap">
+<p>Tasneef (تصنیف — to compose, to write a book). Built by <a href="https://drsahmad.github.io/">Dr. S. Ahmad</a>. Free forever — the studio runs on your own Gemini key. Check every fact before you publish.</p>
+</div>
+</footer>
+<script>
+const TEXT_MODEL='gemini-3.5-flash';
+const IMAGE_MODEL='gemini-2.5-flash-image';
+let book=null, failedStage=0, researchNotes='';
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function log(m){const el=$('log');el.style.display='block';el.textContent+=m+'\n';el.scrollTop=el.scrollHeight;}
+function setStage(n,cls){const el=$('st'+n);el.classList.remove('done','active','err');if(cls)el.classList.add(cls);}
+function getKey(){return ($('apiKey').value||'').trim();}
+function saveKey(){const k=getKey();if(k)localStorage.setItem('tasneef_gemini_key',k);}
+
+async function geminiText(prompt,opts={}){
+  const key=getKey();
+  const body={contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:opts.temp??0.7,maxOutputTokens:opts.maxTokens||8192}};
+  if(opts.search)body.tools=[{google_search:{}}];
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+TEXT_MODEL+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!res.ok){const t=await res.text();throw new Error('Gemini '+res.status+': '+t.slice(0,220));}
+  const data=await res.json();
+  const parts=data.candidates&&data.candidates[0]&&data.candidates[0].content?data.candidates[0].content.parts:[];
+  const text=parts.map(p=>p.text||'').join('');
+  const sources=[];
+  const chunks=(data.candidates&&data.candidates[0]&&data.candidates[0].groundingMetadata)?data.candidates[0].groundingMetadata.groundingChunks||[]:[];
+  chunks.forEach(c=>{if(c.web&&c.web.uri)sources.push({title:c.web.title||c.web.uri,uri:c.web.uri});});
+  if(!text)throw new Error('Gemini returned an empty reply. Try again.');
+  return {text:text,sources:sources};
+}
+
+async function geminiImage(prompt){
+  const key=getKey();
+  const body={contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:['TEXT','IMAGE']}};
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+IMAGE_MODEL+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!res.ok){const t=await res.text();throw new Error('Image model '+res.status+': '+t.slice(0,160));}
+  const data=await res.json();
+  const parts=data.candidates&&data.candidates[0]&&data.candidates[0].content?data.candidates[0].content.parts:[];
+  for(const p of parts){if(p.inlineData&&p.inlineData.mimeType&&p.inlineData.mimeType.indexOf('image/')===0)return 'data:'+p.inlineData.mimeType+';base64,'+p.inlineData.data;}
+  return null;
+}
+
+function parseOutline(text){
+  const lines=text.split('\n'),chs=[];let title='',subtitle='';
+  lines.forEach(l=>{
+    const m=l.match(/^\s*\d+[.)]\s*(.+?)\s*[—–-]\s*(.+)\s*$/);
+    if(m)chs.push({title:m[1].trim(),summary:m[2].trim()});
+    const t=l.match(/^\s*TITLE:\s*(.+)$/i);if(t)title=t[1].trim();
+    const s=l.match(/^\s*SUBTITLE:\s*(.+)$/i);if(s)subtitle=s[1].trim();
+  });
+  return {chs:chs,title:title,subtitle:subtitle};
+}
+
+async function runPipeline(resume){
+  const topic=$('topic').value.trim(), key=getKey();
+  if(!topic){alert('Write a topic first.');return;}
+  if(!key){$('keyNote').textContent='Add your free Gemini key first — get one at Google AI Studio.';$('apiKey').focus();return;}
+  saveKey();
+  $('buildBtn').disabled=true;$('progressCard').style.display='block';$('retryRow').style.display='none';
+  const startStage=resume?(failedStage||1):1;
+  if(!resume){$('log').textContent='';book={title:'',subtitle:'',chapters:[],sources:[],flags:[],cover:null};researchNotes='';[1,2,3,4].forEach(n=>setStage(n,''));}
+  const audience=$('audience').value, tone=$('tone').value, nCh=parseInt($('chapters').value,10), words=parseInt($('words').value,10);
+  const doResearch=$('doResearch').checked, doImages=$('doImages').checked, doVerify=$('doVerify').checked;
+  try{
+    if(startStage<=1){
+      setStage(1,'active');
+      if(doResearch){
+        log('Stage 1 — researching "'+topic+'" on the live web…');
+        const r=await geminiText('You are a research assistant for a non-fiction book. Research this topic thoroughly using live web search.\nTopic: '+topic+'\nAudience: '+audience+'\nReturn:\n1) Key facts with exact dates, names and numbers\n2) The main sub-topics the book should cover\n3) Anything disputed, uncertain or commonly misreported\n4) One suggested book title\nKeep it factual and tight (max about 1,200 words). Do not invent facts.',{search:true,maxTokens:6000});
+        researchNotes=r.text;book.sources=r.sources;
+        log('Research done. '+book.sources.length+' sources found.');
+      }else{
+        researchNotes='(No live research — the author chose to skip it.)';
+        log('Stage 1 — research skipped by choice.');
+      }
+      setStage(1,'done');
+    }
+    if(startStage<=2){
+      setStage(2,'active');log('Stage 2 — building the outline…');
+      const o=await geminiText('You are a book editor. Using these research notes, build a chapter plan for a non-fiction book.\nTopic: '+topic+'\nAudience: '+audience+'\nTone: '+tone+'\nExactly '+nCh+' chapters.\nResearch notes:\n'+researchNotes.slice(0,6000)+'\nReply with one line per chapter in exactly this format:\n1. Chapter title — one-sentence summary of what the chapter covers\nThen two final lines:\nTITLE: the book title\nSUBTITLE: a one-line subtitle\nNothing else.',{maxTokens:3000});
+      const parsed=parseOutline(o.text);
+      if(parsed.chs.length===0)throw new Error('The outline came back unreadable. Retry the build.');
+      book.chapters=parsed.chs.slice(0,nCh).map(c=>({title:c.title,summary:c.summary,text:'',img:null}));
+      book.title=parsed.title||topic;book.subtitle=parsed.subtitle||'';
+      log('Outline done: '+book.chapters.length+' chapters — "'+book.title+'".');
+      setStage(2,'done');
+    }
+    if(startStage<=3){
+      setStage(3,'active');
+      for(let i=0;i<book.chapters.length;i++){
+        const c=book.chapters[i];
+        log('Stage 3 — writing chapter '+(i+1)+'/'+book.chapters.length+': '+c.title+'…');
+        const r=await geminiText('You are writing a non-fiction book. Write one chapter, in flowing prose with short subheadings where useful.\nBook: '+book.title+'\nChapter '+(i+1)+': '+c.title+'\nWhat it covers: '+c.summary+'\nAudience: '+audience+'\nTone: '+tone+'\nLength: about '+words+' words.\nResearch notes (use only these facts; do not invent dates, names, numbers or quotes):\n'+researchNotes.slice(0,6000)+'\nWrite the chapter only — no preamble, no "here is the chapter".',{maxTokens:8192});
+        c.text=r.text;
+      }
+      log('All chapters written.');
+      setStage(3,'done');
+    }
+    if(startStage<=4){
+      setStage(4,'active');
+      if(doVerify){
+        log('Stage 4 — verify pass: re-checking claims against the research…');
+        const draft=book.chapters.map((c,i)=>'Chapter '+(i+1)+' — '+c.title+'\n'+c.text).join('\n\n').slice(0,12000);
+        const v=await geminiText('You are a strict fact-checker. Compare this book draft against the research notes.\nResearch notes:\n'+researchNotes.slice(0,6000)+'\n\nDraft:\n'+draft+'\n\nList every claim in the draft that is NOT supported by the research notes, or that states a specific date, name or number the notes do not confirm. One flag per line, starting with "- ". If everything checks out, reply with the single line: NO FLAGS',{maxTokens:3000,temp:0.2});
+        if(v.text.trim().toUpperCase().indexOf('NO FLAGS')===-1){
+          book.flags=v.text.split('\n').map(s=>s.trim()).filter(s=>s.length>2);
+          log('Verify pass: '+book.flags.length+' flag(s) — see Sources & Checks.');
+        }else{book.flags=[];log('Verify pass: no flags.');}
+      }else{log('Stage 4 — verify pass skipped by choice.');}
+      if(doImages){
+        log('Stage 4 — illustrating the book…');
+        try{
+          for(let i=0;i<book.chapters.length;i++){
+            const c=book.chapters[i];
+            log('Illustration '+(i+1)+'/'+book.chapters.length+'…');
+            c.img=await geminiImage('Clean flat vector-style book illustration for a non-fiction chapter titled "'+c.title+'" about '+topic+'. Warm emerald green and gold palette, calm and professional, no text, no words, no letters anywhere in the image.');
+          }
+          log('Cover…');
+          book.cover=await geminiImage('Elegant portrait book cover illustration for a non-fiction book titled "'+book.title+'". Warm emerald green and gold, clean, professional, generous empty space, no text, no words, no letters anywhere in the image.');
+          log('Illustrations done.');
+        }catch(e){log('Illustrations failed ('+e.message+'). The text is complete — illustrations can wait for a fresh key quota.');}
+      }else{log('Stage 4 — illustrations skipped by choice.');}
+      setStage(4,'done');
+    }
+    renderBook();$('output').style.display='block';
+    log('Done. Your book is ready — see The Book, then Export.');
+    failedStage=0;
+  }catch(e){
+    failedStage=startStage;setStage(failedStage,'err');
+    log('FAILED at stage '+failedStage+': '+e.message);
+    $('retryRow').style.display='block';
+  }finally{$('buildBtn').disabled=false;}
+}
+
+function showTab(name,btn){
+  ['book','sources','export'].forEach(t=>{$('tab-'+t).style.display=(t===name?'block':'none');});
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+}
+
+function renderBook(){
+  const b=book;if(!b)return;
+  let html='<h2>'+esc(b.title)+'</h2>';
+  if(b.subtitle)html+='<p class="muted" style="font-size:17px">'+esc(b.subtitle)+'</p>';
+  if(b.cover)html+='<img class="cover-img" src="'+b.cover+'" alt="Book cover">';
+  html+='<p class="muted">Researched, written and checked by Tasneef. Read before you publish — names, dates and numbers deserve a human eye.</p>';
+  b.chapters.forEach((c,i)=>{
+    html+='<div class="book-chapter"><h3>Chapter '+(i+1)+': '+esc(c.title)+'</h3>';
+    if(c.img)html+='<img src="'+c.img+'" alt="Illustration for '+esc(c.title)+'">';
+    c.text.split(/\n\s*\n/).forEach(p=>{if(p.trim())html+='<p>'+esc(p.trim())+'</p>';});
+    html+='</div>';
+  });
+  $('tab-book').innerHTML=html;
+  let s='<h3>Sources</h3>';
+  if(b.sources.length===0){s+='<p class="muted">No live sources — research was skipped, or the search returned none. Treat the text as a draft, not a sourced book.</p>';}
+  else{
+    const seen={};
+    b.sources.forEach(src=>{if(!seen[src.uri]){seen[src.uri]=1;s+='<p class="src"><a href="'+esc(src.uri)+'" target="_blank" rel="noopener">'+esc(src.title)+'</a></p>';}});
+  }
+  s+='<h3>Verify pass</h3>';
+  if(b.flags.length===0){s+='<p>No flags — every checked claim matched the research notes. (The pass checks against the notes, not against the whole web — still read it through.)</p>';}
+  else{s+='<div class="flag"><strong>'+b.flags.length+' claim(s) to double-check before publishing:</strong><ul style="margin:8px 0 0 18px">';b.flags.forEach(f=>{s+='<li>'+esc(f.replace(/^[-•]\s*/,''))+'</li>';});s+='</ul></div>';}
+  $('tab-sources').innerHTML=s;
+}
+
+function bookHTML(){
+  const b=book;
+  let h='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>'+esc(b.title)+'</title><style>body{font-family:Georgia,serif;max-width:680px;margin:40px auto;padding:0 20px;line-height:1.7;color:#1d2b26}h1{color:#0D5C46}h2{color:#0D5C46;margin-top:34px}img{max-width:100%;border-radius:8px}.cover{max-width:340px;display:block;margin:20px auto}.note{color:#5c6b64;font-size:13px;border-top:1px solid #e3ddd0;padding-top:12px}</style></head><body>';
+  h+='<h1>'+esc(b.title)+'</h1>';
+  if(b.subtitle)h+='<p><em>'+esc(b.subtitle)+'</em></p>';
+  if(b.cover)h+='<img class="cover" src="'+b.cover+'" alt="Cover">';
+  b.chapters.forEach((c,i)=>{
+    h+='<h2>Chapter '+(i+1)+': '+esc(c.title)+'</h2>';
+    if(c.img)h+='<img src="'+c.img+'" alt="">';
+    c.text.split(/\n\s*\n/).forEach(p=>{if(p.trim())h+='<p>'+esc(p.trim())+'</p>';});
+  });
+  h+='<p class="note">Written with Tasneef — research-to-book studio. Check names, dates and numbers before publishing.</p></body></html>';
+  return h;
+}
+
+function bookMarkdown(){
+  const b=book;let m='# '+b.title+'\n\n';
+  if(b.subtitle)m+='_'+b.subtitle+'_\n\n';
+  b.chapters.forEach((c,i)=>{m+='## Chapter '+(i+1)+': '+c.title+'\n\n'+c.text.trim()+'\n\n';});
+  return m;
+}
+
+function downloadHTML(){
+  if(!book)return;
+  const blob=new Blob([bookHTML()],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=(book.title||'tasneef-book').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.html';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+
+function copyMarkdown(){
+  if(!book)return;
+  const done=()=>log('Markdown copied to clipboard.');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(bookMarkdown()).then(done,()=>fallbackCopy());}
+  else fallbackCopy();
+  function fallbackCopy(){const t=document.createElement('textarea');t.value=bookMarkdown();document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
+}
+
+function resetStudio(){
+  $('topic').value='';$('output').style.display='none';$('progressCard').style.display='none';$('log').textContent='';book=null;failedStage=0;[1,2,3,4].forEach(n=>setStage(n,''));
+}
+
+const TEMPLATES=[
+'The history of Islamic architecture — from Cordoba to Lahore',
+'Everyday psychology: beating procrastination, one small win at a time',
+'A parent\u2019s guide to children\u2019s sleep — what actually works',
+'The story of the Indus Valley — the civilisation that built Mohenjo-daro',
+'How small businesses should price their work — and stop working for free',
+'Ramadan: a family guide to the month, the fast and the nights'
+];
+TEMPLATES.forEach(t=>{
+  const c=document.createElement('button');c.className='chip';c.type='button';c.textContent=t;
+  c.onclick=()=>{$('topic').value=t;document.getElementById('studio').scrollIntoView({behavior:'smooth'});};
+  $('templates').appendChild(c);
+});
+(function(){
+  const saved=localStorage.getItem('tasneef_gemini_key');
+  if(saved)$('apiKey').value=saved;
+})();
+</script>
+</body>
+</html>
