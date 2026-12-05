@@ -251,6 +251,7 @@ footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;
   <div class="shotfeed" id="shotfeed"></div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <script>
 /* ---------- Verified playable demo streams (checked 5 Dec 2026) ---------- */
 const V = {
@@ -258,7 +259,12 @@ const V = {
   sintel:'https://test-videos.co.uk/vids/sintel/mp4/h264/360/Sintel_360_10s_1MB.mp4',
   jelly:'https://test-videos.co.uk/vids/jellyfish/mp4/h264/360/Jellyfish_360_10s_1MB.mp4',
   flower:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-  sample:'https://filesamples.com/samples/video/mp4/sample_640x360.mp4'
+  sample:'https://filesamples.com/samples/video/mp4/sample_640x360.mp4',
+  /* Full-length open movies (Blender Foundation, CC-BY) via archive.org — range-request verified */
+  bunnyFull:'https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4',
+  sintelFull:'https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4',
+  tearsFull:'https://archive.org/download/Tears-of-Steel/tears_of_steel_720p.mp4',
+  dreamFull:'https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4'
 };
 const FALLBACKS=[V.bunny,V.sintel,V.jelly,V.flower,V.sample];
 
@@ -280,43 +286,44 @@ const NATIONAL=[
 const INTL=[
  {name:'Al Jazeera English',cat:'News • English',color:'#8a6d1f',embed:'UCfiwzLy-8yKzIbsmZTzxDgw',live:'https://www.youtube.com/@aljazeeraenglish/live'},
  {name:'Sky News',cat:'News • English',color:'#5b21b6',embed:'UCkFclpi8U9VJjfxLYoms7Aw',live:'https://www.youtube.com/@SkyNews/live'},
- {name:'DW News',cat:'News • English',color:'#00558c',embed:'UCbbS1GE942k3UVqpLklyhIA',live:'https://www.youtube.com/@DWNews/live'},
+ {name:'DW News',cat:'News • English',color:'#00558c',hls:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8',live:'https://www.youtube.com/@DWNews/live'},
  {name:'TRT World',cat:'News • English',color:'#0f766e',embed:'UCnyCrv8b7bu0oWFXGyHaPzg',live:'https://www.youtube.com/@TRTWorld/live'},
  {name:'BBC News',cat:'News • English',color:'#b80000',live:'https://www.youtube.com/@BBCNews/live'},
  {name:'CNN',cat:'News • English',color:'#cc0000',live:'https://www.youtube.com/@CNN/live'},
  {name:'France 24',cat:'News • English',color:'#1d4ed8',live:'https://www.youtube.com/@france24/live'},
  {name:'Euronews',cat:'News • English',color:'#0369a1',live:'https://www.youtube.com/@euronews/live'},
- {name:'CGTN',cat:'News • English',color:'#991b1b',live:'https://www.youtube.com/@CGTN/live'}
+ {name:'CGTN',cat:'News • English',color:'#991b1b',hls:'https://news.cgtn.com/resource/live/english/cgtn-news.m3u8',live:'https://www.youtube.com/@CGTN/live'},
+ {name:'Al Jazeera Arabic',cat:'News • Arabic',color:'#b45309',hls:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8',live:'https://www.youtube.com/@aljazeera/live'}
 ];
 
 /* ---------- Demo catalogue (fictional titles) ---------- */
 const HERO=[
- {title:'Pakistan vs India — Live',sub:'The biggest match of the year, ball by ball. Watch free in HD with live score, Urdu and English commentary.',tag:'LIVE SPORTS • FREE',grad:'linear-gradient(135deg,#14532d,#166534 55%,#052e16)',video:V.jelly,cat:'Sports'},
- {title:'Shehar-e-Dil',sub:'A new prime-time drama of love, family and the city that never sleeps. New episodes every Monday to Thursday at 8 PM.',tag:'ORIGINAL DRAMA',grad:'linear-gradient(135deg,#7b1fa2,#ad1457 60%,#31063f)',video:V.sintel,cat:'TV Shows'},
- {title:'Operation Karachi',sub:'An undercover officer. One city. Seventy-two hours to stop the biggest heist in its history.',tag:'BLOCKBUSTER MOVIE',grad:'linear-gradient(135deg,#7f1d1d,#b45309 60%,#1c0a00)',video:V.bunny,cat:'Movies'}
+ {title:'Pakistan vs India — Live',sub:'The biggest match of the year, ball by ball. Watch free in HD with live score, Urdu and English commentary.',tag:'LIVE SPORTS • FREE',grad:'linear-gradient(135deg,#14532d,#166534 55%,#052e16)',video:V.tearsFull,cat:'Sports'},
+ {title:'Shehar-e-Dil',sub:'A new prime-time drama of love, family and the city that never sleeps. New episodes every Monday to Thursday at 8 PM.',tag:'ORIGINAL DRAMA',grad:'linear-gradient(135deg,#7b1fa2,#ad1457 60%,#31063f)',video:V.sintelFull,cat:'TV Shows'},
+ {title:'Operation Karachi',sub:'An undercover officer. One city. Seventy-two hours to stop the biggest heist in its history.',tag:'BLOCKBUSTER MOVIE',grad:'linear-gradient(135deg,#7f1d1d,#b45309 60%,#1c0a00)',video:V.bunnyFull,cat:'Movies'}
 ];
 const SPORTS=[
- {title:'Pakistan vs India',sub:'T20 • Live now',free:true,grad:'linear-gradient(135deg,#14532d,#22c55e)',video:V.jelly},
- {title:'PSL: Lahore vs Karachi',sub:'T20 League • Live',free:true,grad:'linear-gradient(135deg,#065f46,#0ea5e9)',video:V.bunny},
- {title:'Premier League Live',sub:'Football • Tonight 10 PM',pro:true,grad:'linear-gradient(135deg,#3b0764,#7c3aed)',video:V.sintel},
- {title:'World Boxing Night',sub:'Main card • Saturday',pro:true,grad:'linear-gradient(135deg,#450a0a,#dc2626)',video:V.flower},
- {title:'Tennis Grand Slam',sub:'Semi-final • Live',free:true,grad:'linear-gradient(135deg,#164e63,#06b6d4)',video:V.sample}
+ {title:'Pakistan vs India',sub:'T20 • Live now',free:true,grad:'linear-gradient(135deg,#14532d,#22c55e)',video:V.tearsFull},
+ {title:'PSL: Lahore vs Karachi',sub:'T20 League • Live',free:true,grad:'linear-gradient(135deg,#065f46,#0ea5e9)',video:V.bunnyFull},
+ {title:'Premier League Live',sub:'Football • Tonight 10 PM',pro:true,grad:'linear-gradient(135deg,#3b0764,#7c3aed)',video:V.sintelFull},
+ {title:'World Boxing Night',sub:'Main card • Saturday',pro:true,grad:'linear-gradient(135deg,#450a0a,#dc2626)',video:V.dreamFull},
+ {title:'Tennis Grand Slam',sub:'Semi-final • Live',free:true,grad:'linear-gradient(135deg,#164e63,#06b6d4)',video:V.tearsFull}
 ];
 const DRAMAS=[
- {title:'Shehar-e-Dil',sub:'Drama • Ep 24',grad:'linear-gradient(160deg,#7b1fa2,#ec4899)',video:V.sintel},
- {title:'Wafa Ke Rang',sub:'Romance • Ep 11',grad:'linear-gradient(160deg,#9d174d,#f59e0b)',video:V.flower},
- {title:'Gharana',sub:'Family • Ep 58',grad:'linear-gradient(160deg,#92400e,#facc15)',video:V.bunny},
- {title:'Sunehri Raatein',sub:'Drama • Ep 7',grad:'linear-gradient(160deg,#1e3a8a,#38bdf8)',video:V.jelly},
- {title:'Aakhri Khat',sub:'Thriller • Ep 3',grad:'linear-gradient(160deg,#111827,#6b7280)',video:V.sample},
- {title:'Mehndi Wala Ghar',sub:'Comedy • Ep 19',grad:'linear-gradient(160deg,#166534,#a3e635)',video:V.sintel}
+ {title:'Shehar-e-Dil',sub:'Drama • Ep 24 • Full episode',grad:'linear-gradient(160deg,#7b1fa2,#ec4899)',video:V.sintelFull},
+ {title:'Wafa Ke Rang',sub:'Romance • Ep 11 • Full episode',grad:'linear-gradient(160deg,#9d174d,#f59e0b)',video:V.dreamFull},
+ {title:'Gharana',sub:'Family • Ep 58 • Full episode',grad:'linear-gradient(160deg,#92400e,#facc15)',video:V.bunnyFull},
+ {title:'Sunehri Raatein',sub:'Drama • Ep 7 • Full episode',grad:'linear-gradient(160deg,#1e3a8a,#38bdf8)',video:V.tearsFull},
+ {title:'Aakhri Khat',sub:'Thriller • Ep 3 • Full episode',grad:'linear-gradient(160deg,#111827,#6b7280)',video:V.sintelFull},
+ {title:'Mehndi Wala Ghar',sub:'Comedy • Ep 19 • Full episode',grad:'linear-gradient(160deg,#166534,#a3e635)',video:V.bunnyFull}
 ];
 const MOVIES=[
- {title:'Operation Karachi',sub:'Action • 2026',grad:'linear-gradient(160deg,#7f1d1d,#f97316)',video:V.bunny},
- {title:'Chand Raat',sub:'Romance • 2026',grad:'linear-gradient(160deg,#312e81,#818cf8)',video:V.flower},
- {title:'The Last Innings',sub:'Sports Drama • 2025',grad:'linear-gradient(160deg,#14532d,#84cc16)',video:V.jelly},
- {title:'Sahara',sub:'Adventure • 2026',grad:'linear-gradient(160deg,#78350f,#fbbf24)',video:V.sintel},
- {title:'Night Train to Lahore',sub:'Mystery • 2025',grad:'linear-gradient(160deg,#0f172a,#475569)',video:V.sample},
- {title:'Dil Se Desi',sub:'Comedy • 2026',grad:'linear-gradient(160deg,#831843,#fb7185)',video:V.bunny}
+ {title:'Operation Karachi',sub:'Action • Full movie',grad:'linear-gradient(160deg,#7f1d1d,#f97316)',video:V.tearsFull},
+ {title:'Chand Raat',sub:'Romance • Full movie',grad:'linear-gradient(160deg,#312e81,#818cf8)',video:V.sintelFull},
+ {title:'The Last Innings',sub:'Sports Drama • Full movie',grad:'linear-gradient(160deg,#14532d,#84cc16)',video:V.bunnyFull},
+ {title:'Sahara',sub:'Adventure • Full movie',grad:'linear-gradient(160deg,#78350f,#fbbf24)',video:V.dreamFull},
+ {title:'Night Train to Lahore',sub:'Mystery • Full movie',grad:'linear-gradient(160deg,#0f172a,#475569)',video:V.tearsFull},
+ {title:'Dil Se Desi',sub:'Comedy • Full movie',grad:'linear-gradient(160deg,#831843,#fb7185)',video:V.bunnyFull}
 ];
 const SHOTS=[
  {user:'@entertainmentlive.sports',cap:'That last-over six! 🏏🔥 #cricket #pakistan',likes:'128K',grad:'linear-gradient(160deg,#14532d,#22c55e)',video:V.jelly},
@@ -341,7 +348,7 @@ function cardHTML(it,kind){
 function chanHTML(c,i,group){
   const initials=c.name.split(' ').map(w=>w[0]).slice(0,2).join('');
   return `<button class="chan focusable" onclick="playChannel('${group}',${i})">
-    <span class="ext">${c.embed?'▶':'↗'}</span>
+    <span class="ext">${(c.embed||c.hls)?'▶':'↗'}</span>
     <div class="clogo" style="background:${c.color}">${initials}</div>
     <h3>${esc(c.name)}</h3><p>${esc(c.cat)}</p>
     <span class="watch"><span class="dot" style="display:inline-block;vertical-align:middle;margin-right:5px"></span>WATCH LIVE</span></button>`;
@@ -415,7 +422,7 @@ function closePlayer(){
   document.body.style.overflow='';
 }
 function playDemo(title,src,sub){
-  openPlayer(title,sub+' • Demo preview stream. Full catalogue titles are fictional placeholders in this build.',false);
+  openPlayer(title,sub+' • Full-length open movie streaming (Blender Foundation, CC-BY) standing in for the catalogue title in this build.',false);
   const stage=$('stage');
   stage.innerHTML=`<video id="pv" controls playsinline preload="auto"></video>
     <button class="bigplay focusable" id="bigplay"><span class="circle">▶</span>Tap to play</button>`;
@@ -429,10 +436,27 @@ function playDemo(title,src,sub){
 }
 function playChannel(group,i){
   const c=(group==='nat'?NATIONAL:INTL)[i];
-  if(c.embed){
-    openPlayer(c.name+' — Live','Streaming live from '+c.name+'\'s official YouTube channel. If the channel is between broadcasts, YouTube will show its own message.',true);
+  if(c.hls){
+    openPlayer(c.name+' — Live','Streaming live from '+c.name+'\'s official live service, inside EntertainmentLive.',true);
+    $('stage').innerHTML=`<video id="pv" controls playsinline autoplay></video>
+      <button class="bigplay focusable" id="bigplay"><span class="circle">▶</span>Tap to play live</button>`;
+    const v=$('pv'),bp=$('bigplay');
+    function attach(){
+      if(window.Hls&&Hls.isSupported()){
+        const hls=new Hls();hls.loadSource(c.hls);hls.attachMedia(v);
+        hls.on(Hls.Events.ERROR,(ev,data)=>{if(data.fatal){bp.innerHTML='⚠️ Live stream could not load.<br>Tap to retry, or use the button below.';bp.style.display='flex'}});
+      }else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.hls}
+      else{bp.innerHTML='⚠️ This browser cannot play live streams.<br>Use the button below.';bp.style.display='flex';return}
+      v.play().catch(()=>{});
+    }
+    v.addEventListener('playing',()=>{bp.style.display='none'});
+    bp.onclick=()=>{bp.innerHTML='<span class="circle">⏳</span>Connecting live…';attach()};
+    attach();
+    $('playerExtra').innerHTML=`<a class="btn btn-ghost focusable" href="${c.live}" target="_blank" rel="noopener">↗ Open official live page instead</a>`;
+  }else if(c.embed){
+    openPlayer(c.name+' — Live','Streaming live from '+c.name+'\'s official YouTube channel. If the screen stays black, the channel may be between broadcasts — tap the button below to watch on YouTube.',true);
     $('stage').innerHTML=`<iframe src="https://www.youtube.com/embed/live_stream?channel=${c.embed}&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)} live"></iframe>`;
-    $('playerExtra').innerHTML=`<a class="btn btn-ghost focusable" href="${c.live}" target="_blank" rel="noopener">↗ Open on YouTube instead</a>`;
+    $('playerExtra').innerHTML=`<a class="btn focusable" style="background:var(--accent);color:#fff" href="${c.live}" target="_blank" rel="noopener">▶ Watch on YouTube</a>`;
   }else{
     window.open(c.live,'_blank','noopener');
   }
