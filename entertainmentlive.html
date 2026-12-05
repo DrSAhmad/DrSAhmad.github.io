@@ -161,6 +161,22 @@ footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;
   .chip{font-size:16px;padding:12px 24px}
   .btn{font-size:18px;padding:15px 30px}
 }
+
+.signin-btn{background:var(--accent,#0d5c46);color:#fff;border:1px solid #b98a1e;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;white-space:nowrap}
+.auth-overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.auth-overlay.open{display:flex}
+.auth-card{background:#10201a;color:#eef6f1;border:1px solid #b98a1e;border-radius:18px;max-width:400px;width:100%;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.auth-card h2{margin:0 0 4px;font-size:24px}
+.auth-card p{color:#b9cec4;font-size:14px;line-height:1.55}
+.auth-tabs{display:flex;gap:8px;margin:16px 0}
+.auth-tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid #2c4a3e;background:transparent;color:#eef6f1;font-weight:700;cursor:pointer}
+.auth-tabs button.on{background:#0d5c46;border-color:#b98a1e}
+.auth-card label{display:block;font-size:13px;color:#b9cec4;margin:12px 0 5px}
+.auth-card input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2c4a3e;background:#0a1712;color:#fff;font-size:15px}
+.auth-main{width:100%;margin-top:18px;padding:13px;border:none;border-radius:11px;background:#0d5c46;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.auth-google{width:100%;margin-top:10px;padding:12px;border-radius:11px;border:1px solid #2c4a3e;background:#fff;color:#222;font-weight:700;cursor:pointer}
+.auth-msg{min-height:20px;font-size:13px;margin-top:12px;color:#ffd98a}
+.auth-close{float:right;background:none;border:none;color:#b9cec4;font-size:22px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -945,5 +961,86 @@ renderNav();renderHero();renderHome();renderShots();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 heroTimer=setInterval(()=>{if(document.hidden||curView!=='home')return;heroIdx=(heroIdx+1)%HERO.length;renderHero()},6000);
 </script>
+
+<div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-label="Sign in">
+ <div class="auth-card">
+  <button class="auth-close" onclick="closeAuth()" aria-label="Close">×</button>
+  <h2>EntertainmentLive</h2>
+  <p>Free till <strong>31 January 2027</strong>. Create a free account or sign in — or keep watching as a guest, no account needed.</p>
+  <div class="auth-tabs">
+    <button id="tabIn" class="on" onclick="authTab('in')">Sign in</button>
+    <button id="tabUp" onclick="authTab('up')">Create account</button>
+  </div>
+  <label for="authName" id="nameLabel" style="display:none">Your name</label>
+  <input id="authName" type="text" autocomplete="name" placeholder="Your name" style="display:none">
+  <label for="authEmail">Email</label>
+  <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+  <label for="authPass">Password</label>
+  <input id="authPass" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+  <button class="auth-main" id="authSubmit" onclick="authSubmit()">Sign in</button>
+  <button class="auth-google" onclick="authGoogle()">Continue with Google</button>
+  <div class="auth-msg" id="authMsg"></div>
+ </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+(function(){
+ var cfg={"apiKey": "AIzaSyCNmS-HAry2I130erq_kIr6rCzUEWZM6P8", "authDomain": "hire-me-58146.firebaseapp.com", "projectId": "hire-me-58146", "storageBucket": "hire-me-58146.firebasestorage.app", "messagingSenderId": "978697184190", "appId": "1:978697184190:web:a44f12ac44b594a93b4fef"};
+ var mode='in', user=null;
+ try{ firebase.initializeApp(cfg); }catch(e){}
+ function msg(t){ document.getElementById('authMsg').textContent=t||''; }
+ window.authTab=function(m){ mode=m;
+   document.getElementById('tabIn').classList.toggle('on',m==='in');
+   document.getElementById('tabUp').classList.toggle('on',m==='up');
+   document.getElementById('authName').style.display=m==='up'?'block':'none';
+   document.getElementById('nameLabel').style.display=m==='up'?'block':'none';
+   document.getElementById('authSubmit').textContent=m==='up'?'Create free account':'Sign in';
+   msg('');
+ };
+ window.closeAuth=function(){ document.getElementById('authOverlay').classList.remove('open'); };
+ window.authButton=function(){
+   if(user){ if(confirm('Signed in as '+(user.displayName||user.email)+'. Sign out?')) firebase.auth().signOut(); }
+   else document.getElementById('authOverlay').classList.add('open');
+ };
+ window.authSubmit=function(){
+   var email=document.getElementById('authEmail').value.trim();
+   var pass=document.getElementById('authPass').value;
+   var name=document.getElementById('authName').value.trim();
+   if(!email||!pass){ msg('Please enter your email and password.'); return; }
+   msg(mode==='up'?'Creating your account…':'Signing in…');
+   var p = mode==='up'
+     ? firebase.auth().createUserWithEmailAndPassword(email,pass).then(function(r){ if(name) return r.user.updateProfile({displayName:name}); })
+     : firebase.auth().signInWithEmailAndPassword(email,pass);
+   p.then(function(){ msg('Welcome to EntertainmentLive!'); setTimeout(closeAuth,700); })
+    .catch(function(e){ msg(friendly(e)); });
+ };
+ window.authGoogle=function(){
+   msg('Opening Google sign-in…');
+   firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())
+     .then(function(){ msg('Welcome to EntertainmentLive!'); setTimeout(closeAuth,700); })
+     .catch(function(e){ msg(friendly(e)); });
+ };
+ function friendly(e){
+   var c=(e&&e.code)||'';
+   if(c.indexOf('email-already-in-use')>-1) return 'This email already has an account — tap Sign in.';
+   if(c.indexOf('wrong-password')>-1||c.indexOf('invalid-credential')>-1) return 'Email or password is incorrect.';
+   if(c.indexOf('user-not-found')>-1) return 'No account for this email yet — tap Create account.';
+   if(c.indexOf('weak-password')>-1) return 'Password needs at least 6 characters.';
+   if(c.indexOf('invalid-email')>-1) return 'Please enter a valid email address.';
+   if(c.indexOf('popup')>-1) return 'Google sign-in was closed or blocked. Try email instead.';
+   if(c.indexOf('operation-not-allowed')>-1) return 'This sign-in method is not enabled yet. Try the other option.';
+   return 'Something went wrong. Please try again.';
+ }
+ if(window.firebase&&firebase.auth){
+   firebase.auth().onAuthStateChanged(function(u){
+     user=u;
+     document.getElementById('authBtn').textContent = u ? ('👤 '+(u.displayName||u.email.split('@')[0])) : 'Sign in';
+   });
+ }
+ document.getElementById('authOverlay').addEventListener('click',function(e){ if(e.target===this) closeAuth(); });
+})();
+</script>
+
 </body>
 </html>
