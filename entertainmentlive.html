@@ -195,6 +195,7 @@ footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;
   <section><div class="rowhead"><h2>Persian Channels</h2></div><div class="chan-grid" id="persianGrid"></div></section>
   <section><div class="rowhead"><h2>🇫🇷 French Channels</h2></div><div class="chan-grid" id="frenchGrid"></div></section>
   <section><div class="rowhead"><h2>🇩🇪 German Channels — plays in app</h2></div><div class="chan-grid" id="germanGrid"></div></section>
+  <section><div class="rowhead"><h2>🌍 Documentary & Knowledge</h2></div><div class="chan-grid" id="docsGrid"></div></section>
   <section><div class="rowhead"><h2>▶ International News — plays in app</h2></div><div class="chan-grid" id="newsGrid"></div></section>
   <section><div class="rowhead"><h2>▶ Entertainment & More — plays in app</h2></div><div class="chan-grid" id="moreGrid"></div></section>
   <section><div class="rowhead"><h2>↗ Official Live Pages</h2></div><div class="chan-grid" id="linkGrid"></div></section>
@@ -419,7 +420,14 @@ const GERMAN=[
  {name:'DW News',cat:'News • English • Germany',color:'#00558c',hls:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8',live:'https://www.youtube.com/@DWNews/live'},
  {name:'Tagesschau24',cat:'News • German',color:'#1e40af',hls:'https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8',live:'https://www.tagesschau.de/'}
 ];
-const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT,islamic:ISLAMIC,premium:PREMIUM,india:INDIA,turkish:TURKISH,korean:KOREAN,british:BRITISH,aussie:AUSSIE,japanese:JAPANESE,russian:RUSSIAN,persian:PERSIAN,french:FRENCH,german:GERMAN};
+const DOCS=[
+ {name:'History TV',cat:'Documentary • History',color:'#92400e',live:'https://www.youtube.com/@HISTORY'},
+ {name:'National Geographic',cat:'Documentary • Nature & Science',color:'#b45309',live:'https://www.nationalgeographic.com/tv/watch-live'},
+ {name:'UN TV',cat:'United Nations • Live Meetings',color:'#0369a1',live:'https://webtv.un.org/en'},
+ {name:'BBC Earth',cat:'Documentary • Nature',color:'#166534',live:'https://www.youtube.com/@bbcearth'},
+ {name:'BBC News',cat:'News • English • UK',color:'#b80000',live:'https://www.youtube.com/@BBCNews/live'}
+];
+const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT,islamic:ISLAMIC,premium:PREMIUM,india:INDIA,turkish:TURKISH,korean:KOREAN,british:BRITISH,aussie:AUSSIE,japanese:JAPANESE,russian:RUSSIAN,persian:PERSIAN,french:FRENCH,german:GERMAN,docs:DOCS};
 
 /* ---------- Demo catalogue (fictional titles) ---------- */
 const HERO=[
@@ -551,6 +559,7 @@ function renderChannels(){
   $('persianGrid').innerHTML=PERSIAN.map((c,i)=>chanHTML(c,i,'persian')).join('');
   $('frenchGrid').innerHTML=FRENCH.map((c,i)=>chanHTML(c,i,'french')).join('');
   $('germanGrid').innerHTML=GERMAN.map((c,i)=>chanHTML(c,i,'german')).join('');
+  $('docsGrid').innerHTML=DOCS.map((c,i)=>chanHTML(c,i,'docs')).join('');
 }
 function renderShots(){
   $('shotsRow').innerHTML=SHOTS.map((s,i)=>`<button class="card shotcard focusable" onclick="openShots(${i})">
