@@ -349,8 +349,8 @@ const LINKOUT=[
  {name:'Euronews',cat:'News • English • Europe',color:'#0369a1',live:'https://www.youtube.com/@euronews/live'}
 ];
 const ISLAMIC=[
- {name:'Al Quran — Makkah Live',cat:'Masjid al-Haram • Quran TV',color:'#14532d',embed:'UCos52azQNBgW63_9uDJoPDA',live:'https://www.youtube.com/@SaudiQuranTv/live'},
- {name:'Madina Live — Sunnah TV',cat:"Masjid an-Nabawi • Sunnah TV",color:'#166534',embed:'UCROKYPep-UuODNwyipe6JMw',live:'https://www.youtube.com/@SaudiSunnahTv/live'}
+ {name:'Al Quran — Makkah Live',cat:'Masjid al-Haram • Quran TV',color:'#14532d',yt:'Lp6OM0ctsyU',live:'https://www.youtube.com/@SaudiQuranTv/live'},
+ {name:'Madina Live — Sunnah TV',cat:"Masjid an-Nabawi • Sunnah TV",color:'#166534',yt:'iZP5q8bKTg0',live:'https://www.youtube.com/@SaudiSunnahTv/live'}
 ];
 const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT,islamic:ISLAMIC};
 
@@ -408,7 +408,7 @@ function cardHTML(it,kind){
 function chanHTML(c,i,group){
   const initials=c.name.split(' ').map(w=>w[0]).slice(0,2).join('');
   return `<button class="chan focusable" onclick="playChannel('${group}',${i})">
-    <span class="ext">${(c.embed||c.hls)?'▶':'↗'}</span>
+    <span class="ext">${(c.embed||c.hls||c.yt)?'▶':'↗'}</span>
     <div class="clogo" style="background:${c.color}">${initials}</div>
     <h3>${esc(c.name)}</h3><p>${esc(c.cat)}</p>
     <span class="watch"><span class="dot" style="display:inline-block;vertical-align:middle;margin-right:5px"></span>WATCH LIVE</span></button>`;
@@ -543,9 +543,10 @@ function playChannel(group,i){
     bp.onclick=()=>{bp.innerHTML='<span class="circle">⏳</span>Connecting live…';attach()};
     attach();
     $('playerExtra').innerHTML=`<a class="btn btn-ghost focusable" href="${c.live}" target="_blank" rel="noopener">↗ Open official live page instead</a>`;
-  }else if(c.embed){
-    openPlayer(c.name+' — Live','Streaming live from '+c.name+'\'s official YouTube channel. If the screen stays black, the channel may be between broadcasts — tap the button below to watch on YouTube.',true);
-    $('stage').innerHTML=`<iframe src="https://www.youtube.com/embed/live_stream?channel=${c.embed}&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)} live"></iframe>`;
+  }else if(c.embed||c.yt){
+    openPlayer(c.name+' — Live','Streaming live from '+c.name+'\'s official YouTube channel. If the screen says unavailable, tap the button below to watch on YouTube.',true);
+    const src=c.yt?`https://www.youtube.com/embed/${c.yt}?autoplay=1`:`https://www.youtube.com/embed/live_stream?channel=${c.embed}&autoplay=1`;
+    $('stage').innerHTML=`<iframe src="${src}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)} live"></iframe>`;
     $('playerExtra').innerHTML=`<a class="btn focusable" style="background:var(--accent);color:#fff" href="${c.live}" target="_blank" rel="noopener">▶ Watch on YouTube</a>`;
   }else{
     window.open(c.live,'_blank','noopener');
