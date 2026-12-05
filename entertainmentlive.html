@@ -199,6 +199,9 @@ footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;
   <section><div class="rowhead"><h2>▶ International News — plays in app</h2></div><div class="chan-grid" id="newsGrid"></div></section>
   <section><div class="rowhead"><h2>▶ Entertainment & More — plays in app</h2></div><div class="chan-grid" id="moreGrid"></div></section>
   <section><div class="rowhead"><h2>↗ Official Live Pages</h2></div><div class="chan-grid" id="linkGrid"></div></section>
+  <section><div class="rowhead"><h2>🍳 Cooking Channels</h2></div><div class="chan-grid" id="cookingGrid"></div></section>
+  <section><div class="rowhead"><h2>🎵 Music Channels</h2></div><div class="chan-grid" id="musicGrid"></div></section>
+  <section><div class="rowhead"><h2>✈️ Travel & Fashion</h2></div><div class="chan-grid" id="travelGrid"></div></section>
   <section><div class="rowhead"><h2>👑 Premium Services</h2></div>
   <p style="padding:0 16px 10px;color:var(--muted);font-size:13px;line-height:1.6">Prime Video, HBO, Netflix and Apple TV+ are paid subscription services — their movies and shows are licensed and cannot play inside EntertainmentLive. Tap to open the official service and sign in with your own account.</p>
   <div class="chan-grid" id="premiumGrid"></div></section>
@@ -326,7 +329,16 @@ const NATIONAL=[
  {name:'Neo News',cat:'News • Urdu',color:'#0e7490',live:'https://www.youtube.com/@NeoNewsOfficial/live'},
  {name:'Capital TV',cat:'News • Urdu',color:'#7c2d12',live:'https://www.youtube.com/@CapitalTV/live'},
  {name:'Public News',cat:'News • Urdu',color:'#365314',live:'https://www.youtube.com/@PublicNewsOfficial/live'},
- {name:'Lahore News',cat:'News • Urdu • Lahore',color:'#831843',live:'https://www.youtube.com/@LahoreNewsOfficial/live'}
+ {name:'Lahore News',cat:'News • Urdu • Lahore',color:'#831843',live:'https://www.youtube.com/@LahoreNewsOfficial/live'},
+ {name:'24 News HD',cat:'News • Urdu',color:'#b45309',live:'https://www.youtube.com/@24NewsHD/live'},
+ {name:'Such TV',cat:'News • Urdu',color:'#0f766e',live:'https://www.youtube.com/@SuchTV/live'},
+ {name:'BOL Network',cat:'News • Urdu',color:'#991b1b',live:'https://www.youtube.com/@BOLNetworkOfficial/live'},
+ {name:'A Plus',cat:'Drama • Urdu',color:'#9d174d',live:'https://www.youtube.com/@APlusEntertainment'},
+ {name:'Express Entertainment',cat:'Drama • Urdu',color:'#6d28d9',live:'https://www.youtube.com/@ExpressEntertainment'},
+ {name:'Rohi TV',cat:'Regional • Saraiki',color:'#365314',live:'https://www.youtube.com/@RohiTV/live'},
+ {name:'KTN',cat:'Regional • Sindhi',color:'#7c2d12',live:'https://www.youtube.com/@KTNOfficial/live'},
+ {name:'Sindh TV',cat:'Regional • Sindhi',color:'#831843',live:'https://www.youtube.com/@SindhTV/live'},
+ {name:'Mashriq TV',cat:'Regional • Pashto',color:'#134e4a',live:'https://www.youtube.com/@MashriqTV/live'}
 ];
 /* In-app live: broadcasters' own open streams, each verified playable 5 Dec 2026 */
 const NEWS=[
@@ -383,7 +395,14 @@ const INDIA=[
  {name:'Republic World',cat:'News • English',color:'#7f1d1d',live:'https://www.youtube.com/@RepublicWorld/live'},
  {name:'Zee News',cat:'News • Hindi',color:'#6d28d9',live:'https://www.youtube.com/@ZeeNewsOfficial/live'},
  {name:'ABP News',cat:'News • Hindi',color:'#9a3412',live:'https://www.youtube.com/@ABPNews/live'},
- {name:'News18 India',cat:'News • English',color:'#065f46',live:'https://www.youtube.com/@News18India/live'}
+ {name:'News18 India',cat:'News • English',color:'#065f46',live:'https://www.youtube.com/@News18India/live'},
+ {name:'Star Plus',cat:'Drama • Hindi',color:'#b91c1c',live:'https://www.youtube.com/@StarPlus'},
+ {name:'Colors TV',cat:'Entertainment • Hindi',color:'#6d28d9',live:'https://www.youtube.com/@ColorsTV'},
+ {name:'Zee TV',cat:'Drama • Hindi',color:'#9d174d',live:'https://www.youtube.com/@ZeeTV'},
+ {name:'Sony TV',cat:'Entertainment • Hindi',color:'#1e40af',live:'https://www.youtube.com/@SETIndia'},
+ {name:'Star Bharat',cat:'Drama • Hindi',color:'#ea580c',live:'https://www.youtube.com/@StarBharat'},
+ {name:'&TV',cat:'Drama • Hindi',color:'#0f766e',live:'https://www.youtube.com/@AndTV'},
+ {name:'B4U Movies',cat:'Movies • Hindi',color:'#7f1d1d',live:'https://www.youtube.com/@B4UMovies'}
 ];
 const TURKISH=[
  {name:'TRT 1',cat:'Entertainment • Turkish',color:'#0f766e',hls:'https://tv-trt1.medya.trt.com.tr/master.m3u8',live:'https://www.trt1.com.tr/'},
@@ -433,7 +452,28 @@ const DOCS=[
  {name:'BBC Earth',cat:'Documentary • Nature',color:'#166534',live:'https://www.youtube.com/@bbcearth'},
  {name:'BBC News',cat:'News • English • UK',color:'#b80000',live:'https://www.youtube.com/@BBCNews/live'}
 ];
-const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT,islamic:ISLAMIC,premium:PREMIUM,india:INDIA,turkish:TURKISH,korean:KOREAN,british:BRITISH,aussie:AUSSIE,japanese:JAPANESE,russian:RUSSIAN,persian:PERSIAN,french:FRENCH,german:GERMAN,docs:DOCS};
+const COOKING=[
+ {name:'FoodFood',cat:'Cooking • Hindi',color:'#b45309',live:'https://www.youtube.com/@FoodFood'},
+ {name:'Sanjeev Kapoor Khazana',cat:'Cooking • Hindi',color:'#92400e',live:'https://www.youtube.com/@SanjeevKapoorKhazana'},
+ {name:'Get Curried',cat:'Cooking • English',color:'#9a3412',live:'https://www.youtube.com/@GetCurried'},
+ {name:'Rajshri Food',cat:'Cooking • Hindi',color:'#7c2d12',live:'https://www.youtube.com/@RajshriFood'},
+ {name:'Masala TV',cat:'Cooking • Urdu',color:'#9d174d',live:'https://www.youtube.com/@MasalaTV'},
+ {name:'Food Fusion',cat:'Cooking • Urdu',color:'#166534',live:'https://www.youtube.com/@FoodFusion'},
+ {name:'Kitchen with Amna',cat:'Cooking • Urdu',color:'#be185d',live:'https://www.youtube.com/@KitchenWithAmna'}
+];
+const MUSIC=[
+ {name:'9XM',cat:'Music • Hindi',color:'#b91c1c',live:'https://www.youtube.com/@9XM'},
+ {name:'B4U Music',cat:'Music • Hindi',color:'#6d28d9',live:'https://www.youtube.com/@B4UMusic'},
+ {name:'Zoom TV',cat:'Music & Bollywood • Hindi',color:'#db2777',live:'https://www.youtube.com/@ZoomTV'},
+ {name:'Coke Studio',cat:'Music • Urdu',color:'#991b1b',live:'https://www.youtube.com/@CokeStudio'},
+ {name:'T-Series',cat:'Music • Hindi',color:'#7f1d1d',live:'https://www.youtube.com/@TSeries'}
+];
+const TRAVEL=[
+ {name:'TravelXP',cat:'Travel • English',color:'#0369a1',live:'https://www.youtube.com/@TravelXP'},
+ {name:'TLC India',cat:'Travel & Lifestyle • Hindi',color:'#9d174d',live:'https://www.youtube.com/@TLCIndia'},
+ {name:'Vogue India',cat:'Fashion • English',color:'#111827',live:'https://www.youtube.com/@VogueIndia'}
+];
+const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT,islamic:ISLAMIC,premium:PREMIUM,india:INDIA,turkish:TURKISH,korean:KOREAN,british:BRITISH,aussie:AUSSIE,japanese:JAPANESE,russian:RUSSIAN,persian:PERSIAN,french:FRENCH,german:GERMAN,docs:DOCS,cooking:COOKING,music:MUSIC,travel:TRAVEL};
 
 /* ---------- Demo catalogue (fictional titles) ---------- */
 const HERO=[
@@ -566,6 +606,9 @@ function renderChannels(){
   $('frenchGrid').innerHTML=FRENCH.map((c,i)=>chanHTML(c,i,'french')).join('');
   $('germanGrid').innerHTML=GERMAN.map((c,i)=>chanHTML(c,i,'german')).join('');
   $('docsGrid').innerHTML=DOCS.map((c,i)=>chanHTML(c,i,'docs')).join('');
+  $('cookingGrid').innerHTML=COOKING.map((c,i)=>chanHTML(c,i,'cooking')).join('');
+  $('musicGrid').innerHTML=MUSIC.map((c,i)=>chanHTML(c,i,'music')).join('');
+  $('travelGrid').innerHTML=TRAVEL.map((c,i)=>chanHTML(c,i,'travel')).join('');
 }
 function renderShots(){
   $('shotsRow').innerHTML=SHOTS.map((s,i)=>`<button class="card shotcard focusable" onclick="openShots(${i})">

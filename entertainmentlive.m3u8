@@ -69,3 +69,5 @@ https://ebsonair.ebs.co.kr/ebs1familypc/familypc1m/playlist.m3u8
 https://dwamdstream103.akamaized.net/hls/live/2015530/dwstream103/index.m3u8
 #EXTINF:-1 tvg-name="beIN Sports Xtra" group-title="Sports",beIN Sports Xtra
 https://bein-xtra-bein.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-name="Peace TV" group-title="Islamic",Peace TV
+https://dzkyvlfyge.erbvr.com/PeaceTvEnglish/index.m3u8
