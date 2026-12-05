@@ -192,7 +192,7 @@ footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;
   <section><div class="rowhead"><h2>🇯🇵 Japanese Channels — plays in app</h2></div><div class="chan-grid" id="japaneseGrid"></div></section>
   <section><div class="rowhead"><h2>🇷🇺 Russian Channels — plays in app</h2></div><div class="chan-grid" id="russianGrid"></div></section>
   <section><div class="rowhead"><h2>▶ Arabic Channels — plays in app</h2></div><div class="chan-grid" id="arabicGrid"></div></section>
-  <section><div class="rowhead"><h2>Persian Channels</h2></div><div class="chan-grid" id="persianGrid"></div></section>
+  <section><div class="rowhead"><h2>Persian & Afghan Channels</h2></div><div class="chan-grid" id="persianGrid"></div></section>
   <section><div class="rowhead"><h2>🇫🇷 French Channels</h2></div><div class="chan-grid" id="frenchGrid"></div></section>
   <section><div class="rowhead"><h2>🇩🇪 German Channels — plays in app</h2></div><div class="chan-grid" id="germanGrid"></div></section>
   <section><div class="rowhead"><h2>🌍 Documentary & Knowledge</h2></div><div class="chan-grid" id="docsGrid"></div></section>
@@ -345,7 +345,9 @@ const ARABIC=[
  {name:'Al Arabiya',cat:'News • Arabic',color:'#065f46',hls:'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8',live:'https://www.youtube.com/@AlArabiya/live'},
  {name:'Al Hadath',cat:'News • Arabic',color:'#134e4a',hls:'https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8',live:'https://www.youtube.com/@AlHadath/live'},
  {name:'CGTN Arabic',cat:'News • Arabic',color:'#7f1d1d',hls:'https://news.cgtn.com/resource/live/arabic/cgtn-a.m3u8',live:'https://www.youtube.com/@CGTN/live'},
- {name:'TRT Arabi',cat:'News • Arabic',color:'#0f766e',hls:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8',live:'https://www.trtarabi.com/'}
+ {name:'TRT Arabi',cat:'News • Arabic',color:'#0f766e',hls:'https://tv-trtarabi.medya.trt.com.tr/master.m3u8',live:'https://www.trtarabi.com/'},
+ {name:'DW Arabic',cat:'News • Arabic • Germany',color:'#00558c',hls:'https://dwamdstream103.akamaized.net/hls/live/2015530/dwstream103/index.m3u8',live:'https://www.dw.com/ar/'},
+ {name:'Alhurra',cat:'News • Arabic',color:'#713f12',live:'https://www.youtube.com/@Alhurra/live'}
 ];
 const MORE=[
  {name:'NASA TV',cat:'Space • Science • English',color:'#1d4ed8',hls:'https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8',live:'https://www.nasa.gov/nasatv/'},
@@ -389,11 +391,13 @@ const TURKISH=[
  {name:'TRT Müzik',cat:'Music • Turkish',color:'#be185d',hls:'https://tv-trtmuzik.medya.trt.com.tr/master.m3u8',live:'https://www.trtmuzik.com.tr/'},
  {name:'TRT Çocuk',cat:'Kids • Turkish',color:'#ea580c',hls:'https://tv-trtcocuk.medya.trt.com.tr/master.m3u8',live:'https://www.trtcocuk.com.tr/'},
  {name:'TRT Kurdî',cat:'General • Kurdish',color:'#166534',hls:'https://tv-trtkurdi.medya.trt.com.tr/master.m3u8',live:'https://www.trtkurdi.com.tr/'},
- {name:'TRT Türk',cat:'General • Turkish',color:'#134e4a',hls:'https://tv-trtturk.medya.trt.com.tr/master.m3u8',live:'https://www.trtturk.com.tr/'}
+ {name:'TRT Türk',cat:'General • Turkish',color:'#134e4a',hls:'https://tv-trtturk.medya.trt.com.tr/master.m3u8',live:'https://www.trtturk.com.tr/'},
+ {name:'TRT Haber',cat:'News • Turkish',color:'#991b1b',hls:'https://tv-trthaber.medya.trt.com.tr/master.m3u8',live:'https://www.trthaber.com/'}
 ];
 const KOREAN=[
  {name:'Arirang TV',cat:'News • English • Korea',color:'#0369a1',hls:'https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8',live:'https://www.youtube.com/@arirangtv/live'},
- {name:'Arirang 2',cat:'Culture • Korea',color:'#075985',hls:'https://amdlive-ch02-ctnd-com.akamaized.net/arirang_2ch/smil:arirang_2ch.smil/playlist.m3u8',live:'https://www.youtube.com/@arirangtv/live'}
+ {name:'Arirang 2',cat:'Culture • Korea',color:'#075985',hls:'https://amdlive-ch02-ctnd-com.akamaized.net/arirang_2ch/smil:arirang_2ch.smil/playlist.m3u8',live:'https://www.youtube.com/@arirangtv/live'},
+ {name:'EBS',cat:'Education • Korean',color:'#166534',hls:'https://ebsonair.ebs.co.kr/ebs1familypc/familypc1m/playlist.m3u8',live:'https://www.ebs.co.kr/'}
 ];
 const BRITISH=[
  {name:'Sky News',cat:'News • English • UK',color:'#5b21b6',embed:'UCkFclpi8U9VJjfxLYoms7Aw',live:'https://www.youtube.com/@SkyNews/live'},
@@ -410,7 +414,9 @@ const RUSSIAN=[
 ];
 const PERSIAN=[
  {name:'Iran International',cat:'News • Persian',color:'#7c2d12',live:'https://www.youtube.com/@IranInternational/live'},
- {name:'Manoto TV',cat:'Entertainment • Persian',color:'#9d174d',live:'https://www.youtube.com/@ManotoTV/live'}
+ {name:'Manoto TV',cat:'Entertainment • Persian',color:'#9d174d',live:'https://www.youtube.com/@ManotoTV/live'},
+ {name:'TOLO News',cat:'News • Dari • Afghanistan',color:'#1e40af',live:'https://www.youtube.com/@TOLOnews/live'},
+ {name:'Shamshad TV',cat:'General • Pashto • Afghanistan',color:'#166534',live:'https://www.youtube.com/@ShamshadTV/live'}
 ];
 const FRENCH=[
  {name:'France 24',cat:'News • English • France',color:'#1d4ed8',live:'https://www.youtube.com/@france24/live'},

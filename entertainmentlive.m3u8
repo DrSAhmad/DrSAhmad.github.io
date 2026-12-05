@@ -55,3 +55,17 @@ https://tv-trtarabi.medya.trt.com.tr/master.m3u8
 https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8
 #EXTINF:-1 tvg-name="Arirang 2" group-title="Korean",Arirang 2
 https://amdlive-ch02-ctnd-com.akamaized.net/arirang_2ch/smil:arirang_2ch.smil/playlist.m3u8
+#EXTINF:-1 tvg-name="ABC News" group-title="International News",ABC News
+https://abcnews-streams.akamaized.net/hls/live/2023560/abcnewshudson1/master.m3u8
+#EXTINF:-1 tvg-name="Bloomberg TV" group-title="International News",Bloomberg TV
+https://bloomberg.com/media-manifest/streams/phoenix-us.m3u8
+#EXTINF:-1 tvg-name="Newsmax" group-title="International News",Newsmax
+https://nmxlive.akamaized.net/hls/live/529965/Live_1/index.m3u8
+#EXTINF:-1 tvg-name="TRT Haber" group-title="Turkish",TRT Haber
+https://tv-trthaber.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-name="EBS" group-title="Korean",EBS
+https://ebsonair.ebs.co.kr/ebs1familypc/familypc1m/playlist.m3u8
+#EXTINF:-1 tvg-name="DW Arabic" group-title="Arabic",DW Arabic
+https://dwamdstream103.akamaized.net/hls/live/2015530/dwstream103/index.m3u8
+#EXTINF:-1 tvg-name="beIN Sports Xtra" group-title="Sports",beIN Sports Xtra
+https://bein-xtra-bein.amagi.tv/playlist.m3u8
