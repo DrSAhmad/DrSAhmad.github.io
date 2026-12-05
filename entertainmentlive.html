@@ -188,6 +188,9 @@ footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;
   <section><div class="rowhead"><h2>▶ Arabic Channels — plays in app</h2></div><div class="chan-grid" id="arabicGrid"></div></section>
   <section><div class="rowhead"><h2>▶ Entertainment & More — plays in app</h2></div><div class="chan-grid" id="moreGrid"></div></section>
   <section><div class="rowhead"><h2>↗ Official Live Pages</h2></div><div class="chan-grid" id="linkGrid"></div></section>
+  <section><div class="rowhead"><h2>👑 Premium Services</h2></div>
+  <p style="padding:0 16px 10px;color:var(--muted);font-size:13px;line-height:1.6">Prime Video, HBO, Netflix and Apple TV+ are paid subscription services — their movies and shows are licensed and cannot play inside EntertainmentLive. Tap to open the official service and sign in with your own account.</p>
+  <div class="chan-grid" id="premiumGrid"></div></section>
   <div class="pagehead"><h2>📡 IPTV Playlist Link</h2><p>Use EntertainmentLive channels in any IPTV player (TiviMate, IPTV Smarters, VLC, Smart TV IPTV apps). Add this playlist URL:</p></div>
   <div class="steps"><h3>EntertainmentLive IPTV (M3U)</h3>
     <p style="word-break:break-all;background:var(--bg2);border:1px solid #2a3348;border-radius:10px;padding:12px;font-size:14px" id="iptvUrl">https://drsahmad.github.io/entertainmentlive.m3u</p>
@@ -350,7 +353,13 @@ const ISLAMIC=[
  {name:'Al Quran — Makkah Live',cat:'Masjid al-Haram • Quran TV',color:'#14532d',yt:'Lp6OM0ctsyU',live:'https://www.youtube.com/@SaudiQuranTv/live'},
  {name:'Madina Live — Sunnah TV',cat:"Masjid an-Nabawi • Sunnah TV",color:'#166534',yt:'iZP5q8bKTg0',live:'https://www.youtube.com/@SaudiSunnahTv/live'}
 ];
-const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT,islamic:ISLAMIC};
+const PREMIUM=[
+ {name:'Prime Video',cat:'Amazon • Subscription',color:'#00a8e1',live:'https://www.primevideo.com'},
+ {name:'HBO (Max)',cat:'HBO • Subscription',color:'#5822b4',live:'https://www.max.com'},
+ {name:'Netflix',cat:'Subscription',color:'#b00610',live:'https://www.netflix.com'},
+ {name:'Apple TV+',cat:'Subscription',color:'#111111',live:'https://tv.apple.com'}
+];
+const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT,islamic:ISLAMIC,premium:PREMIUM};
 
 /* ---------- Demo catalogue (fictional titles) ---------- */
 const HERO=[
@@ -471,6 +480,7 @@ function renderChannels(){
   $('arabicGrid').innerHTML=ARABIC.map((c,i)=>chanHTML(c,i,'arabic')).join('');
   $('moreGrid').innerHTML=MORE.map((c,i)=>chanHTML(c,i,'more')).join('');
   $('linkGrid').innerHTML=LINKOUT.map((c,i)=>chanHTML(c,i,'link')).join('');
+  $('premiumGrid').innerHTML=PREMIUM.map((c,i)=>chanHTML(c,i,'premium')).join('');
 }
 function renderShots(){
   $('shotsRow').innerHTML=SHOTS.map((s,i)=>`<button class="card shotcard focusable" onclick="openShots(${i})">
