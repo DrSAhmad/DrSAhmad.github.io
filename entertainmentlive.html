@@ -3,471 +3,520 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>EntertainmentLive — Live TV, Sports, Movies & Dramas</title>
-<meta name="description" content="EntertainmentLive — a modern streaming app design: live TV, live sports, movies, dramas and shots, all in one place.">
+<title>EntertainmentLive — Live TV, Sports, Movies & Shows</title>
+<meta name="description" content="EntertainmentLive: national and international live TV channels, live sports, movies, dramas and shots. Works on phone, computer and Smart TV.">
+<meta name="theme-color" content="#0b0e14">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-512.png">
 <style>
-:root{
-  --bg:#0b0b10; --bg2:#14141c; --card:#1c1c28; --line:#262635;
-  --text:#f5f5f7; --muted:#9a9aad; --accent:#e50914; --gold:#f5c518;
-  --green:#22c55e; --radius:14px;
-}
+:root{--bg:#0b0e14;--bg2:#12161f;--card:#171c28;--text:#f5f7fa;--muted:#9aa4b2;--accent:#e50914;--gold:#f5c518;--green:#00c853;--radius:14px}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;padding-bottom:76px}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-
+:focus{outline:none}
+.focusable:focus,.card:focus,.chip:focus,.navbtn:focus,.btn:focus{outline:3px solid var(--gold);outline-offset:2px;border-radius:10px}
 /* Header */
-header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(11,11,16,.97),rgba(11,11,16,.88));backdrop-filter:blur(8px);padding:12px 16px 0}
-.topbar{display:flex;align-items:center;gap:14px}
-.logo{font-size:21px;font-weight:800;letter-spacing:.5px}
+header{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1e2534;padding:12px 16px;display:flex;align-items:center;gap:14px}
+.logo{font-size:21px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
 .logo span{color:var(--accent)}
-.logo small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;margin-top:-4px}
-.login-btn{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
-.avatar{width:38px;height:38px;border-radius:50%;background:#fff;color:#555;display:flex;align-items:center;justify-content:center;font-size:20px}
-.icon-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--card)}
-.tabs{display:flex;gap:26px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{font-size:16px;font-weight:600;color:#cfcfda;padding:8px 2px;white-space:nowrap;border-bottom:3px solid transparent}
-.tab.active{color:#fff;border-bottom-color:#fff}
-
+.logo small{display:block;font-size:9px;font-weight:600;color:var(--muted);letter-spacing:2.5px}
+.searchbox{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid #232b3d;border-radius:999px;padding:9px 14px;max-width:520px}
+.searchbox input{flex:1;background:none;border:none;color:var(--text);font-size:14px;outline:none;min-width:0}
+.topnav{display:none;gap:6px;margin-left:auto}
+.topnav button{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted)}
+.topnav button.active{background:var(--accent);color:#fff}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7b1fa2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0}
 /* Hero */
-.hero{position:relative;margin:14px 0 6px;overflow:hidden}
-.hero-track{display:flex;transition:transform .55s ease}
-.hero-slide{min-width:100%;padding:0 16px}
-.hero-card{position:relative;height:430px;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
-.hero-card::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.82))}
-.hero-badge{position:absolute;top:16px;right:16px;z-index:2;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:1px}
-.hero-title{position:relative;z-index:2;font-size:40px;font-weight:800;line-height:1.08;text-shadow:0 2px 14px rgba(0,0,0,.6)}
-.hero-sub{position:relative;z-index:2;color:#e6e6ee;margin:8px 0 16px;font-size:15px}
-.hero-actions{position:relative;z-index:2;display:flex;gap:12px}
-.btn-play{background:#fff;color:#000;font-weight:700;font-size:16px;padding:12px 26px;border-radius:10px;display:flex;align-items:center;gap:8px}
-.btn-ghost{background:rgba(255,255,255,.18);color:#fff;font-weight:600;font-size:16px;padding:12px 22px;border-radius:10px;backdrop-filter:blur(4px)}
-.dots{display:flex;gap:7px;justify-content:center;margin-top:12px}
-.dot{width:8px;height:8px;border-radius:50%;background:#3a3a4a;transition:.3s}
-.dot.active{background:#fff;width:22px;border-radius:5px}
-
+.hero{position:relative;height:52vw;max-height:460px;min-height:300px;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:flex;align-items:flex-end}
+.slide.active{opacity:1}
+.slide .art{position:absolute;inset:0}
+.slide .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,20,.15),rgba(11,14,20,.55) 55%,var(--bg))}
+.slide .info{position:relative;padding:22px 18px;max-width:640px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;padding:4px 10px;border-radius:6px;text-transform:uppercase}
+.badge.live{background:var(--accent)}
+.badge.free{background:var(--green)}
+.badge.pro{background:var(--gold);color:#111}
+.dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:clamp(28px,6vw,52px);font-weight:900;line-height:1.05;margin:12px 0 8px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.hero p{color:#d7dde8;font-size:14px;line-height:1.5;max-width:520px}
+.hero .cta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:800;font-size:15px}
+.btn-play{background:#fff;color:#111}
+.btn-ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.dots{position:absolute;right:18px;bottom:18px;display:flex;gap:6px;z-index:3}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+.dots i.on{background:var(--accent)}
+/* Chips */
+.chips{display:flex;gap:8px;padding:16px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:9px 18px;border-radius:999px;background:var(--card);border:1px solid #232b3d;font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
 /* Rows */
-.row{margin-top:26px}
-.row-head{display:flex;align-items:center;justify-content:space-between;padding:0 16px;margin-bottom:12px}
-.row-head h2{font-size:21px;font-weight:700}
-.view-more{color:#cfcfda;font-size:15px;font-weight:600}
-.rail{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.card{flex:0 0 auto;width:272px;cursor:pointer}
-.poster{position:relative;height:158px;border-radius:var(--radius);overflow:hidden;display:flex;align-items:flex-end;padding:14px}
-.poster .p-title{font-size:21px;font-weight:800;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.65);position:relative;z-index:2}
-.poster::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.75))}
-.live-badge{position:absolute;left:10px;bottom:10px;z-index:3;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px;display:flex;align-items:center;gap:6px}
-.live-badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;animation:pulse 1.4s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.pro-badge{position:absolute;top:10px;right:10px;z-index:3;background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:6px;letter-spacing:.5px}
-.card-meta{padding:9px 2px 0}
-.card-meta b{font-size:15px;display:block}
-.card-meta span{color:var(--muted);font-size:13px}
-.card.tall{width:158px}
-.card.tall .poster{height:238px}
-.card.shot{width:150px}
-.card.shot .poster{height:268px;border-radius:16px}
-
+section{padding:6px 0 14px}
+.rowhead{display:flex;align-items:center;justify-content:space-between;padding:8px 16px}
+.rowhead h2{font-size:18px;font-weight:800}
+.rowhead .seeall{color:var(--accent);font-size:13px;font-weight:700}
+.row{display:flex;gap:12px;padding:4px 16px 10px;overflow-x:auto;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.card{flex:0 0 210px;background:var(--card);border:1px solid #1e2534;border-radius:var(--radius);overflow:hidden;text-align:left;position:relative}
+.card .thumb{height:118px;position:relative;display:flex;align-items:center;justify-content:center}
+.card .thumb .play{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff}
+.card .tag{position:absolute;top:8px;left:8px}
+.card .meta{padding:10px 12px 12px}
+.card h3{font-size:14px;font-weight:700;line-height:1.3}
+.card p{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.4}
+.poster{flex:0 0 132px}
+.poster .thumb{height:186px}
+.shotcard{flex:0 0 128px}
+.shotcard .thumb{height:220px}
+/* Channels */
+.chan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:4px 16px 12px}
+.chan{background:var(--card);border:1px solid #1e2534;border-radius:var(--radius);padding:16px 12px;text-align:center;position:relative}
+.chan .clogo{width:56px;height:56px;border-radius:16px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff}
+.chan h3{font-size:14px;font-weight:800}
+.chan p{color:var(--muted);font-size:11px;margin-top:3px}
+.chan .watch{margin-top:10px;display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:800;padding:7px 16px;border-radius:999px}
+.chan .ext{position:absolute;top:8px;right:10px;color:var(--muted);font-size:12px}
 /* Views */
 .view{display:none}
 .view.active{display:block}
-.section-title{font-size:24px;font-weight:800;padding:20px 16px 6px}
-.section-sub{color:var(--muted);padding:0 16px 14px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;padding:6px 16px}
-.grid .card{width:auto}
-.channel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:6px 16px}
-.channel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 14px;text-align:center;cursor:pointer}
-.channel .ch-logo{width:58px;height:58px;margin:0 auto 10px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff}
-.channel b{display:block;font-size:15px}
-.channel span{color:var(--muted);font-size:12.5px}
-
-/* Shots */
-.shots-wrap{height:calc(100vh - 150px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
-.shots-wrap::-webkit-scrollbar{display:none}
-.shot-full{position:relative;height:100%;scroll-snap-align:start;background:#000}
-.shot-full video{width:100%;height:100%;object-fit:cover}
-.shot-info{position:absolute;left:16px;bottom:26px;right:84px;z-index:3;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.shot-info b{font-size:18px}
-.shot-info p{color:#e8e8f0;font-size:14px;margin-top:4px}
-.shot-actions{position:absolute;right:14px;bottom:26px;z-index:3;display:flex;flex-direction:column;gap:20px;align-items:center}
-.shot-actions button{font-size:27px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.shot-actions small{display:block;font-size:12px;margin-top:2px}
-
-/* Pro / Profile */
-.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 16px}
-.plan.pro{border-color:#7c3aed;background:linear-gradient(160deg,#1d1430,#14141c)}
-.plan h3{font-size:20px;margin-bottom:6px}
-.plan .price{font-size:17px;color:var(--gold);font-weight:700;margin-bottom:12px}
-.plan ul{list-style:none;color:#d8d8e2;font-size:15px;line-height:2}
-.plan ul li::before{content:'✓ ';color:var(--green);font-weight:700}
-.plan .cta{margin-top:16px;width:100%;padding:14px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;font-size:16px}
-.plan .cta.alt{background:#2a2a3a}
-.profile-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:16px;text-align:center}
-.profile-card .avatar{width:76px;height:76px;font-size:38px;margin:0 auto 12px}
-.field{margin:12px 16px}
-.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
-.field input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:#fff;font-size:16px;outline:none}
-.field input:focus{border-color:var(--accent)}
-.big-btn{margin:16px;width:calc(100% - 32px);padding:15px;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;font-size:16px}
-
+.pagehead{padding:20px 16px 6px}
+.pagehead h2{font-size:24px;font-weight:900}
+.pagehead p{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.55;max-width:640px}
+/* Pro / TV */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:16px}
+.plan{background:var(--card);border:1px solid #232b3d;border-radius:18px;padding:22px}
+.plan.hot{border-color:var(--gold)}
+.plan h3{font-size:17px}
+.plan .price{font-size:30px;font-weight:900;margin:10px 0 2px}
+.plan ul{list-style:none;margin:14px 0;color:#cfd6e2;font-size:14px;line-height:2}
+.plan ul li::before{content:"✓ ";color:var(--green);font-weight:800}
+.plan .btn{width:100%;justify-content:center}
+.steps{background:var(--card);border:1px solid #232b3d;border-radius:18px;padding:20px;margin:0 16px 14px}
+.steps h3{font-size:16px;margin-bottom:10px}
+.steps ol{margin-left:20px;color:#cfd6e2;font-size:14px;line-height:1.9}
+.steps .btn{margin-top:12px;background:var(--accent);color:#fff}
 /* Bottom nav */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(18,18,26,.97);border-top:1px solid var(--line);display:flex;backdrop-filter:blur(8px)}
-nav button{flex:1;padding:9px 0 11px;color:#8b8b9e;font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button .ic{font-size:22px;line-height:1}
-nav button.active{color:#fff}
-
-/* Player modal */
-.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.94);display:none;flex-direction:column}
-.modal.open{display:flex}
-.modal-head{display:flex;align-items:center;gap:14px;padding:16px}
-.modal-head b{font-size:18px}
-.modal video{width:100%;max-height:62vh;background:#000}
-.modal-body{padding:18px 16px;overflow-y:auto}
-.modal-body p{color:#d8d8e2;line-height:1.65;font-size:15px}
-.chip{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px 13px;font-size:13px;margin:0 8px 10px 0;color:#d8d8e2}
-
-/* Search */
-.search-box{padding:16px}
-.search-box input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;color:#fff;font-size:17px;outline:none}
-.search-box input:focus{border-color:var(--accent)}
-.empty{color:var(--muted);text-align:center;padding:44px 20px;font-size:16px}
-footer{color:#5c5c6e;text-align:center;font-size:12.5px;padding:34px 20px 8px;line-height:1.7}
-@media(min-width:760px){.hero-card{height:480px}.card{width:300px}.poster{height:172px}}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(14,18,27,.97);border-top:1px solid #1e2534;display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.navbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:11px;font-weight:700;padding:4px 0}
+.navbtn .ic{font-size:20px;line-height:1}
+.navbtn.active{color:var(--accent)}
+/* Player */
+.player{position:fixed;inset:0;z-index:100;background:rgba(4,6,10,.97);display:none;flex-direction:column}
+.player.open{display:flex}
+.player .bar{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.player .bar h3{font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.closebtn{width:38px;height:38px;border-radius:50%;background:var(--card);font-size:17px;flex-shrink:0}
+.stage{position:relative;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:16/9;background:#000}
+.stage video,.stage iframe{width:100%;height:100%;border:none;display:block;background:#000}
+.bigplay{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:rgba(0,0,0,.45);color:#fff;font-weight:800;font-size:16px}
+.bigplay .circle{width:78px;height:78px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 8px 30px rgba(229,9,20,.5)}
+.pdesc{padding:16px;color:#cfd6e2;font-size:14px;line-height:1.6;max-width:1100px;margin:0 auto;width:100%}
+.pdesc .btn{margin-top:12px}
+/* Shots */
+.shotsview{position:fixed;inset:0;z-index:100;background:#000;display:none}
+.shotsview.open{display:block}
+.shotsview .closebtn{position:absolute;top:14px;left:14px;z-index:5;background:rgba(255,255,255,.15);color:#fff}
+.shotfeed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
+.shot{height:100%;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center}
+.shot video{width:100%;height:100%;object-fit:cover}
+.shot .cap{position:absolute;left:16px;right:76px;bottom:26px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.shot .cap b{font-size:15px}
+.shot .cap p{font-size:13px;margin-top:4px;line-height:1.45}
+.shot .rail{position:absolute;right:12px;bottom:26px;display:flex;flex-direction:column;gap:18px;align-items:center;color:#fff;font-size:11px;font-weight:700}
+.shot .rail span{font-size:26px;display:block;text-align:center}
+/* Login */
+.loginwrap{max-width:420px;margin:26px auto;padding:0 16px}
+.loginwrap .box{background:var(--card);border:1px solid #232b3d;border-radius:18px;padding:24px}
+.loginwrap label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px}
+.loginwrap input{width:100%;background:var(--bg2);border:1px solid #2a3348;border-radius:10px;padding:12px;color:var(--text);font-size:15px}
+.loginwrap .btn{width:100%;justify-content:center;margin-top:20px;background:var(--accent);color:#fff}
+.note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:14px;text-align:center}
+footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;text-align:center}
+.empty{padding:30px 16px;color:var(--muted);text-align:center;font-size:14px}
+/* TV / large screens */
+@media(min-width:1100px){
+  body{padding-bottom:0;font-size:18px}
+  .bottomnav{display:none}
+  .topnav{display:flex}
+  .logo{font-size:28px}
+  .hero{height:64vh;max-height:640px}
+  .card{flex-basis:300px}
+  .card .thumb{height:168px}
+  .poster{flex-basis:190px}.poster .thumb{height:268px}
+  .shotcard{flex-basis:180px}.shotcard .thumb{height:310px}
+  .rowhead h2{font-size:24px}
+  .chan-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .chan h3{font-size:17px}
+  .chip{font-size:16px;padding:12px 24px}
+  .btn{font-size:18px;padding:15px 30px}
+}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="topbar">
-    <div class="logo">Entertainment<span>Live</span><small>Watch • Live • Enjoy</small></div>
-    <button class="login-btn" onclick="showView('profile')"><span class="avatar">👤</span> Login</button>
-    <button class="icon-btn" onclick="showView('search')" aria-label="Search">🔍</button>
-  </div>
-  <div class="tabs" id="tabs">
-    <button class="tab active" data-cat="all">All</button>
-    <button class="tab" data-cat="live">Live TV</button>
-    <button class="tab" data-cat="sports">Sports</button>
-    <button class="tab" data-cat="movies">Movies</button>
-    <button class="tab" data-cat="dramas">TV Shows</button>
-  </div>
+  <div class="logo">Entertainment<span>Live</span><small>STREAMING</small></div>
+  <div class="searchbox"><span>🔍</span><input id="search" type="search" placeholder="Search channels, movies, shows…" aria-label="Search"></div>
+  <nav class="topnav" id="topnav"></nav>
+  <button class="avatar focusable" id="avatarBtn" aria-label="Profile">E</button>
 </header>
 
+<main>
 <!-- HOME -->
-<main id="view-home" class="view active">
-  <section class="hero">
-    <div class="hero-track" id="heroTrack"></div>
-    <div class="dots" id="heroDots"></div>
-  </section>
+<div class="view active" id="view-home">
+  <div class="hero" id="hero"></div>
+  <div class="chips" id="chips"></div>
   <div id="homeRows"></div>
-  <footer>EntertainmentLive — an original streaming app design.<br>© 2026 Mindful Designes. Licensed to Mindful Designes. All rights reserved.<br>Demo content only. All titles shown are fictional placeholders.</footer>
-</main>
-
-<!-- LIVE TV -->
-<main id="view-live" class="view">
-  <h1 class="section-title">Live TV</h1>
-  <p class="section-sub">Tap a channel to start watching.</p>
-  <div class="channel-grid" id="channelGrid"></div>
-</main>
-
-<!-- SHOTS -->
-<main id="view-shots" class="view">
-  <div class="shots-wrap" id="shotsWrap"></div>
-</main>
-
-<!-- GET PRO -->
-<main id="view-pro" class="view">
-  <h1 class="section-title">Get EntertainmentLive Pro 👑</h1>
-  <p class="section-sub">Ad-free sports, HD quality and downloads.</p>
-  <div class="plan">
-    <h3>Free</h3>
-    <div class="price">Rs 0 — forever</div>
-    <ul>
-      <li>Live sports with ads</li>
-      <li>Selected dramas &amp; movies</li>
-      <li>Standard quality (480p)</li>
-      <li>Watch on mobile</li>
-    </ul>
-    <button class="cta alt" onclick="showView('home')">Continue Free</button>
-  </div>
-  <div class="plan pro">
-    <h3>Pro 👑</h3>
-    <div class="price">Coming soon</div>
-    <ul>
-      <li>Ad-free live sports</li>
-      <li>All dramas &amp; movies in HD</li>
-      <li>Download &amp; watch offline</li>
-      <li>Watch on TV, mobile &amp; tablet</li>
-      <li>Early access to new shows</li>
-    </ul>
-    <button class="cta" onclick="alert('EntertainmentLive Pro is coming soon. Stay tuned!')">Notify Me</button>
-  </div>
-</main>
-
-<!-- PROFILE -->
-<main id="view-profile" class="view">
-  <h1 class="section-title">Profile</h1>
-  <div class="profile-card">
-    <div class="avatar">👤</div>
-    <b style="font-size:19px">Welcome to EntertainmentLive</b>
-    <p style="color:var(--muted);margin-top:6px">Login to sync your watchlist across devices.</p>
-  </div>
-  <div class="field"><label>Mobile number or email</label><input id="loginId" placeholder="03xx-xxxxxxx"></div>
-  <div class="field"><label>Password</label><input id="loginPw" type="password" placeholder="••••••••"></div>
-  <button class="big-btn" onclick="doLogin()">Login</button>
-  <p class="empty" id="loginMsg"></p>
-</main>
-
-<!-- SEARCH -->
-<main id="view-search" class="view">
-  <div class="search-box"><input id="searchInput" placeholder="Search dramas, movies, sports…" oninput="doSearch(this.value)"></div>
-  <div class="grid" id="searchGrid"></div>
-  <p class="empty" id="searchEmpty">Start typing to search EntertainmentLive.</p>
-</main>
-
-<!-- PLAYER -->
-<div class="modal" id="playerModal">
-  <div class="modal-head">
-    <button class="icon-btn" onclick="closePlayer()">✕</button>
-    <b id="playerTitle">Now Playing</b>
-  </div>
-  <video id="playerVideo" controls playsinline></video>
-  <div class="modal-body">
-    <div id="playerChips"></div>
-    <p id="playerDesc"></p>
-  </div>
 </div>
 
-<nav>
-  <button class="active" data-view="home"><span class="ic">🏠</span>Home</button>
-  <button data-view="live"><span class="ic">📺</span>Live TV</button>
-  <button data-view="shots"><span class="ic">🎬</span>Shots</button>
-  <button data-view="pro"><span class="ic">👑</span>Get Pro</button>
-  <button data-view="profile"><span class="ic">👤</span>Profile</button>
-</nav>
+<!-- LIVE TV -->
+<div class="view" id="view-live">
+  <div class="pagehead"><h2>Live TV</h2><p>National and international channels, streaming from each broadcaster's own official live service. Channels marked ▶ play inside EntertainmentLive; channels marked ↗ open the broadcaster's official live page.</p></div>
+  <section><div class="rowhead"><h2>🇵🇰 National Channels — Pakistan</h2></div><div class="chan-grid" id="natGrid"></div></section>
+  <section><div class="rowhead"><h2>🌍 International Channels</h2></div><div class="chan-grid" id="intlGrid"></div></section>
+</div>
+
+<!-- SHOTS -->
+<div class="view" id="view-shots">
+  <div class="pagehead"><h2>Shots</h2><p>Short vertical videos. Tap any shot to watch full-screen and scroll.</p></div>
+  <div class="row" id="shotsRow" style="flex-wrap:wrap"></div>
+</div>
+
+<!-- GET PRO / TV -->
+<div class="view" id="view-pro">
+  <div class="pagehead"><h2>Get EntertainmentLive on every screen</h2><p>Free on phone, computer and Smart TV. Pro adds an ad-free, higher-quality experience when it launches.</p></div>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><div class="price">Rs 0</div><p style="color:var(--muted);font-size:13px">forever</p>
+      <ul><li>National + international live channels</li><li>Live sports, movies & dramas</li><li>Shots short videos</li><li>Phone, computer & Smart TV</li></ul>
+      <button class="btn btn-ghost focusable" onclick="showView('live')">Start Watching</button></div>
+    <div class="plan hot"><span class="badge pro">Coming Soon</span><h3 style="margin-top:8px">Pro</h3><div class="price">—</div><p style="color:var(--muted);font-size:13px">price announced at launch</p>
+      <ul><li>Everything in Free</li><li>Ad-free viewing</li><li>Full HD where available</li><li>Watch on 2 screens at once</li></ul>
+      <button class="btn focusable" style="background:var(--gold);color:#111" onclick="alert('EntertainmentLive Pro is coming soon. The free version stays free.')">Notify Me</button></div>
+  </div>
+
+  <div class="pagehead"><h2>📺 Download for Smart TV</h2><p>EntertainmentLive works on Samsung, LG, Android TV / Google TV and other smart TVs. The fastest way on any TV is the TV browser — full remote-control navigation is built in.</p></div>
+  <div class="steps"><h3>Samsung Smart TV (Tizen)</h3>
+    <ol><li>Press the <b>Home</b> button and open the <b>Internet</b> browser app.</li>
+    <li>Type <b>drsahmad.github.io/entertainmentlive.html</b> and open it.</li>
+    <li>Use the remote arrow keys to move, <b>OK</b> to play, <b>Back</b> to return.</li>
+    <li>Bookmark it (⭐) so it opens in one press next time.</li></ol>
+    <p class="note" style="text-align:left">Advanced: a Samsung TV app package (.wgt) is available below for installation with Tizen Studio in Developer Mode. A Samsung Apps store listing needs a Samsung developer account and Samsung's review.</p>
+    <a class="btn focusable" href="entertainmentlive.wgt" download>⬇ Download Samsung TV package (.wgt)</a></div>
+  <div class="steps"><h3>Android TV / Google TV</h3>
+    <ol><li>Open the <b>Chrome</b> or TV browser app.</li>
+    <li>Go to <b>drsahmad.github.io/entertainmentlive.html</b></li>
+    <li>Choose <b>Add to Home screen / Install app</b> from the browser menu.</li>
+    <li>EntertainmentLive now opens like an app from the home screen.</li></ol></div>
+  <div class="steps"><h3>LG Smart TV (webOS) & other TVs</h3>
+    <ol><li>Open the TV's web browser.</li>
+    <li>Go to <b>drsahmad.github.io/entertainmentlive.html</b></li>
+    <li>Bookmark it or add it to the launcher / favourites.</li>
+    <li>Navigate with the remote arrows, OK to play, Back to return.</li></ol></div>
+  <div class="steps"><h3>Phone & computer</h3>
+    <ol><li>Open <b>drsahmad.github.io/entertainmentlive.html</b></li>
+    <li>Tap <b>Add to Home Screen / Install</b> in the browser menu.</li></ol></div>
+</div>
+
+<!-- PROFILE -->
+<div class="view" id="view-profile">
+  <div class="pagehead"><h2>Profile</h2><p>Sign in to sync your watchlist across phone and TV.</p></div>
+  <div class="loginwrap"><div class="box">
+    <div class="logo" style="text-align:center">Entertainment<span>Live</span></div>
+    <label for="email">Email or mobile number</label><input id="email" type="text" placeholder="you@example.com">
+    <label for="pass">Password</label><input id="pass" type="password" placeholder="••••••••">
+    <button class="btn focusable" onclick="demoLogin()">Sign In</button>
+    <p class="note" id="loginNote">Demo sign-in for this preview build. No account is created and nothing is sent anywhere.</p>
+  </div></div>
+</div>
+</main>
+
+<footer>EntertainmentLive — an original streaming app design.<br>© 2026 Mindful Designes. Licensed to Mindful Designes. All rights reserved.<br>Live channels stream from each broadcaster's official service. Demo movies and shows are fictional placeholders.</footer>
+
+<nav class="bottomnav" id="bottomnav"></nav>
+
+<!-- Player -->
+<div class="player" id="player" role="dialog" aria-label="Video player">
+  <div class="bar"><button class="closebtn focusable" onclick="closePlayer()" aria-label="Close player">✕</button><h3 id="playerTitle"></h3><span class="badge live" id="playerBadge"><span class="dot"></span>LIVE</span></div>
+  <div class="stage" id="stage"></div>
+  <div class="pdesc"><p id="playerDesc"></p><div id="playerExtra"></div></div>
+</div>
+
+<!-- Shots viewer -->
+<div class="shotsview" id="shotsview">
+  <button class="closebtn focusable" onclick="closeShots()" aria-label="Close shots">✕</button>
+  <div class="shotfeed" id="shotfeed"></div>
+</div>
 
 <script>
-const SAMPLE = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/';
-const VIDEOS = {
-  bunny: SAMPLE+'BigBuckBunny.mp4', sintel: SAMPLE+'Sintel.mp4',
-  tears: SAMPLE+'TearsOfSteel.mp4', elephants: SAMPLE+'ElephantsDream.mp4',
-  blaze: SAMPLE+'ForBiggerBlazes.mp4', joyrides: SAMPLE+'ForBiggerJoyrides.mp4',
-  meltdowns: SAMPLE+'ForBiggerMeltdowns.mp4', escapes: SAMPLE+'ForBiggerEscapes.mp4',
-  fun: SAMPLE+'ForBiggerFun.mp4', subaru: SAMPLE+'SubaruOutbackOnStreetAndDirt.mp4'
+/* ---------- Verified playable demo streams (checked 5 Dec 2026) ---------- */
+const V = {
+  bunny:'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4',
+  sintel:'https://test-videos.co.uk/vids/sintel/mp4/h264/360/Sintel_360_10s_1MB.mp4',
+  jelly:'https://test-videos.co.uk/vids/jellyfish/mp4/h264/360/Jellyfish_360_10s_1MB.mp4',
+  flower:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+  sample:'https://filesamples.com/samples/video/mp4/sample_640x360.mp4'
 };
+const FALLBACKS=[V.bunny,V.sintel,V.jelly,V.flower,V.sample];
 
-const HERO = [
-  {title:'Shehar-e-Dil', sub:'New episode every night at 8 PM', badge:'ORIGINAL', cat:'dramas', grad:'linear-gradient(140deg,#5b1a2e,#a4133c 55%,#ff4d6d)', video:VIDEOS.sintel, desc:'A story of love, family and the city that never sleeps. Shehar-e-Dil follows two hearts caught between duty and desire.'},
-  {title:'Pakistan vs South Africa', sub:'Live now — 2nd Test, Day 3', badge:'● LIVE SPORTS', cat:'sports', grad:'linear-gradient(140deg,#052e16,#166534 55%,#22c55e)', video:VIDEOS.blaze, desc:'Watch the match live with ball-by-ball coverage, expert analysis and highlights.'},
-  {title:'Operation Karachi', sub:'Blockbuster movie — now streaming', badge:'MOVIE', cat:'movies', grad:'linear-gradient(140deg,#111827,#1e3a8a 55%,#3b82f6)', video:VIDEOS.tears, desc:'An action thriller set on the streets of Karachi. One officer, one night, one impossible mission.'}
+/* ---------- Channels: official broadcaster live services only ---------- */
+/* embed = official YouTube live embed (channel ID verified); link = official live page */
+const NATIONAL=[
+ {name:'Geo News',cat:'News • Urdu',color:'#0b5394',embed:'UCe9JSDmyqNgA_l2BzGHq1Ug',live:'https://www.youtube.com/@GeoNews/live'},
+ {name:'ARY News',cat:'News • Urdu',color:'#c00000',live:'https://www.youtube.com/@arynewstvofficial/live'},
+ {name:'Dunya News',cat:'News • Urdu',color:'#1f4e79',live:'https://www.youtube.com/@DunyaNews/live'},
+ {name:'Aaj News',cat:'News • Urdu',color:'#b45f06',live:'https://www.youtube.com/@AajNews/live'},
+ {name:'Express News',cat:'News • Urdu',color:'#7030a0',live:'https://www.youtube.com/@ExpressNewsUrdu/live'},
+ {name:'Samaa TV',cat:'News • Urdu',color:'#0e7c61',live:'https://www.youtube.com/@SamaaTV/live'},
+ {name:'92 News',cat:'News • Urdu',color:'#8e2424',live:'https://www.youtube.com/@92News/live'},
+ {name:'BOL News',cat:'News • Urdu',color:'#222222',live:'https://www.youtube.com/@BOLNews/live'},
+ {name:'PTV News',cat:'News • National',color:'#14532d',live:'https://www.youtube.com/@PTVNewsOfficial/live'},
+ {name:'Geo Entertainment',cat:'Drama • Entertainment',color:'#7b1fa2',live:'https://www.youtube.com/@GeoEntertainment/live'},
+ {name:'Hum TV',cat:'Drama • Entertainment',color:'#ad1457',live:'https://www.youtube.com/@HUMTV/live'}
+];
+const INTL=[
+ {name:'Al Jazeera English',cat:'News • English',color:'#8a6d1f',embed:'UCfiwzLy-8yKzIbsmZTzxDgw',live:'https://www.youtube.com/@aljazeeraenglish/live'},
+ {name:'Sky News',cat:'News • English',color:'#5b21b6',embed:'UCkFclpi8U9VJjfxLYoms7Aw',live:'https://www.youtube.com/@SkyNews/live'},
+ {name:'DW News',cat:'News • English',color:'#00558c',embed:'UCbbS1GE942k3UVqpLklyhIA',live:'https://www.youtube.com/@DWNews/live'},
+ {name:'TRT World',cat:'News • English',color:'#0f766e',embed:'UCnyCrv8b7bu0oWFXGyHaPzg',live:'https://www.youtube.com/@TRTWorld/live'},
+ {name:'BBC News',cat:'News • English',color:'#b80000',live:'https://www.youtube.com/@BBCNews/live'},
+ {name:'CNN',cat:'News • English',color:'#cc0000',live:'https://www.youtube.com/@CNN/live'},
+ {name:'France 24',cat:'News • English',color:'#1d4ed8',live:'https://www.youtube.com/@france24/live'},
+ {name:'Euronews',cat:'News • English',color:'#0369a1',live:'https://www.youtube.com/@euronews/live'},
+ {name:'CGTN',cat:'News • English',color:'#991b1b',live:'https://www.youtube.com/@CGTN/live'}
 ];
 
-const ROWS = [
-  {id:'sports-free', title:'Live Sports FREE', cat:'sports', items:[
-    {title:'Karachi Premier League', meta:'Live • Cricket', live:true, grad:'linear-gradient(135deg,#14532d,#22c55e)', video:VIDEOS.blaze, desc:'Karachi Premier League live from the National Stadium.'},
-    {title:'National T20 Cup', meta:'Live • Cricket', live:true, grad:'linear-gradient(135deg,#7c2d12,#ea580c)', video:VIDEOS.joyrides, desc:'National T20 Cup — every match live and free.'},
-    {title:'Football Cup Final', meta:'Live • Football', live:true, grad:'linear-gradient(135deg,#1e3a8a,#38bdf8)', video:VIDEOS.meltdowns, desc:'The big final under the lights. Watch it live.'},
-    {title:'Hockey Champions Trophy', meta:'Live • Hockey', live:true, grad:'linear-gradient(135deg,#581c87,#a855f7)', video:VIDEOS.escapes, desc:'Pakistan hockey in action at the Champions Trophy.'}
-  ]},
-  {id:'sports-pro', title:'Live Sports AD-Free', cat:'sports', items:[
-    {title:'Pakistan vs South Africa', meta:'Live • Test Series', live:true, pro:true, grad:'linear-gradient(135deg,#052e16,#16a34a)', video:VIDEOS.fun, desc:'Ad-free HD coverage of the full Test series with Pro.'},
-    {title:'World Cup Qualifiers', meta:'Live • Football', live:true, pro:true, grad:'linear-gradient(135deg,#0c4a6e,#0284c7)', video:VIDEOS.subaru, desc:'World Cup qualifiers in ad-free HD for Pro members.'},
-    {title:'Grand Slam Tennis', meta:'Live • Tennis', live:true, pro:true, grad:'linear-gradient(135deg,#713f12,#eab308)', video:VIDEOS.blaze, desc:'Grand Slam tennis, every court, ad-free.'}
-  ]},
-  {id:'dramas', title:'Trending Dramas', cat:'dramas', tall:true, items:[
-    {title:'Shehar-e-Dil', meta:'Drama • 42 episodes', grad:'linear-gradient(160deg,#5b1a2e,#ff4d6d)', video:VIDEOS.sintel, desc:'Love and duty collide in the city of hearts.'},
-    {title:'Wafa Ke Rang', meta:'Drama • 38 episodes', grad:'linear-gradient(160deg,#3b0764,#9333ea)', video:VIDEOS.elephants, desc:'A family saga of loyalty, loss and second chances.'},
-    {title:'Chandni Raatein', meta:'Romance • 30 episodes', grad:'linear-gradient(160deg,#0f172a,#475569)', video:VIDEOS.bunny, desc:'Two strangers, one moonlit city, endless what-ifs.'},
-    {title:'Anmol Rishtey', meta:'Family • 55 episodes', grad:'linear-gradient(160deg,#7c2d12,#f59e0b)', video:VIDEOS.tears, desc:'Three generations under one roof — and one big secret.'},
-    {title:'Khaamosh Mohabbat', meta:'Drama • 26 episodes', grad:'linear-gradient(160deg,#134e4a,#14b8a6)', video:VIDEOS.sintel, desc:'Some love stories are told in silence.'}
-  ]},
-  {id:'movies', title:'Popular Movies', cat:'movies', tall:true, items:[
-    {title:'Operation Karachi', meta:'Action • 2h 14m', grad:'linear-gradient(160deg,#111827,#3b82f6)', video:VIDEOS.tears, desc:'One officer. One night. One impossible mission.'},
-    {title:'The Last Wicket', meta:'Sports Drama • 1h 58m', grad:'linear-gradient(160deg,#14532d,#84cc16)', video:VIDEOS.blaze, desc:'A washed-up cricketer gets one final chance at glory.'},
-    {title:'Rangeen Lahore', meta:'Comedy • 2h 05m', grad:'linear-gradient(160deg,#831843,#ec4899)', video:VIDEOS.fun, desc:'A colourful comedy from the heart of Lahore.'},
-    {title:'Mountain Echoes', meta:'Adventure • 1h 47m', grad:'linear-gradient(160deg,#082f49,#0ea5e9)', video:VIDEOS.elephants, desc:'An expedition into the Karakoram changes everything.'}
-  ]},
-  {id:'shots-row', title:'Shots For You', cat:'all', shot:true, items:[
-    {title:'Winning Six!', meta:'Cricket • 0:42', grad:'linear-gradient(170deg,#14532d,#22c55e)', video:VIDEOS.blaze, desc:'The shot that sealed the match.'},
-    {title:'Drama Best Scene', meta:'Shehar-e-Dil • 1:05', grad:'linear-gradient(170deg,#5b1a2e,#ff4d6d)', video:VIDEOS.joyrides, desc:'The scene everyone is talking about.'},
-    {title:'Goal of the Season', meta:'Football • 0:37', grad:'linear-gradient(170deg,#1e3a8a,#38bdf8)', video:VIDEOS.meltdowns, desc:'Unbelievable strike from midfield.'},
-    {title:'Funny Moments', meta:'Comedy • 0:58', grad:'linear-gradient(170deg,#713f12,#facc15)', video:VIDEOS.escapes, desc:'Best comedy clips of the week.'}
-  ]}
+/* ---------- Demo catalogue (fictional titles) ---------- */
+const HERO=[
+ {title:'Pakistan vs India — Live',sub:'The biggest match of the year, ball by ball. Watch free in HD with live score, Urdu and English commentary.',tag:'LIVE SPORTS • FREE',grad:'linear-gradient(135deg,#14532d,#166534 55%,#052e16)',video:V.jelly,cat:'Sports'},
+ {title:'Shehar-e-Dil',sub:'A new prime-time drama of love, family and the city that never sleeps. New episodes every Monday to Thursday at 8 PM.',tag:'ORIGINAL DRAMA',grad:'linear-gradient(135deg,#7b1fa2,#ad1457 60%,#31063f)',video:V.sintel,cat:'TV Shows'},
+ {title:'Operation Karachi',sub:'An undercover officer. One city. Seventy-two hours to stop the biggest heist in its history.',tag:'BLOCKBUSTER MOVIE',grad:'linear-gradient(135deg,#7f1d1d,#b45309 60%,#1c0a00)',video:V.bunny,cat:'Movies'}
 ];
-
-const CHANNELS = [
-  {name:'EntertainmentLive News', genre:'News • 24/7', color:'#b91c1c', video:VIDEOS.blaze},
-  {name:'EntertainmentLive Sports', genre:'Sports • Live', color:'#15803d', video:VIDEOS.joyrides},
-  {name:'EntertainmentLive Drama', genre:'Dramas', color:'#a4133c', video:VIDEOS.sintel},
-  {name:'EntertainmentLive Movies', genre:'Movies', color:'#1d4ed8', video:VIDEOS.tears},
-  {name:'EntertainmentLive Kids', genre:'Kids & Cartoons', color:'#d97706', video:VIDEOS.bunny},
-  {name:'EntertainmentLive Music', genre:'Music Videos', color:'#7c3aed', video:VIDEOS.fun},
-  {name:'EntertainmentLive Cooking', genre:'Food & Recipes', color:'#0f766e', video:VIDEOS.meltdowns},
-  {name:'EntertainmentLive Nature', genre:'Documentaries', color:'#0369a1', video:VIDEOS.elephants}
+const SPORTS=[
+ {title:'Pakistan vs India',sub:'T20 • Live now',free:true,grad:'linear-gradient(135deg,#14532d,#22c55e)',video:V.jelly},
+ {title:'PSL: Lahore vs Karachi',sub:'T20 League • Live',free:true,grad:'linear-gradient(135deg,#065f46,#0ea5e9)',video:V.bunny},
+ {title:'Premier League Live',sub:'Football • Tonight 10 PM',pro:true,grad:'linear-gradient(135deg,#3b0764,#7c3aed)',video:V.sintel},
+ {title:'World Boxing Night',sub:'Main card • Saturday',pro:true,grad:'linear-gradient(135deg,#450a0a,#dc2626)',video:V.flower},
+ {title:'Tennis Grand Slam',sub:'Semi-final • Live',free:true,grad:'linear-gradient(135deg,#164e63,#06b6d4)',video:V.sample}
 ];
-
-const SHOTS = [
-  {user:'@entertainmentlive.sports', caption:'That winning six though! 🏏🔥 #cricket', likes:'128K', video:VIDEOS.blaze},
-  {user:'@entertainmentlive.drama', caption:'Shehar-e-Dil — tonight 8 PM 💔 #drama', likes:'96K', video:VIDEOS.joyrides},
-  {user:'@entertainmentlive.fun', caption:'Wait for the end 😂 #comedy', likes:'210K', video:VIDEOS.meltdowns},
-  {user:'@entertainmentlive.movies', caption:'Operation Karachi — official trailer 🎬', likes:'74K', video:VIDEOS.escapes},
-  {user:'@entertainmentlive.sports', caption:'Goal of the season ⚽ #football', likes:'158K', video:VIDEOS.fun}
+const DRAMAS=[
+ {title:'Shehar-e-Dil',sub:'Drama • Ep 24',grad:'linear-gradient(160deg,#7b1fa2,#ec4899)',video:V.sintel},
+ {title:'Wafa Ke Rang',sub:'Romance • Ep 11',grad:'linear-gradient(160deg,#9d174d,#f59e0b)',video:V.flower},
+ {title:'Gharana',sub:'Family • Ep 58',grad:'linear-gradient(160deg,#92400e,#facc15)',video:V.bunny},
+ {title:'Sunehri Raatein',sub:'Drama • Ep 7',grad:'linear-gradient(160deg,#1e3a8a,#38bdf8)',video:V.jelly},
+ {title:'Aakhri Khat',sub:'Thriller • Ep 3',grad:'linear-gradient(160deg,#111827,#6b7280)',video:V.sample},
+ {title:'Mehndi Wala Ghar',sub:'Comedy • Ep 19',grad:'linear-gradient(160deg,#166534,#a3e635)',video:V.sintel}
 ];
+const MOVIES=[
+ {title:'Operation Karachi',sub:'Action • 2026',grad:'linear-gradient(160deg,#7f1d1d,#f97316)',video:V.bunny},
+ {title:'Chand Raat',sub:'Romance • 2026',grad:'linear-gradient(160deg,#312e81,#818cf8)',video:V.flower},
+ {title:'The Last Innings',sub:'Sports Drama • 2025',grad:'linear-gradient(160deg,#14532d,#84cc16)',video:V.jelly},
+ {title:'Sahara',sub:'Adventure • 2026',grad:'linear-gradient(160deg,#78350f,#fbbf24)',video:V.sintel},
+ {title:'Night Train to Lahore',sub:'Mystery • 2025',grad:'linear-gradient(160deg,#0f172a,#475569)',video:V.sample},
+ {title:'Dil Se Desi',sub:'Comedy • 2026',grad:'linear-gradient(160deg,#831843,#fb7185)',video:V.bunny}
+];
+const SHOTS=[
+ {user:'@entertainmentlive.sports',cap:'That last-over six! 🏏🔥 #cricket #pakistan',likes:'128K',grad:'linear-gradient(160deg,#14532d,#22c55e)',video:V.jelly},
+ {user:'@entertainmentlive.drama',cap:'Shehar-e-Dil — the scene everyone is talking about 💔',likes:'86K',grad:'linear-gradient(160deg,#7b1fa2,#ec4899)',video:V.sintel},
+ {user:'@entertainmentlive.movies',cap:'Operation Karachi trailer drop 🎬',likes:'204K',grad:'linear-gradient(160deg,#7f1d1d,#f97316)',video:V.bunny},
+ {user:'@entertainmentlive.food',cap:'60-second biryani hack 🍛',likes:'57K',grad:'linear-gradient(160deg,#92400e,#f59e0b)',video:V.flower},
+ {user:'@entertainmentlive.nature',cap:'Northern areas in 4K 🏔️ #hunza #skardu',likes:'311K',grad:'linear-gradient(160deg,#164e63,#38bdf8)',video:V.sample}
+];
+const CATS=['All','Live TV','Sports','Movies','TV Shows'];
+const NAV=[['home','🏠','Home'],['live','📺','Live TV'],['shots','⚡','Shots'],['pro','👑','Get Pro'],['profile','👤','Profile']];
+let curView='home',curCat='All',heroIdx=0,heroTimer=null;
 
-const ALL_ITEMS = [];
-ROWS.forEach(r => r.items.forEach(i => ALL_ITEMS.push({...i, cat:r.cat})));
-HERO.forEach(h => ALL_ITEMS.push({...h, meta:h.sub}));
-
-/* Hero */
-let heroIdx = 0, heroTimer = null;
+/* ---------- Rendering ---------- */
+const $=id=>document.getElementById(id);
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function cardHTML(it,kind){
+  const tag=it.free?'<span class="badge free tag">FREE</span>':it.pro?'<span class="badge pro tag">PRO</span>':'';
+  return `<button class="card ${kind||''} focusable" onclick="playDemo('${esc(it.title).replace(/'/g,"\\'")}','${it.video}','${esc(it.sub)}')">
+    <div class="thumb" style="background:${it.grad}">${tag}<span class="play">▶</span></div>
+    <div class="meta"><h3>${esc(it.title)}</h3><p>${esc(it.sub)}</p></div></button>`;
+}
+function chanHTML(c,i,group){
+  const initials=c.name.split(' ').map(w=>w[0]).slice(0,2).join('');
+  return `<button class="chan focusable" onclick="playChannel('${group}',${i})">
+    <span class="ext">${c.embed?'▶':'↗'}</span>
+    <div class="clogo" style="background:${c.color}">${initials}</div>
+    <h3>${esc(c.name)}</h3><p>${esc(c.cat)}</p>
+    <span class="watch"><span class="dot" style="display:inline-block;vertical-align:middle;margin-right:5px"></span>WATCH LIVE</span></button>`;
+}
+function renderNav(){
+  $('bottomnav').innerHTML=NAV.map(n=>`<button class="navbtn focusable ${curView===n[0]?'active':''}" onclick="showView('${n[0]}')"><span class="ic">${n[1]}</span>${n[2]}</button>`).join('');
+  $('topnav').innerHTML=NAV.map(n=>`<button class="focusable ${curView===n[0]?'active':''}" onclick="showView('${n[0]}')">${n[2]}</button>`).join('');
+}
 function renderHero(){
-  document.getElementById('heroTrack').innerHTML = HERO.map((h,i)=>`
-    <div class="hero-slide"><div class="hero-card" style="background:${h.grad}">
-      <span class="hero-badge">${h.badge}</span>
-      <div class="hero-title">${h.title}</div>
-      <div class="hero-sub">${h.sub}</div>
-      <div class="hero-actions">
-        <button class="btn-play" onclick="playItem(HERO[${i}])">▶ Play</button>
-        <button class="btn-ghost" onclick="playItem(HERO[${i}])">+ My List</button>
-      </div>
-    </div></div>`).join('');
-  document.getElementById('heroDots').innerHTML = HERO.map((_,i)=>`<span class="dot${i===0?' active':''}"></span>`).join('');
-  clearInterval(heroTimer);
-  heroTimer = setInterval(()=>goHero((heroIdx+1)%HERO.length), 4500);
+  $('hero').innerHTML=HERO.map((h,i)=>`<div class="slide ${i===heroIdx?'active':''}">
+    <div class="art" style="background:${h.grad}"></div><div class="shade"></div>
+    <div class="info"><span class="badge live"><span class="dot"></span>${h.tag}</span>
+    <h1>${esc(h.title)}</h1><p>${esc(h.sub)}</p>
+    <div class="cta"><button class="btn btn-play focusable" onclick="playDemo('${esc(h.title).replace(/'/g,"\\'")}','${h.video}','${esc(h.cat)}')">▶ Watch Now</button>
+    <button class="btn btn-ghost focusable" onclick="showView('live')">📺 Live Channels</button></div></div></div>`).join('')
+    +`<div class="dots">${HERO.map((_,i)=>`<i class="${i===heroIdx?'on':''}"></i>`).join('')}</div>`;
 }
-function goHero(i){
-  heroIdx = i;
-  document.getElementById('heroTrack').style.transform = `translateX(-${i*100}%)`;
-  document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('active', j===i));
+function rowHTML(title,items,kind,view){
+  return `<section><div class="rowhead"><h2>${title}</h2>${view?`<button class="seeall focusable" onclick="showView('${view}')">See All ›</button>`:''}</div>
+  <div class="row">${items.map(it=>cardHTML(it,kind)).join('')}</div></section>`;
 }
-
-/* Rows */
-function cardHTML(item, row){
-  const cls = row && row.tall ? 'card tall' : row && row.shot ? 'card shot' : 'card';
-  const idx = ALL_ITEMS.indexOf(item);
-  return `<div class="${cls}" onclick="playItem(ALL_ITEMS[${idx}])">
-    <div class="poster" style="background:${item.grad}">
-      ${item.pro?'<span class="pro-badge">👑 PRO</span>':''}
-      <div class="p-title">${item.title}</div>
-      ${item.live?'<span class="live-badge"><i></i>Live</span>':''}
-    </div>
-    <div class="card-meta"><b>${item.title}</b><span>${item.meta||''}</span></div>
-  </div>`;
+function renderHome(){
+  $('chips').innerHTML=CATS.map(c=>`<button class="chip focusable ${curCat===c?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+  let html='';
+  if(curCat==='All'||curCat==='Live TV'){
+    html+=`<section><div class="rowhead"><h2>🇵🇰 National Channels</h2><button class="seeall focusable" onclick="showView('live')">See All ›</button></div>
+    <div class="chan-grid">${NATIONAL.slice(0,6).map((c,i)=>chanHTML(c,i,'nat')).join('')}</div></section>`;
+    html+=`<section><div class="rowhead"><h2>🌍 International Channels</h2><button class="seeall focusable" onclick="showView('live')">See All ›</button></div>
+    <div class="chan-grid">${INTL.slice(0,6).map((c,i)=>chanHTML(c,i,'intl')).join('')}</div></section>`;
+  }
+  if(curCat==='All'||curCat==='Sports')html+=rowHTML('🔴 Live Sports — FREE',SPORTS,'','live');
+  if(curCat==='All'||curCat==='TV Shows')html+=rowHTML('Trending Dramas',DRAMAS,'poster','');
+  if(curCat==='All'||curCat==='Movies')html+=rowHTML('Popular Movies',MOVIES,'poster','');
+  if(curCat==='All'){
+    html+=`<section><div class="rowhead"><h2>⚡ Shots</h2><button class="seeall focusable" onclick="showView('shots')">See All ›</button></div>
+    <div class="row">${SHOTS.map((s,i)=>`<button class="card shotcard focusable" onclick="openShots(${i})">
+      <div class="thumb" style="background:${s.grad}"><span class="play">▶</span></div>
+      <div class="meta"><h3>${esc(s.user)}</h3><p>❤️ ${s.likes}</p></div></button>`).join('')}</div></section>`;
+  }
+  $('homeRows').innerHTML=html||'<div class="empty">Nothing here yet.</div>';
 }
-function renderRows(cat){
-  const wrap = document.getElementById('homeRows');
-  const rows = ROWS.filter(r => cat==='all' || r.cat===cat || r.cat==='all');
-  wrap.innerHTML = rows.map(r=>`
-    <section class="row">
-      <div class="row-head"><h2>${r.title}</h2><button class="view-more" onclick="filterCat('${r.cat}')">View More ›</button></div>
-      <div class="rail">${r.items.map(i=>cardHTML(ALL_ITEMS.find(a=>a.title===i.title && a.meta===i.meta)||i, r)).join('')}</div>
-    </section>`).join('') || '<p class="empty">Nothing here yet.</p>';
-}
-function filterCat(cat){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.cat===cat));
-  if(cat==='live'){ showView('live'); return; }
-  showView('home');
-  renderRows(cat);
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-document.getElementById('tabs').addEventListener('click', e=>{
-  const tab = e.target.closest('.tab');
-  if(tab) filterCat(tab.dataset.cat);
-});
-
-/* Channels */
 function renderChannels(){
-  document.getElementById('channelGrid').innerHTML = CHANNELS.map((c,i)=>`
-    <div class="channel" onclick="playChannel(${i})">
-      <div class="ch-logo" style="background:${c.color}">${c.name.split(' ')[1][0]}</div>
-      <b>${c.name}</b><span>${c.genre}</span>
-    </div>`).join('');
+  $('natGrid').innerHTML=NATIONAL.map((c,i)=>chanHTML(c,i,'nat')).join('');
+  $('intlGrid').innerHTML=INTL.map((c,i)=>chanHTML(c,i,'intl')).join('');
 }
-function playChannel(i){
-  const c = CHANNELS[i];
-  playItem({title:c.name+' — Live', meta:c.genre, video:c.video, desc:'You are watching '+c.name+' live on EntertainmentLive. '+c.genre+'.'});
-}
-
-/* Shots */
 function renderShots(){
-  document.getElementById('shotsWrap').innerHTML = SHOTS.map((s,i)=>`
-    <div class="shot-full">
-      <video src="${s.video}" loop playsinline muted data-shot="${i}"></video>
-      <div class="shot-info"><b>${s.user}</b><p>${s.caption}</p></div>
-      <div class="shot-actions">
-        <button onclick="likeShot(this)">🤍<small>${s.likes}</small></button>
-        <button>💬<small>Comment</small></button>
-        <button>↗️<small>Share</small></button>
-      </div>
-    </div>`).join('');
-  const io = new IntersectionObserver(entries=>{
-    entries.forEach(en=>{
-      const v = en.target.querySelector('video');
-      if(en.isIntersecting){ v.play().catch(()=>{}); } else { v.pause(); }
-    });
-  }, {threshold:.6});
-  document.querySelectorAll('.shot-full').forEach(el=>io.observe(el));
-  document.querySelectorAll('.shot-full video').forEach(v=>{
-    v.addEventListener('click', ()=>{ v.muted = !v.muted; });
-  });
+  $('shotsRow').innerHTML=SHOTS.map((s,i)=>`<button class="card shotcard focusable" onclick="openShots(${i})">
+    <div class="thumb" style="background:${s.grad}"><span class="play">▶</span></div>
+    <div class="meta"><h3>${esc(s.user)}</h3><p>${esc(s.cap)}</p><p>❤️ ${s.likes}</p></div></button>`).join('');
 }
-function likeShot(btn){ btn.firstChild.textContent = '❤️'; }
+function setCat(c){curCat=c;renderHome()}
+function showView(v){
+  curView=v;
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  $('view-'+v).classList.add('active');
+  renderNav();window.scrollTo({top:0});
+}
 
-/* Player */
-function playItem(item){
-  document.getElementById('playerTitle').textContent = item.title;
-  document.getElementById('playerDesc').textContent = item.desc || '';
-  document.getElementById('playerChips').innerHTML =
-    (item.live?'<span class="chip">🔴 LIVE</span>':'') +
-    (item.pro?'<span class="chip">👑 PRO</span>':'') +
-    (item.meta?`<span class="chip">${item.meta}</span>`:'');
-  const v = document.getElementById('playerVideo');
-  v.src = item.video;
-  document.getElementById('playerModal').classList.add('open');
-  v.play().catch(()=>{});
+/* ---------- Player ---------- */
+function openPlayer(title,desc,live){
+  $('playerTitle').textContent=title;
+  $('playerDesc').textContent=desc;
+  $('playerBadge').style.display=live?'inline-flex':'none';
+  $('playerExtra').innerHTML='';
+  $('player').classList.add('open');
+  document.body.style.overflow='hidden';
 }
 function closePlayer(){
-  const v = document.getElementById('playerVideo');
-  v.pause(); v.removeAttribute('src'); v.load();
-  document.getElementById('playerModal').classList.remove('open');
+  $('stage').innerHTML='';
+  $('player').classList.remove('open');
+  document.body.style.overflow='';
+}
+function playDemo(title,src,sub){
+  openPlayer(title,sub+' • Demo preview stream. Full catalogue titles are fictional placeholders in this build.',false);
+  const stage=$('stage');
+  stage.innerHTML=`<video id="pv" controls playsinline preload="auto"></video>
+    <button class="bigplay focusable" id="bigplay"><span class="circle">▶</span>Tap to play</button>`;
+  const v=$('pv'),bp=$('bigplay');
+  let tries=[src,...FALLBACKS.filter(f=>f!==src)],ti=0;
+  function load(){v.src=tries[ti];v.load()}
+  v.addEventListener('error',()=>{ti++;if(ti<tries.length){load();v.play().catch(()=>{})}else{bp.innerHTML='⚠️ Stream could not load.<br>Check your internet and tap to retry.';bp.style.display='flex'}});
+  v.addEventListener('playing',()=>{bp.style.display='none'});
+  bp.onclick=()=>{bp.innerHTML='<span class="circle">⏳</span>Loading…';load();v.play().catch(()=>{bp.innerHTML='<span class="circle">▶</span>Tap to play'})};
+  load();
+}
+function playChannel(group,i){
+  const c=(group==='nat'?NATIONAL:INTL)[i];
+  if(c.embed){
+    openPlayer(c.name+' — Live','Streaming live from '+c.name+'\'s official YouTube channel. If the channel is between broadcasts, YouTube will show its own message.',true);
+    $('stage').innerHTML=`<iframe src="https://www.youtube.com/embed/live_stream?channel=${c.embed}&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.name)} live"></iframe>`;
+    $('playerExtra').innerHTML=`<a class="btn btn-ghost focusable" href="${c.live}" target="_blank" rel="noopener">↗ Open on YouTube instead</a>`;
+  }else{
+    window.open(c.live,'_blank','noopener');
+  }
 }
 
-/* Search */
-function doSearch(q){
-  q = q.trim().toLowerCase();
-  const grid = document.getElementById('searchGrid');
-  const empty = document.getElementById('searchEmpty');
-  if(!q){ grid.innerHTML=''; empty.textContent='Start typing to search EntertainmentLive.'; empty.style.display='block'; return; }
-  const hits = ALL_ITEMS.filter(i => i.title.toLowerCase().includes(q) || (i.meta||'').toLowerCase().includes(q));
-  grid.innerHTML = hits.map(i=>cardHTML(i, {tall:true})).join('');
-  empty.style.display = hits.length ? 'none' : 'block';
-  empty.textContent = 'No results for "'+q+'".';
+/* ---------- Shots viewer ---------- */
+function openShots(start){
+  $('shotfeed').innerHTML=SHOTS.map(s=>`<div class="shot" style="background:${s.grad}">
+    <video src="${s.video}" loop playsinline preload="metadata"></video>
+    <div class="cap"><b>${esc(s.user)}</b><p>${esc(s.cap)}</p></div>
+    <div class="rail"><div><span>❤️</span>${s.likes}</div><div><span>💬</span>1,204</div><div><span>↗️</span>Share</div></div></div>`).join('');
+  $('shotsview').classList.add('open');
+  document.body.style.overflow='hidden';
+  const feed=$('shotfeed');
+  feed.scrollTop=start*feed.clientHeight;
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target.querySelector('video');if(!v)return;if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}})},{root:feed,threshold:.6});
+  feed.querySelectorAll('.shot').forEach(s=>obs.observe(s));
+  feed.querySelectorAll('video').forEach(v=>{v.onclick=()=>{v.paused?v.play():v.pause()}});
+}
+function closeShots(){
+  $('shotfeed').querySelectorAll('video').forEach(v=>v.pause());
+  $('shotsview').classList.remove('open');
+  document.body.style.overflow='';
 }
 
-/* Login (demo) */
-function doLogin(){
-  const id = document.getElementById('loginId').value.trim();
-  const msg = document.getElementById('loginMsg');
-  if(!id){ msg.textContent = 'Please enter your mobile number or email.'; return; }
-  msg.textContent = 'Welcome, ' + id + '! (Demo login — no account was created.)';
-}
-
-/* Navigation */
-function showView(name){
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.getElementById('view-'+name).classList.add('active');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.view===name));
-  if(name!=='shots') document.querySelectorAll('.shot-full video').forEach(v=>v.pause());
-  window.scrollTo({top:0});
-}
-document.querySelectorAll('nav button').forEach(b=>{
-  b.addEventListener('click', ()=>showView(b.dataset.view));
+/* ---------- Search ---------- */
+$('search').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  if(!q){renderHome();return}
+  const chans=[...NATIONAL.map((c,i)=>({...c,g:'nat',i})),...INTL.map((c,i)=>({...c,g:'intl',i}))].filter(c=>c.name.toLowerCase().includes(q));
+  const items=[...SPORTS,...DRAMAS,...MOVIES].filter(it=>it.title.toLowerCase().includes(q));
+  let html='';
+  if(chans.length)html+=`<section><div class="rowhead"><h2>Channels</h2></div><div class="chan-grid">${chans.map(c=>chanHTML(c,c.i,c.g)).join('')}</div></section>`;
+  if(items.length)html+=rowHTML('Movies & Shows',items,'poster','');
+  $('homeRows').innerHTML=html||'<div class="empty">No results for "'+esc(q)+'". Try a channel name like Geo, ARY, BBC or Sky.</div>';
+  if(curView!=='home')showView('home');
 });
 
-renderHero();
-renderRows('all');
-renderChannels();
-renderShots();
+/* ---------- Login (demo) ---------- */
+function demoLogin(){
+  const em=$('email').value.trim();
+  $('loginNote').textContent=em?('Welcome, '+em+'! Demo sign-in complete — enjoy EntertainmentLive.'):'Please enter an email or mobile number first.';
+  if(em)$('avatarBtn').textContent=em[0].toUpperCase();
+}
+$('avatarBtn').onclick=()=>showView('profile');
+
+/* ---------- TV remote / keyboard navigation ---------- */
+function focusables(){
+  const scope=$('player').classList.contains('open')?$('player'):$('shotsview').classList.contains('open')?$('shotsview'):document;
+  return [...scope.querySelectorAll('.focusable,button,a,input')].filter(el=>el.offsetParent!==null&&!el.disabled);
+}
+document.addEventListener('keydown',e=>{
+  const k=e.key,code=e.keyCode;
+  if(k==='Escape'||code===10009||code===461){ /* Back: Samsung 10009, LG 461 */
+    if($('player').classList.contains('open')){closePlayer();e.preventDefault()}
+    else if($('shotsview').classList.contains('open')){closeShots();e.preventDefault()}
+    return;
+  }
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(k))return;
+  if(document.activeElement&&document.activeElement.tagName==='INPUT'&&(k==='ArrowLeft'||k==='ArrowRight'))return;
+  const els=focusables();if(!els.length)return;
+  const cur=document.activeElement;
+  if(!els.includes(cur)){els[0].focus();e.preventDefault();return}
+  const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  let best=null,bestScore=1e18;
+  els.forEach(el=>{
+    if(el===cur)return;
+    const b=el.getBoundingClientRect(),bx=b.left+b.width/2,by=b.top+b.height/2;
+    const dx=bx-cx,dy=by-cy;
+    if(k==='ArrowRight'&&dx<=4)return;
+    if(k==='ArrowLeft'&&dx>=-4)return;
+    if(k==='ArrowDown'&&dy<=4)return;
+    if(k==='ArrowUp'&&dy>=-4)return;
+    const primary=(k==='ArrowLeft'||k==='ArrowRight')?Math.abs(dx):Math.abs(dy);
+    const secondary=(k==='ArrowLeft'||k==='ArrowRight')?Math.abs(dy):Math.abs(dx);
+    const score=primary+secondary*2.2;
+    if(score<bestScore){bestScore=score;best=el}
+  });
+  if(best){best.focus();best.scrollIntoView({block:'nearest',inline:'nearest'});e.preventDefault()}
+});
+
+/* ---------- Init ---------- */
+renderNav();renderHero();renderHome();renderChannels();renderShots();
+heroTimer=setInterval(()=>{heroIdx=(heroIdx+1)%HERO.length;renderHero()},6000);
 </script>
 </body>
 </html>

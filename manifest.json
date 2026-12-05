@@ -1,0 +1,19 @@
+{
+  "name": "EntertainmentLive",
+  "short_name": "EntertainmentLive",
+  "description": "National and international live TV, sports, movies, dramas and shots.",
+  "start_url": "entertainmentlive.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
