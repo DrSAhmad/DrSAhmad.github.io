@@ -200,6 +200,7 @@ footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;
   <section><div class="rowhead"><h2>▶ International News — plays in app</h2></div><div class="chan-grid" id="newsGrid"></div></section>
   <section><div class="rowhead"><h2>▶ Entertainment & More — plays in app</h2></div><div class="chan-grid" id="moreGrid"></div></section>
   <section><div class="rowhead"><h2>↗ Official Live Pages</h2></div><div class="chan-grid" id="linkGrid"></div></section>
+  <div id="worldSections"></div>
   <section><div class="rowhead"><h2>🍳 Cooking Channels</h2></div><div class="chan-grid" id="cookingGrid"></div></section>
   <section><div class="rowhead"><h2>🎵 Music Channels</h2></div><div class="chan-grid" id="musicGrid"></div></section>
   <section><div class="rowhead"><h2>✈️ Travel & Fashion</h2></div><div class="chan-grid" id="travelGrid"></div></section>
@@ -491,7 +492,76 @@ const PUNJABI=[
  {name:'Sikh Channel',cat:'Sikh • Punjabi',color:'#713f12',live:'https://www.youtube.com/@SikhChannel/live'},
  {name:'Punjab Plus',cat:'Entertainment • Punjabi',color:'#365314',live:'https://www.youtube.com/@PunjabPlus'}
 ];
+const WORLD=[
+ {key:'chinese',title:'🇨🇳 Chinese Channels',c:[
+  {name:'CCTV',cat:'General • Chinese',color:'#b91c1c',live:'https://www.youtube.com/@CCTV/live'},
+  {name:'CGTN',cat:'News • English • China',color:'#9f1239',hls:'https://news.cgtn.com/resource/live/english/cgtn-e.m3u8',live:'https://www.youtube.com/@CGTN/live'},
+  {name:'Global Times',cat:'News • English • China',color:'#7f1d1d',live:'https://www.youtube.com/@GlobalTimes'},
+  {name:'Phoenix TV',cat:'General • Chinese',color:'#92400e',live:'https://www.youtube.com/@PhoenixTV/live'}]},
+ {key:'malaysia',title:'🇲🇾 Malaysian Channels',c:[
+  {name:'Astro Awani',cat:'News • Malay',color:'#1e40af',live:'https://www.youtube.com/@AstroAwani/live'},
+  {name:'Bernama TV',cat:'News • Malay/English',color:'#065f46',live:'https://www.youtube.com/@BernamaTV/live'},
+  {name:'TV Alhijrah',cat:'Islamic • Malay',color:'#166534',live:'https://www.youtube.com/@TVAlhijrah/live'},
+  {name:'RTM',cat:'General • Malay',color:'#7c2d12',live:'https://www.youtube.com/@RTM/live'}]},
+ {key:'canada',title:'🇨🇦 Canadian Channels',c:[
+  {name:'CBC News',cat:'News • English',color:'#b91c1c',live:'https://www.youtube.com/@CBCNews/live'},
+  {name:'CTV News',cat:'News • English',color:'#1e3a8a',live:'https://www.youtube.com/@CTVNews/live'},
+  {name:'Global News',cat:'News • English',color:'#0f766e',live:'https://www.youtube.com/@GlobalNews/live'},
+  {name:'CityNews',cat:'News • English',color:'#6d28d9',live:'https://www.youtube.com/@CityNews/live'},
+  {name:'Radio-Canada',cat:'News • French',color:'#991b1b',live:'https://www.youtube.com/@RadioCanada/live'}]},
+ {key:'italian',title:'🇮🇹 Italian Channels',c:[
+  {name:'Sky TG24',cat:'News • Italian',color:'#5b21b6',live:'https://www.youtube.com/@SkyTG24/live'},
+  {name:'LA7',cat:'General • Italian',color:'#9d174d',live:'https://www.youtube.com/@LA7/live'},
+  {name:'TGCOM24',cat:'News • Italian',color:'#1e40af',live:'https://www.youtube.com/@TGCOM24/live'}]},
+ {key:'american',title:'🇺🇸 American Channels',c:[
+  {name:'ABC News',cat:'News • English',color:'#1e3a8a',hls:'https://abcnews-streams.akamaized.net/hls/live/2023560/abcnewshudson1/master.m3u8',live:'https://abcnews.go.com/Live'},
+  {name:'CBS News',cat:'News • English',color:'#111827',live:'https://www.youtube.com/@CBSNews/live'},
+  {name:'NBC News',cat:'News • English',color:'#7c2d12',live:'https://www.youtube.com/@NBCNews/live'},
+  {name:'Fox News',cat:'News • English',color:'#1e40af',live:'https://www.youtube.com/@FoxNews/live'},
+  {name:'Bloomberg TV',cat:'Business • English',color:'#111827',hls:'https://bloomberg.com/media-manifest/streams/phoenix-us.m3u8',live:'https://www.bloomberg.com/live'},
+  {name:'Newsmax',cat:'News • English',color:'#7f1d1d',hls:'https://nmxlive.akamaized.net/hls/live/529965/Live_1/index.m3u8',live:'https://www.newsmax.com/'},
+  {name:'Cheddar',cat:'Business • English',color:'#ea580c',live:'https://www.youtube.com/@Cheddar/live'}]},
+ {key:'swiss',title:'🇨🇭 Swiss Channels',c:[
+  {name:'SRF News',cat:'News • German',color:'#b91c1c',live:'https://www.youtube.com/@SRFNews/live'},
+  {name:'RTS Info',cat:'News • French',color:'#991b1b',live:'https://www.youtube.com/@RTSInfo/live'}]},
+ {key:'nz',title:'🇳🇿 New Zealand Channels',c:[
+  {name:'TVNZ',cat:'General • English',color:'#0e7490',live:'https://www.youtube.com/@TVNZ/live'},
+  {name:'Three',cat:'Entertainment • English',color:'#6d28d9',live:'https://www.youtube.com/@ThreeNZ/live'}]},
+ {key:'hk',title:'🇭🇰 Hong Kong Channels',c:[
+  {name:'RTHK',cat:'General • Cantonese/English',color:'#065f46',live:'https://www.youtube.com/@RTHK/live'}]},
+ {key:'thai',title:'🇹🇭 Thailand Channels',c:[
+  {name:'Thai PBS',cat:'General • Thai',color:'#9d174d',hls:'https://thaipbs-live.cdn.byteark.com/live/playlist.m3u8',live:'https://www.thaipbs.or.th/live'},
+  {name:'Workpoint',cat:'Entertainment • Thai',color:'#1e40af',live:'https://www.youtube.com/@WorkpointOfficial/live'}]},
+ {key:'bangladesh',title:'🇧🇩 Bangladesh Channels',c:[
+  {name:'ATN Bangla',cat:'General • Bengali',color:'#166534',live:'https://www.youtube.com/@ATNBangla/live'},
+  {name:'Independent TV',cat:'News • Bengali',color:'#b91c1c',live:'https://www.youtube.com/@IndependentTelevision/live'},
+  {name:'DBC News',cat:'News • Bengali',color:'#7c2d12',live:'https://www.youtube.com/@DBCNews/live'},
+  {name:'Nagorik TV',cat:'General • Bengali',color:'#9d174d',live:'https://www.youtube.com/@NagorikTV/live'},
+  {name:'Maasranga TV',cat:'Entertainment • Bengali',color:'#6d28d9',live:'https://www.youtube.com/@MaasrangaTelevision/live'}]},
+ {key:'bhutan',title:'🇧🇹 Bhutan Channels',c:[
+  {name:'BBS',cat:'General • Dzongkha/English',color:'#ea580c',live:'https://www.youtube.com/@BBSBhutan/live'}]},
+ {key:'srilanka',title:'🇱🇰 Sri Lanka Channels',c:[
+  {name:'Ada Derana',cat:'News • Sinhala',color:'#991b1b',live:'https://www.youtube.com/@AdaDerana/live'},
+  {name:'Sirasa TV',cat:'Entertainment • Sinhala',color:'#1e40af',live:'https://www.youtube.com/@SirasaTV/live'},
+  {name:'News First',cat:'News • Sinhala/English',color:'#065f46',live:'https://www.youtube.com/@NewsFirstSriLanka/live'}]},
+ {key:'uae',title:'🇦🇪 UAE Channels',c:[
+  {name:'CNBC Arabia',cat:'Business • Arabic',color:'#111827',live:'https://www.youtube.com/@CNBCArabia/live'},
+  {name:'Sky News Arabia',cat:'News • Arabic',color:'#5b21b6',hls:'https://stream.skynewsarabia.com/hls/sna.m3u8',live:'https://www.youtube.com/@skynewsarabia/live'},
+  {name:'Al Arabiya',cat:'News • Arabic',color:'#713f12',hls:'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8',live:'https://www.youtube.com/@AlArabiya/live'}]},
+ {key:'saudi',title:'🇸🇦 Saudi Arabia Channels',c:[
+  {name:'Al Quran — Makkah Live',cat:'Live from Makkah • Arabic',color:'#0d5c46',yt:'Lp6OM0ctsyU',live:'https://www.youtube.com/@SaudiQuranTv/live'},
+  {name:'Madina Live — Sunnah TV',cat:'Live from Madina • Arabic',color:'#0d5c46',yt:'iZP5q8bKTg0',live:'https://www.youtube.com/@SaudiSunnahTv/live'}]},
+ {key:'iran',title:'🇮🇷 Iran Channels',c:[
+  {name:'Iran International',cat:'News • Persian',color:'#7c2d12',live:'https://www.youtube.com/@IranInternational/live'},
+  {name:'Manoto TV',cat:'Entertainment • Persian',color:'#9d174d',live:'https://www.youtube.com/@ManotoTV/live'}]},
+ {key:'libya',title:'🇱🇾 Libya Channels',c:[
+  {name:'Libya Al Ahrar',cat:'News • Arabic',color:'#166534',live:'https://www.youtube.com/@LibyaAlAhrar/live'}]},
+ {key:'scotland',title:'🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland Channels',c:[
+  {name:'STV News',cat:'News • English • Scotland',color:'#1e3a8a',live:'https://www.youtube.com/@STVNews/live'},
+  {name:'BBC News',cat:'News • English • UK',color:'#b80000',live:'https://www.youtube.com/@BBCNews/live'}]}
+];
 const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT,islamic:ISLAMIC,premium:PREMIUM,india:INDIA,turkish:TURKISH,korean:KOREAN,british:BRITISH,aussie:AUSSIE,japanese:JAPANESE,russian:RUSSIAN,persian:PERSIAN,french:FRENCH,german:GERMAN,docs:DOCS,cooking:COOKING,music:MUSIC,travel:TRAVEL,punjabi:PUNJABI};
+WORLD.forEach(w=>{GROUPS[w.key]=w.c;});
 
 /* ---------- Demo catalogue (fictional titles) ---------- */
 const HERO=[
@@ -628,6 +698,7 @@ function renderChannels(){
   $('musicGrid').innerHTML=MUSIC.map((c,i)=>chanHTML(c,i,'music')).join('');
   $('travelGrid').innerHTML=TRAVEL.map((c,i)=>chanHTML(c,i,'travel')).join('');
   $('punjabiGrid').innerHTML=PUNJABI.map((c,i)=>chanHTML(c,i,'punjabi')).join('');
+  $('worldSections').innerHTML=WORLD.map(w=>`<section><div class="rowhead"><h2>${w.title}</h2></div><div class="chan-grid">${w.c.map((c,i)=>chanHTML(c,i,w.key)).join('')}</div></section>`).join('');
 }
 function renderShots(){
   $('shotsRow').innerHTML=SHOTS.map((s,i)=>`<button class="card shotcard focusable" onclick="openShots(${i})">
