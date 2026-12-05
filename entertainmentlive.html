@@ -185,6 +185,7 @@ footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;
   <section><div class="rowhead"><h2>🕋 Al Quran, Makkah & Madina Live</h2></div><div class="chan-grid" id="islamicGrid"></div></section>
   <section><div class="rowhead"><h2>🇵🇰 National Channels — Pakistan</h2></div><div class="chan-grid" id="natGrid"></div></section>
   <section><div class="rowhead"><h2>🇮🇳 Indian Channels</h2></div><div class="chan-grid" id="indiaGrid"></div></section>
+  <section><div class="rowhead"><h2>ਪੰਜਾਬੀ Punjabi Channels</h2></div><div class="chan-grid" id="punjabiGrid"></div></section>
   <section><div class="rowhead"><h2>🇹🇷 Turkish Channels — plays in app</h2></div><div class="chan-grid" id="turkishGrid"></div></section>
   <section><div class="rowhead"><h2>🇰🇷 Korean Channels — plays in app</h2></div><div class="chan-grid" id="koreanGrid"></div></section>
   <section><div class="rowhead"><h2>🇬🇧 British Channels</h2></div><div class="chan-grid" id="britishGrid"></div></section>
@@ -473,7 +474,24 @@ const TRAVEL=[
  {name:'TLC India',cat:'Travel & Lifestyle • Hindi',color:'#9d174d',live:'https://www.youtube.com/@TLCIndia'},
  {name:'Vogue India',cat:'Fashion • English',color:'#111827',live:'https://www.youtube.com/@VogueIndia'}
 ];
-const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT,islamic:ISLAMIC,premium:PREMIUM,india:INDIA,turkish:TURKISH,korean:KOREAN,british:BRITISH,aussie:AUSSIE,japanese:JAPANESE,russian:RUSSIAN,persian:PERSIAN,french:FRENCH,german:GERMAN,docs:DOCS,cooking:COOKING,music:MUSIC,travel:TRAVEL};
+const PUNJABI=[
+ {name:'PTC Punjabi',cat:'Entertainment • Punjabi',color:'#b45309',live:'https://www.youtube.com/@PTCPunjabi/live'},
+ {name:'PTC News',cat:'News • Punjabi',color:'#991b1b',live:'https://www.youtube.com/@PTCNews/live'},
+ {name:'ABP Sanjha',cat:'News • Punjabi',color:'#9a3412',live:'https://www.youtube.com/@ABPSanjha/live'},
+ {name:'News18 Punjab',cat:'News • Punjabi',color:'#065f46',live:'https://www.youtube.com/@News18Punjab/live'},
+ {name:'Zee Punjab Haryana Himachal',cat:'News • Punjabi',color:'#6d28d9',live:'https://www.youtube.com/@ZeePHH/live'},
+ {name:'Living India News',cat:'News • Punjabi',color:'#7c2d12',live:'https://www.youtube.com/@LivingIndiaNews/live'},
+ {name:'Daily Post Punjabi',cat:'News • Punjabi',color:'#831843',live:'https://www.youtube.com/@DailyPostPunjabi/live'},
+ {name:'MH One',cat:'Music • Punjabi',color:'#be185d',live:'https://www.youtube.com/@MHOneTV'},
+ {name:'9X Tashan',cat:'Music • Punjabi',color:'#b91c1c',live:'https://www.youtube.com/@9XTashan'},
+ {name:'Balle Balle',cat:'Music • Punjabi',color:'#ea580c',live:'https://www.youtube.com/@BalleBalleTV'},
+ {name:'Spark Punjabi',cat:'Music • Punjabi',color:'#0f766e',live:'https://www.youtube.com/@SparkPunjabi'},
+ {name:'Brit Asia TV',cat:'Entertainment • Punjabi • UK',color:'#1e40af',live:'https://www.youtube.com/@BritAsiaTV/live'},
+ {name:'Sangat TV',cat:'Sikh • Punjabi',color:'#92400e',live:'https://www.youtube.com/@SangatTV/live'},
+ {name:'Sikh Channel',cat:'Sikh • Punjabi',color:'#713f12',live:'https://www.youtube.com/@SikhChannel/live'},
+ {name:'Punjab Plus',cat:'Entertainment • Punjabi',color:'#365314',live:'https://www.youtube.com/@PunjabPlus'}
+];
+const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT,islamic:ISLAMIC,premium:PREMIUM,india:INDIA,turkish:TURKISH,korean:KOREAN,british:BRITISH,aussie:AUSSIE,japanese:JAPANESE,russian:RUSSIAN,persian:PERSIAN,french:FRENCH,german:GERMAN,docs:DOCS,cooking:COOKING,music:MUSIC,travel:TRAVEL,punjabi:PUNJABI};
 
 /* ---------- Demo catalogue (fictional titles) ---------- */
 const HERO=[
@@ -609,6 +627,7 @@ function renderChannels(){
   $('cookingGrid').innerHTML=COOKING.map((c,i)=>chanHTML(c,i,'cooking')).join('');
   $('musicGrid').innerHTML=MUSIC.map((c,i)=>chanHTML(c,i,'music')).join('');
   $('travelGrid').innerHTML=TRAVEL.map((c,i)=>chanHTML(c,i,'travel')).join('');
+  $('punjabiGrid').innerHTML=PUNJABI.map((c,i)=>chanHTML(c,i,'punjabi')).join('');
 }
 function renderShots(){
   $('shotsRow').innerHTML=SHOTS.map((s,i)=>`<button class="card shotcard focusable" onclick="openShots(${i})">
