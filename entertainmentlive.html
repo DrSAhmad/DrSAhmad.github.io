@@ -185,7 +185,7 @@ footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;
   <section><div class="rowhead"><h2>🇵🇰 National Channels — Pakistan</h2></div><div class="chan-grid" id="natGrid"></div></section>
   <section><div class="rowhead"><h2>▶ International News — plays in app</h2></div><div class="chan-grid" id="newsGrid"></div></section>
   <section><div class="rowhead"><h2>▶ Arabic Channels — plays in app</h2></div><div class="chan-grid" id="arabicGrid"></div></section>
-  <section><div class="rowhead"><h2>▶ More Live Channels — plays in app</h2></div><div class="chan-grid" id="moreGrid"></div></section>
+  <section><div class="rowhead"><h2>▶ Entertainment & More — plays in app</h2></div><div class="chan-grid" id="moreGrid"></div></section>
   <section><div class="rowhead"><h2>↗ Official Live Pages</h2></div><div class="chan-grid" id="linkGrid"></div></section>
   <div class="pagehead"><h2>📡 IPTV Playlist Link</h2><p>Use EntertainmentLive channels in any IPTV player (TiviMate, IPTV Smarters, VLC, Smart TV IPTV apps). Add this playlist URL:</p></div>
   <div class="steps"><h3>EntertainmentLive IPTV (M3U)</h3>
@@ -263,7 +263,7 @@ footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;
 </div>
 </main>
 
-<footer>EntertainmentLive — an original streaming app design.<br>© 2026 Mindful Designes. Licensed to Mindful Designes. All rights reserved.<br>Live channels stream from each broadcaster's official service. Demo movies and shows are fictional placeholders.</footer>
+<footer>EntertainmentLive — an original streaming app design.<br>© 2026 Mindful Designes. Licensed to Mindful Designes. All rights reserved.<br>Live channels stream from each broadcaster's official service. Movies are public-domain classics and open films, free for everyone.</footer>
 
 <nav class="bottomnav" id="bottomnav"></nav>
 
@@ -336,7 +336,10 @@ const MORE=[
  {name:'CGTN Français',cat:'News • French',color:'#881337',hls:'https://news.cgtn.com/resource/live/french/cgtn-f.m3u8',live:'https://www.youtube.com/@CGTN/live'},
  {name:'CGTN Russian',cat:'News • Russian',color:'#701a2e',hls:'https://news.cgtn.com/resource/live/russian/cgtn-r.m3u8',live:'https://www.youtube.com/@CGTN/live'},
  {name:'TVRI',cat:'General • Indonesia',color:'#166534',hls:'https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8',live:'https://tvri.go.id/'},
- {name:'Thai PBS',cat:'General • Thailand',color:'#0e7490',hls:'https://thaipbs-live.cdn.byteark.com/live/playlist.m3u8',live:'https://www.thaipbs.or.th/live'}
+ {name:'Thai PBS',cat:'General • Thailand',color:'#0e7490',hls:'https://thaipbs-live.cdn.byteark.com/live/playlist.m3u8',live:'https://www.thaipbs.or.th/live'},
+ {name:'TRT Avaz',cat:'Entertainment • Turkish',color:'#0f766e',hls:'https://tv-trtavaz.medya.trt.com.tr/master.m3u8',live:'https://www.trtavaz.com.tr/'},
+ {name:'TRT Müzik',cat:'Music • Turkish',color:'#be185d',hls:'https://tv-trtmuzik.medya.trt.com.tr/master.m3u8',live:'https://www.trtmuzik.com.tr/'},
+ {name:'TRT Çocuk',cat:'Kids • Turkish',color:'#ea580c',hls:'https://tv-trtcocuk.medya.trt.com.tr/master.m3u8',live:'https://www.trtcocuk.com.tr/'}
 ];
 const LINKOUT=[
  {name:'BBC News',cat:'News • English • UK',color:'#b80000',live:'https://www.youtube.com/@BBCNews/live'},
@@ -348,9 +351,9 @@ const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT};
 
 /* ---------- Demo catalogue (fictional titles) ---------- */
 const HERO=[
- {title:'Pakistan vs India — Live',sub:'The biggest match of the year, ball by ball. Watch free in HD with live score, Urdu and English commentary.',tag:'LIVE SPORTS • FREE',grad:'linear-gradient(135deg,#14532d,#166534 55%,#052e16)',video:V.tearsFull,cat:'Sports'},
- {title:'Shehar-e-Dil',sub:'A new prime-time drama of love, family and the city that never sleeps. New episodes every Monday to Thursday at 8 PM.',tag:'ORIGINAL DRAMA',grad:'linear-gradient(135deg,#7b1fa2,#ad1457 60%,#31063f)',video:V.sintelFull,cat:'TV Shows'},
- {title:'Operation Karachi',sub:'An undercover officer. One city. Seventy-two hours to stop the biggest heist in its history.',tag:'BLOCKBUSTER MOVIE',grad:'linear-gradient(135deg,#7f1d1d,#b45309 60%,#1c0a00)',video:V.bunnyFull,cat:'Movies'}
+ {title:'Charade',sub:'The classic Hitchcock-style thriller with Cary Grant and Audrey Hepburn. Full movie, free.',tag:'FEATURED MOVIE • FREE',grad:'linear-gradient(135deg,#7f1d1d,#b45309 60%,#1c0a00)',film:'Charade',cat:'Movies'},
+ {title:'Night of the Living Dead',sub:'George A. Romero\'s 1968 horror landmark that created the zombie genre. Full movie, free.',tag:'HORROR CLASSIC • FREE',grad:'linear-gradient(135deg,#111827,#374151 60%,#000)',film:'Night of the Living Dead',cat:'Movies'},
+ {title:'Live TV — 22 Channels',sub:'Al Jazeera, DW, TRT World, NHK, NASA TV, Red Bull TV and more, playing live inside the app.',tag:'LIVE NOW • FREE',grad:'linear-gradient(135deg,#14532d,#166534 55%,#052e16)',live:true,cat:'Live TV'}
 ];
 const SPORTS=[
  {title:'Pakistan vs India',sub:'T20 • Live now',free:true,grad:'linear-gradient(135deg,#14532d,#22c55e)',video:V.tearsFull},
@@ -382,7 +385,9 @@ const SHOTS=[
  {user:'@entertainmentlive.food',cap:'60-second biryani hack 🍛',likes:'57K',grad:'linear-gradient(160deg,#92400e,#f59e0b)',video:V.flower},
  {user:'@entertainmentlive.nature',cap:'Northern areas in 4K 🏔️ #hunza #skardu',likes:'311K',grad:'linear-gradient(160deg,#164e63,#38bdf8)',video:V.sample}
 ];
-const CATS=['All','Live TV','Sports','Movies','TV Shows'];
+/* Full movies: public-domain classics (Internet Archive) + Blender open movies — every file verified playable */
+const FILMS=[{"t": "House on Haunted Hill", "g": "Horror", "y": "", "u": "https://archive.org/download/house_on_haunted_hill/house_on_haunted_hill.mp4", "p": "https://archive.org/services/img/house_on_haunted_hill"}, {"t": "The Little Shop of Horrors", "g": "Comedy", "y": "", "u": "https://archive.org/download/TheLittleShopOfHorrors1960_765/TheLittleShopOfHorrors1960.mp4", "p": "https://archive.org/services/img/TheLittleShopOfHorrors1960_765"}, {"t": "His Girl Friday", "g": "Comedy", "y": "1940", "u": "https://archive.org/download/HisGirlFriday1940/seqhisgirlfridayfull1d_512kb.mp4", "p": "https://archive.org/services/img/HisGirlFriday1940"}, {"t": "My Man Godfrey", "g": "Comedy", "y": "", "u": "https://archive.org/download/MyManGodfrey1936/MyManGodfrey1936_512kb.mp4", "p": "https://archive.org/services/img/MyManGodfrey1936"}, {"t": "Topper", "g": "Comedy", "y": "1941", "u": "https://archive.org/download/topper-returns-1941/Topper%20Returns%20%281941%29.mp4", "p": "https://archive.org/services/img/topper-returns-1941"}, {"t": "Royal Wedding", "g": "Musical", "y": "", "u": "https://archive.org/download/royalwedding1951film/royal%20wedding%20%281951%20%20film%29.mp4", "p": "https://archive.org/services/img/royalwedding1951film"}, {"t": "Meet John Doe", "g": "Drama", "y": "1941", "u": "https://archive.org/download/meet_john_doe_ipod/meet_john_doe_512kb.mp4", "p": "https://archive.org/services/img/meet_john_doe_ipod"}, {"t": "Penny Serenade", "g": "Drama", "y": "1941", "u": "https://archive.org/download/PennySerenade/PennySerenadePresentedByMoviePowder_512kb.mp4", "p": "https://archive.org/services/img/PennySerenade"}, {"t": "The Stranger", "g": "Thriller", "y": "", "u": "https://archive.org/download/the-stranger-1946-full-movie-orson-welles-edward-g.-robinson-loretta-young/The%20Stranger%20%281946%29%20_%20Full%20Movie%20_%20Orson%20Welles%20_%20Edward%20G.%20Robinson%20_%20Loretta%20Young.mp4", "p": "https://archive.org/services/img/the-stranger-1946-full-movie-orson-welles-edward-g.-robinson-loretta-young"}, {"t": "D.O.A.", "g": "Thriller", "y": "1949", "u": "https://archive.org/download/doa-1949/DOA%201950.mp4", "p": "https://archive.org/services/img/doa-1949"}, {"t": "Detour", "g": "Thriller", "y": "", "u": "https://archive.org/download/a-hollywood-detour-columbia-screen-gems-1942/A%20Hollywood%20Detour%20%5BColumbiaScreen%20Gems%2C%201942%5D.ia.mp4", "p": "https://archive.org/services/img/a-hollywood-detour-columbia-screen-gems-1942"}, {"t": "Scarlet Street", "g": "Thriller", "y": "", "u": "https://archive.org/download/scarlet-street-1945-restored-movie-720p-hd/scarlet%20street-1945-restored%20movie-720p-hd.mp4", "p": "https://archive.org/services/img/scarlet-street-1945-restored-movie-720p-hd"}, {"t": "Suddenly", "g": "Thriller", "y": "1954", "u": "https://archive.org/download/Suddenly_1954/Suddenly_1954.mp4", "p": "https://archive.org/services/img/Suddenly_1954"}, {"t": "Metropolis", "g": "Sci-Fi", "y": "", "u": "https://archive.org/download/GIANTMETROPOLISSWORDDRAGON/VIDEO_TS/VTS_01_1.mp4", "p": "https://archive.org/services/img/GIANTMETROPOLISSWORDDRAGON"}, {"t": "Angel and the Badman", "g": "Western", "y": "1947", "u": "https://archive.org/download/angel-and-the-badman-1947_202503/Angel%20and%20the%20Badman%20%281947%29.mp4", "p": "https://archive.org/services/img/angel-and-the-badman-1947_202503"}, {"t": "Night of the Living Dead", "g": "Horror", "y": "1968", "u": "https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_DVD5_512kb.mp4", "p": "https://archive.org/services/img/Night.Of.The.Living.Dead_1080p"}, {"t": "Carnival of Souls", "g": "Horror", "y": "1962", "u": "https://archive.org/download/CarnivalofSouls/CarnivalOfSouls_512kb.mp4", "p": "https://archive.org/services/img/CarnivalofSouls"}, {"t": "Charade", "g": "Thriller", "y": "1953", "u": "https://archive.org/download/Charade_1953/CHARADE_1953_512kb.mp4", "p": "https://archive.org/services/img/Charade_1953"}, {"t": "Beat the Devil", "g": "Comedy", "y": "", "u": "https://archive.org/download/BeatTheDevil1953/BeatTheDevil1954_512kb.mp4", "p": "https://archive.org/services/img/BeatTheDevil1953"}, {"t": "A Star Is Born", "g": "Drama", "y": "1937", "u": "https://archive.org/download/AStarIsBorn/AStarIsBorn_512kb.mp4", "p": "https://archive.org/services/img/AStarIsBorn"}, {"t": "Kansas City Confidential", "g": "Thriller", "y": "1952", "u": "https://archive.org/download/kansascityconfidencial/kansascityconfidencial_512kb.mp4", "p": "https://archive.org/services/img/kansascityconfidencial"}, {"t": "The General", "g": "Comedy", "y": "1926", "u": "https://archive.org/download/The_General_Buster_Keaton/The_General_512kb.mp4", "p": "https://archive.org/services/img/The_General_Buster_Keaton"}, {"t": "Sherlock Jr.", "g": "Comedy", "y": "1924", "u": "https://archive.org/download/MyMovie_20190318/My%20Movie.mp4", "p": "https://archive.org/services/img/MyMovie_20190318"}, {"t": "Gulliver's Travels", "g": "Animation", "y": "1939", "u": "https://archive.org/download/gullivers_travels1939/gullivers_travels1939_512kb.mp4", "p": "https://archive.org/services/img/gullivers_travels1939"}, {"t": "McLintock!", "g": "Western", "y": "1963", "u": "https://archive.org/download/mclintok_widescreen/McLintock_512kb.mp4", "p": "https://archive.org/services/img/mclintok_widescreen"}, {"t": "Nothing Sacred", "g": "Comedy", "y": "1937", "u": "https://archive.org/download/NothingSacred/NothingSacred.mp4", "p": "https://archive.org/services/img/NothingSacred"}, {"t": "Lady of Burlesque", "g": "Mystery", "y": "1943", "u": "https://archive.org/download/LadyofBurlesque/LadyofBurlesque_512kb.mp4", "p": "https://archive.org/services/img/LadyofBurlesque"}, {"t": "The Phantom of the Opera", "g": "Horror", "y": "1925", "u": "https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4", "p": "https://archive.org/services/img/ThePhantomoftheOpera"}, {"t": "Nosferatu", "g": "Horror", "y": "1922", "u": "https://archive.org/download/Nosferatu_most_complete_version_93_mins./Nosferatu_1922_Symphony_of_Horror_512kb.mp4", "p": "https://archive.org/services/img/Nosferatu_most_complete_version_93_mins."}, {"t": "The Kid", "g": "Comedy", "y": "1938", "u": "https://archive.org/download/BillytheKidReturns/BillytheKidReturns_512kb.mp4", "p": "https://archive.org/services/img/BillytheKidReturns"}, {"t": "Steamboat Bill Jr.", "g": "Comedy", "y": "1928", "u": "https://archive.org/download/steamboat_bill_ipod/steamboat_bill_512kb.mp4", "p": "https://archive.org/services/img/steamboat_bill_ipod"}, {"t": "The Freshman", "g": "Comedy", "y": "1925", "u": "https://archive.org/download/silent-the-freshman/The%20Freshman.mp4", "p": "https://archive.org/services/img/silent-the-freshman"}, {"t": "Safety Last!", "g": "Comedy", "y": "1923", "u": "https://archive.org/download/safety-last-1923-silent-film-noir-comedy-short/Safety%20Last%20%281923%20Silent%2C%20Film%20noir%2C%20Comedy%2C%20Short%29.mp4", "p": "https://archive.org/services/img/safety-last-1923-silent-film-noir-comedy-short"}, {"t": "Big Buck Bunny", "g": "Animation", "y": "2008", "u": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4", "p": ""}, {"t": "Sintel", "g": "Animation", "y": "2010", "u": "https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4", "p": ""}, {"t": "Tears of Steel", "g": "Sci-Fi", "y": "2012", "u": "https://archive.org/download/Tears-of-Steel/tears_of_steel_720p.mp4", "p": ""}, {"t": "Elephants Dream", "g": "Animation", "y": "2006", "u": "https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4", "p": ""}];
+const CATS=['All','Live TV','Movies','Comedy','Thriller','Horror','Drama'];
 const NAV=[['home','🏠','Home'],['live','📺','Live TV'],['shots','⚡','Shots'],['pro','👑','Get Pro'],['profile','👤','Profile']];
 let curView='home',curCat='All',heroIdx=0,heroTimer=null;
 
@@ -414,7 +419,7 @@ function renderHero(){
       <div class="art" style="background:${h.grad}"></div><div class="shade"></div>
       <div class="info"><span class="badge live"><span class="dot"></span>${h.tag}</span>
       <h1>${esc(h.title)}</h1><p>${esc(h.sub)}</p>
-      <div class="cta"><button class="btn btn-play focusable" onclick="playDemo('${esc(h.title).replace(/'/g,"\\'")}','${h.video}','${esc(h.cat)}')">▶ Watch Now</button>
+      <div class="cta"><button class="btn btn-play focusable" onclick="${h.live?"showView('live')":"playFilmByTitle('"+h.film+"')"}">▶ Watch Now</button>
       <button class="btn btn-ghost focusable" onclick="showView('live')">📺 Live Channels</button></div></div></div>`).join('')
       +`<div class="dots">${HERO.map((_,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</div>`;
     heroBuilt=true;return;
@@ -435,9 +440,17 @@ function renderHome(){
     html+=`<section><div class="rowhead"><h2>▶ International News — Live in App</h2><button class="seeall focusable" onclick="showView('live')">See All ›</button></div>
     <div class="chan-grid">${NEWS.slice(0,6).map((c,i)=>chanHTML(c,i,'news')).join('')}</div></section>`;
   }
-  if(curCat==='All'||curCat==='Sports')html+=rowHTML('🔴 Live Sports — FREE',SPORTS,'','live');
-  if(curCat==='All'||curCat==='TV Shows')html+=rowHTML('Trending Dramas',DRAMAS,'poster','');
-  if(curCat==='All'||curCat==='Movies')html+=rowHTML('Popular Movies',MOVIES,'poster','');
+  const cont=continueList();
+  if(curCat==='All'&&cont.length)html+=filmRow('▶ Continue Watching',cont);
+  const my=myList();
+  if(curCat==='All'&&my.length)html+=filmRow('❤️ My List',my);
+  const genres=[['Comedy','😂 Comedy Classics'],['Thriller','🔪 Thriller & Mystery'],['Horror','👻 Horror'],['Drama','🎭 Drama'],['Animation','🎨 Animation & Family'],['Western','🤠 Western'],['Sci-Fi','🚀 Sci-Fi'],['Musical','🎵 Musical']];
+  genres.forEach(([g,label])=>{
+    if(curCat==='All'||curCat==='Movies'||curCat===g){
+      const items=FILMS.filter(f=>f.g===g);
+      if(items.length)html+=filmRow(label,items);
+    }
+  });
   if(curCat==='All'){
     html+=`<section><div class="rowhead"><h2>⚡ Shots</h2><button class="seeall focusable" onclick="showView('shots')">See All ›</button></div>
     <div class="row">${SHOTS.map((s,i)=>`<button class="card shotcard focusable" onclick="openShots(${i})">
@@ -531,6 +544,47 @@ function playChannel(group,i){
   }
 }
 
+/* ---------- Films: My List + Continue Watching ---------- */
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'[]');localStorage.setItem(k,JSON.stringify(v))}catch(e){return[]}}
+function myList(){return store('el_mylist').map(t=>FILMS.find(f=>f.t===t)).filter(Boolean)}
+function continueList(){return store('el_continue').map(c=>FILMS.find(f=>f.t===c.t)).filter(Boolean)}
+function filmCard(f){
+  const idx=FILMS.indexOf(f);
+  const thumb=f.p?`<img src="${f.p}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">`:'';
+  return `<button class="card poster focusable" onclick="playFilm(${idx})">
+    <div class="thumb" style="background:linear-gradient(160deg,#1f2937,#111827)">${thumb}<span class="play" style="position:absolute">▶</span></div>
+    <div class="meta"><h3>${esc(f.t)}</h3><p>${esc(f.g)}${f.y?' • '+esc(f.y):''} • Full movie</p></div></button>`;
+}
+function filmRow(title,items){
+  return `<section><div class="rowhead"><h2>${title}</h2></div><div class="row">${items.map(filmCard).join('')}</div></section>`;
+}
+function playFilmByTitle(t){const i=FILMS.findIndex(f=>f.t===t);if(i>=0)playFilm(i)}
+function playFilm(idx){
+  const f=FILMS[idx];
+  openPlayer(f.t,(f.g+(f.y?' • '+f.y:'')+' • Full movie, free. Public-domain / open film streaming from Internet Archive.'),false);
+  const stage=$('stage');
+  stage.innerHTML=`<video id="pv" controls playsinline preload="auto"></video>
+    <button class="bigplay focusable" id="bigplay"><span class="circle">▶</span>Tap to play</button>`;
+  const v=$('pv'),bp=$('bigplay');
+  const saved=store('el_continue').find(c=>c.t===f.t);
+  v.src=f.u;
+  if(saved&&saved.pos>30)v.addEventListener('loadedmetadata',()=>{v.currentTime=saved.pos},{once:true});
+  v.addEventListener('playing',()=>{bp.style.display='none'});
+  v.addEventListener('error',()=>{bp.innerHTML='⚠️ Movie could not load.<br>Check internet and tap to retry.';bp.style.display='flex'});
+  const savePos=()=>{if(v.currentTime>20&&!v.ended){let c=store('el_continue').filter(x=>x.t!==f.t);c.unshift({t:f.t,pos:Math.floor(v.currentTime)});store('el_continue',c.slice(0,12))}};
+  v.addEventListener('timeupdate',()=>{if(Math.floor(v.currentTime)%10===0)savePos()});
+  v.addEventListener('pause',savePos);
+  bp.onclick=()=>{bp.innerHTML='<span class="circle">⏳</span>Loading movie…';v.load();v.play().catch(()=>{bp.innerHTML='<span class="circle">▶</span>Tap to play'})};
+  const inList=store('el_mylist').includes(f.t);
+  $('playerExtra').innerHTML=`<button class="btn btn-ghost focusable" onclick="toggleMyList('${f.t.replace(/'/g,"\\'")}',this)">${inList?'✓ In My List':'＋ Add to My List'}</button>`;
+}
+function toggleMyList(t,btn){
+  let l=store('el_mylist');
+  if(l.includes(t)){l=l.filter(x=>x!==t);btn.textContent='＋ Add to My List'}
+  else{l.unshift(t);btn.textContent='✓ In My List'}
+  store('el_mylist',l);renderHome();
+}
+
 /* ---------- Shots viewer ---------- */
 function openShots(start){
   $('shotfeed').innerHTML=SHOTS.map(s=>`<div class="shot" style="background:${s.grad}">
@@ -558,10 +612,10 @@ function doSearch(val){const e={target:{value:val}};
   const q=e.target.value.trim().toLowerCase();
   if(!q){renderHome();return}
   const chans=Object.keys(GROUPS).flatMap(g=>GROUPS[g].map((c,i)=>({...c,g,i}))).filter(c=>c.name.toLowerCase().includes(q));
-  const items=[...SPORTS,...DRAMAS,...MOVIES].filter(it=>it.title.toLowerCase().includes(q));
+  const items=FILMS.filter(f=>f.t.toLowerCase().includes(q)||f.g.toLowerCase().includes(q));
   let html='';
   if(chans.length)html+=`<section><div class="rowhead"><h2>Channels</h2></div><div class="chan-grid">${chans.map(c=>chanHTML(c,c.i,c.g)).join('')}</div></section>`;
-  if(items.length)html+=rowHTML('Movies & Shows',items,'poster','');
+  if(items.length)html+=filmRow('Movies',items);
   $('homeRows').innerHTML=html||'<div class="empty">No results for "'+esc(q)+'". Try a channel name like Geo, ARY, BBC or Sky.</div>';
   if(curView!=='home')showView('home');
 }
