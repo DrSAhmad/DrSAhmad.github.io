@@ -175,9 +175,12 @@ footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;
 
 <!-- LIVE TV -->
 <div class="view" id="view-live">
-  <div class="pagehead"><h2>Live TV</h2><p>National and international channels, streaming from each broadcaster's own official live service. Channels marked ▶ play inside EntertainmentLive; channels marked ↗ open the broadcaster's official live page.</p></div>
+  <div class="pagehead"><h2>Live TV</h2><p>National and international channels, streaming from each broadcaster's own official live service. Every channel marked ▶ plays live inside EntertainmentLive from the broadcaster's own open stream. Channels marked ↗ restrict in-app play, so they open the broadcaster's official live page.</p></div>
   <section><div class="rowhead"><h2>🇵🇰 National Channels — Pakistan</h2></div><div class="chan-grid" id="natGrid"></div></section>
-  <section><div class="rowhead"><h2>🌍 International Channels</h2></div><div class="chan-grid" id="intlGrid"></div></section>
+  <section><div class="rowhead"><h2>▶ International News — plays in app</h2></div><div class="chan-grid" id="newsGrid"></div></section>
+  <section><div class="rowhead"><h2>▶ Arabic Channels — plays in app</h2></div><div class="chan-grid" id="arabicGrid"></div></section>
+  <section><div class="rowhead"><h2>▶ More Live Channels — plays in app</h2></div><div class="chan-grid" id="moreGrid"></div></section>
+  <section><div class="rowhead"><h2>↗ Official Live Pages</h2></div><div class="chan-grid" id="linkGrid"></div></section>
 </div>
 
 <!-- SHOTS -->
@@ -283,18 +286,40 @@ const NATIONAL=[
  {name:'Geo Entertainment',cat:'Drama • Entertainment',color:'#7b1fa2',live:'https://www.youtube.com/@GeoEntertainment/live'},
  {name:'Hum TV',cat:'Drama • Entertainment',color:'#ad1457',live:'https://www.youtube.com/@HUMTV/live'}
 ];
-const INTL=[
- {name:'Al Jazeera English',cat:'News • English',color:'#8a6d1f',embed:'UCfiwzLy-8yKzIbsmZTzxDgw',live:'https://www.youtube.com/@aljazeeraenglish/live'},
- {name:'Sky News',cat:'News • English',color:'#5b21b6',embed:'UCkFclpi8U9VJjfxLYoms7Aw',live:'https://www.youtube.com/@SkyNews/live'},
- {name:'DW News',cat:'News • English',color:'#00558c',hls:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8',live:'https://www.youtube.com/@DWNews/live'},
- {name:'TRT World',cat:'News • English',color:'#0f766e',embed:'UCnyCrv8b7bu0oWFXGyHaPzg',live:'https://www.youtube.com/@TRTWorld/live'},
- {name:'BBC News',cat:'News • English',color:'#b80000',live:'https://www.youtube.com/@BBCNews/live'},
- {name:'CNN',cat:'News • English',color:'#cc0000',live:'https://www.youtube.com/@CNN/live'},
- {name:'France 24',cat:'News • English',color:'#1d4ed8',live:'https://www.youtube.com/@france24/live'},
- {name:'Euronews',cat:'News • English',color:'#0369a1',live:'https://www.youtube.com/@euronews/live'},
- {name:'CGTN',cat:'News • English',color:'#991b1b',hls:'https://news.cgtn.com/resource/live/english/cgtn-news.m3u8',live:'https://www.youtube.com/@CGTN/live'},
- {name:'Al Jazeera Arabic',cat:'News • Arabic',color:'#b45309',hls:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8',live:'https://www.youtube.com/@aljazeera/live'}
+/* In-app live: broadcasters' own open streams, each verified playable 5 Dec 2026 */
+const NEWS=[
+ {name:'Al Jazeera English',cat:'News • English',color:'#8a6d1f',hls:'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8',live:'https://www.youtube.com/@aljazeeraenglish/live'},
+ {name:'DW News',cat:'News • English • Germany',color:'#00558c',hls:'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8',live:'https://www.youtube.com/@DWNews/live'},
+ {name:'TRT World',cat:'News • English • Türkiye',color:'#0f766e',hls:'https://tv-trtworld.medya.trt.com.tr/master.m3u8',live:'https://www.youtube.com/@TRTWorld/live'},
+ {name:'CGTN',cat:'News • English • China',color:'#991b1b',hls:'https://news.cgtn.com/resource/live/english/cgtn-news.m3u8',live:'https://www.youtube.com/@CGTN/live'},
+ {name:'NHK World',cat:'News • English • Japan',color:'#1e40af',hls:'https://masterpl.hls.nhkworld.jp/hls/w/live/master.m3u8',live:'https://www.youtube.com/@NHKWORLDJAPAN/live'},
+ {name:'Arirang TV',cat:'News • English • Korea',color:'#0369a1',hls:'https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8',live:'https://www.youtube.com/@arirangtv/live'},
+ {name:'Sky News',cat:'News • English • UK',color:'#5b21b6',embed:'UCkFclpi8U9VJjfxLYoms7Aw',live:'https://www.youtube.com/@SkyNews/live'}
 ];
+const ARABIC=[
+ {name:'Al Jazeera Arabic',cat:'News • Arabic',color:'#b45309',hls:'https://live-hls-web-aja.getaj.net/AJA/index.m3u8',live:'https://www.youtube.com/@aljazeera/live'},
+ {name:'Al Jazeera Mubasher',cat:'Live Events • Arabic',color:'#92400e',hls:'https://live-hls-web-ajm.getaj.net/AJM/index.m3u8',live:'https://www.youtube.com/@aljazeera/live'},
+ {name:'Sky News Arabia',cat:'News • Arabic',color:'#6d28d9',hls:'https://stream.skynewsarabia.com/hls/sna.m3u8',live:'https://www.youtube.com/@skynewsarabia/live'},
+ {name:'Al Arabiya',cat:'News • Arabic',color:'#065f46',hls:'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8',live:'https://www.youtube.com/@AlArabiya/live'},
+ {name:'Al Hadath',cat:'News • Arabic',color:'#134e4a',hls:'https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8',live:'https://www.youtube.com/@AlHadath/live'},
+ {name:'CGTN Arabic',cat:'News • Arabic',color:'#7f1d1d',hls:'https://news.cgtn.com/resource/live/arabic/cgtn-a.m3u8',live:'https://www.youtube.com/@CGTN/live'}
+];
+const MORE=[
+ {name:'NASA TV',cat:'Space • Science • English',color:'#1d4ed8',hls:'https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8',live:'https://www.nasa.gov/nasatv/'},
+ {name:'Red Bull TV',cat:'Sport • Adventure • English',color:'#b91c1c',hls:'https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8',live:'https://www.redbull.com/int-en/live/red-bull-tv'},
+ {name:'TVE Internacional',cat:'General • Spanish • Spain',color:'#9a3412',hls:'https://ztnr.rtve.es/ztnr/1694255.m3u8',live:'https://www.rtve.es/play/'},
+ {name:'CGTN Français',cat:'News • French',color:'#881337',hls:'https://news.cgtn.com/resource/live/french/cgtn-f.m3u8',live:'https://www.youtube.com/@CGTN/live'},
+ {name:'CGTN Russian',cat:'News • Russian',color:'#701a2e',hls:'https://news.cgtn.com/resource/live/russian/cgtn-r.m3u8',live:'https://www.youtube.com/@CGTN/live'},
+ {name:'TVRI',cat:'General • Indonesia',color:'#166534',hls:'https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8',live:'https://tvri.go.id/'},
+ {name:'Thai PBS',cat:'General • Thailand',color:'#0e7490',hls:'https://thaipbs-live.cdn.byteark.com/live/playlist.m3u8',live:'https://www.thaipbs.or.th/live'}
+];
+const LINKOUT=[
+ {name:'BBC News',cat:'News • English • UK',color:'#b80000',live:'https://www.youtube.com/@BBCNews/live'},
+ {name:'CNN',cat:'News • English • USA',color:'#cc0000',live:'https://www.youtube.com/@CNN/live'},
+ {name:'France 24',cat:'News • English • France',color:'#1d4ed8',live:'https://www.youtube.com/@france24/live'},
+ {name:'Euronews',cat:'News • English • Europe',color:'#0369a1',live:'https://www.youtube.com/@euronews/live'}
+];
+const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT};
 
 /* ---------- Demo catalogue (fictional titles) ---------- */
 const HERO=[
@@ -376,8 +401,8 @@ function renderHome(){
   if(curCat==='All'||curCat==='Live TV'){
     html+=`<section><div class="rowhead"><h2>🇵🇰 National Channels</h2><button class="seeall focusable" onclick="showView('live')">See All ›</button></div>
     <div class="chan-grid">${NATIONAL.slice(0,6).map((c,i)=>chanHTML(c,i,'nat')).join('')}</div></section>`;
-    html+=`<section><div class="rowhead"><h2>🌍 International Channels</h2><button class="seeall focusable" onclick="showView('live')">See All ›</button></div>
-    <div class="chan-grid">${INTL.slice(0,6).map((c,i)=>chanHTML(c,i,'intl')).join('')}</div></section>`;
+    html+=`<section><div class="rowhead"><h2>▶ International News — Live in App</h2><button class="seeall focusable" onclick="showView('live')">See All ›</button></div>
+    <div class="chan-grid">${NEWS.slice(0,6).map((c,i)=>chanHTML(c,i,'news')).join('')}</div></section>`;
   }
   if(curCat==='All'||curCat==='Sports')html+=rowHTML('🔴 Live Sports — FREE',SPORTS,'','live');
   if(curCat==='All'||curCat==='TV Shows')html+=rowHTML('Trending Dramas',DRAMAS,'poster','');
@@ -392,7 +417,10 @@ function renderHome(){
 }
 function renderChannels(){
   $('natGrid').innerHTML=NATIONAL.map((c,i)=>chanHTML(c,i,'nat')).join('');
-  $('intlGrid').innerHTML=INTL.map((c,i)=>chanHTML(c,i,'intl')).join('');
+  $('newsGrid').innerHTML=NEWS.map((c,i)=>chanHTML(c,i,'news')).join('');
+  $('arabicGrid').innerHTML=ARABIC.map((c,i)=>chanHTML(c,i,'arabic')).join('');
+  $('moreGrid').innerHTML=MORE.map((c,i)=>chanHTML(c,i,'more')).join('');
+  $('linkGrid').innerHTML=LINKOUT.map((c,i)=>chanHTML(c,i,'link')).join('');
 }
 function renderShots(){
   $('shotsRow').innerHTML=SHOTS.map((s,i)=>`<button class="card shotcard focusable" onclick="openShots(${i})">
@@ -435,7 +463,7 @@ function playDemo(title,src,sub){
   load();
 }
 function playChannel(group,i){
-  const c=(group==='nat'?NATIONAL:INTL)[i];
+  const c=GROUPS[group][i];
   if(c.hls){
     openPlayer(c.name+' — Live','Streaming live from '+c.name+'\'s official live service, inside EntertainmentLive.',true);
     $('stage').innerHTML=`<video id="pv" controls playsinline autoplay></video>
@@ -486,7 +514,7 @@ function closeShots(){
 $('search').addEventListener('input',e=>{
   const q=e.target.value.trim().toLowerCase();
   if(!q){renderHome();return}
-  const chans=[...NATIONAL.map((c,i)=>({...c,g:'nat',i})),...INTL.map((c,i)=>({...c,g:'intl',i}))].filter(c=>c.name.toLowerCase().includes(q));
+  const chans=Object.keys(GROUPS).flatMap(g=>GROUPS[g].map((c,i)=>({...c,g,i}))).filter(c=>c.name.toLowerCase().includes(q));
   const items=[...SPORTS,...DRAMAS,...MOVIES].filter(it=>it.title.toLowerCase().includes(q));
   let html='';
   if(chans.length)html+=`<section><div class="rowhead"><h2>Channels</h2></div><div class="chan-grid">${chans.map(c=>chanHTML(c,c.i,c.g)).join('')}</div></section>`;
