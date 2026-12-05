@@ -182,6 +182,7 @@ footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;
 <!-- LIVE TV -->
 <div class="view" id="view-live">
   <div class="pagehead"><h2>Live TV</h2><p>National and international channels, streaming from each broadcaster's own official live service. Every channel marked ▶ plays live inside EntertainmentLive from the broadcaster's own open stream. Channels marked ↗ restrict in-app play, so they open the broadcaster's official live page.</p></div>
+  <section><div class="rowhead"><h2>🕋 Al Quran, Makkah & Madina Live</h2></div><div class="chan-grid" id="islamicGrid"></div></section>
   <section><div class="rowhead"><h2>🇵🇰 National Channels — Pakistan</h2></div><div class="chan-grid" id="natGrid"></div></section>
   <section><div class="rowhead"><h2>▶ International News — plays in app</h2></div><div class="chan-grid" id="newsGrid"></div></section>
   <section><div class="rowhead"><h2>▶ Arabic Channels — plays in app</h2></div><div class="chan-grid" id="arabicGrid"></div></section>
@@ -347,7 +348,11 @@ const LINKOUT=[
  {name:'France 24',cat:'News • English • France',color:'#1d4ed8',live:'https://www.youtube.com/@france24/live'},
  {name:'Euronews',cat:'News • English • Europe',color:'#0369a1',live:'https://www.youtube.com/@euronews/live'}
 ];
-const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT};
+const ISLAMIC=[
+ {name:'Al Quran — Makkah Live',cat:'Masjid al-Haram • Quran TV',color:'#14532d',embed:'UCos52azQNBgW63_9uDJoPDA',live:'https://www.youtube.com/@SaudiQuranTv/live'},
+ {name:'Madina Live — Sunnah TV',cat:"Masjid an-Nabawi • Sunnah TV",color:'#166534',embed:'UCROKYPep-UuODNwyipe6JMw',live:'https://www.youtube.com/@SaudiSunnahTv/live'}
+];
+const GROUPS={nat:NATIONAL,news:NEWS,arabic:ARABIC,more:MORE,link:LINKOUT,islamic:ISLAMIC};
 
 /* ---------- Demo catalogue (fictional titles) ---------- */
 const HERO=[
@@ -435,6 +440,8 @@ function renderHome(){
   $('chips').innerHTML=CATS.map(c=>`<button class="chip focusable ${curCat===c?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');
   let html='';
   if(curCat==='All'||curCat==='Live TV'){
+    html+=`<section><div class="rowhead"><h2>🕋 Al Quran, Makkah & Madina Live</h2><button class="seeall focusable" onclick="showView('live')">See All ›</button></div>
+    <div class="chan-grid">${ISLAMIC.map((c,i)=>chanHTML(c,i,'islamic')).join('')}</div></section>`;
     html+=`<section><div class="rowhead"><h2>🇵🇰 National Channels</h2><button class="seeall focusable" onclick="showView('live')">See All ›</button></div>
     <div class="chan-grid">${NATIONAL.slice(0,6).map((c,i)=>chanHTML(c,i,'nat')).join('')}</div></section>`;
     html+=`<section><div class="rowhead"><h2>▶ International News — Live in App</h2><button class="seeall focusable" onclick="showView('live')">See All ›</button></div>
@@ -460,6 +467,7 @@ function renderHome(){
   $('homeRows').innerHTML=html||'<div class="empty">Nothing here yet.</div>';
 }
 function renderChannels(){
+  $('islamicGrid').innerHTML=ISLAMIC.map((c,i)=>chanHTML(c,i,'islamic')).join('');
   $('natGrid').innerHTML=NATIONAL.map((c,i)=>chanHTML(c,i,'nat')).join('');
   $('newsGrid').innerHTML=NEWS.map((c,i)=>chanHTML(c,i,'news')).join('');
   $('arabicGrid').innerHTML=ARABIC.map((c,i)=>chanHTML(c,i,'arabic')).join('');
