@@ -633,7 +633,7 @@ function cardHTML(it,kind){
 function chanHTML(c,i,group){
   const initials=c.name.split(' ').map(w=>w[0]).slice(0,2).join('');
   return `<button class="chan focusable" onclick="playChannel('${group}',${i})">
-    <span class="ext">${(c.embed||c.hls||c.yt)?'▶':'↗'}</span>
+    <span class="ext" style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;${(c.embed||c.hls||c.yt)?'background:#0d5c46;color:#fff':'background:#c00;color:#fff'}">${(c.embed||c.hls||c.yt)?'▶ IN APP':'↗ YouTube'}</span>
     <div class="clogo" style="background:${c.color}">${initials}</div>
     <h3>${esc(c.name)}</h3><p>${esc(c.cat)}</p>
     <span class="watch"><span class="dot" style="display:inline-block;vertical-align:middle;margin-right:5px"></span>WATCH LIVE</span></button>`;
@@ -691,30 +691,31 @@ function renderHome(){
   }
   $('homeRows').innerHTML=html||'<div class="empty">Nothing here yet.</div>';
 }
+function gridHTML(arr,group){return arr.map((c,i)=>({c,i})).sort((a,b)=>((b.c.embed||b.c.hls||b.c.yt)?1:0)-((a.c.embed||a.c.hls||a.c.yt)?1:0)).map(x=>chanHTML(x.c,x.i,group)).join('')}
 function renderChannels(){
-  $('islamicGrid').innerHTML=ISLAMIC.map((c,i)=>chanHTML(c,i,'islamic')).join('');
-  $('natGrid').innerHTML=NATIONAL.map((c,i)=>chanHTML(c,i,'nat')).join('');
-  $('newsGrid').innerHTML=NEWS.map((c,i)=>chanHTML(c,i,'news')).join('');
-  $('arabicGrid').innerHTML=ARABIC.map((c,i)=>chanHTML(c,i,'arabic')).join('');
-  $('moreGrid').innerHTML=MORE.map((c,i)=>chanHTML(c,i,'more')).join('');
-  $('linkGrid').innerHTML=LINKOUT.map((c,i)=>chanHTML(c,i,'link')).join('');
-  $('premiumGrid').innerHTML=PREMIUM.map((c,i)=>chanHTML(c,i,'premium')).join('');
-  $('indiaGrid').innerHTML=INDIA.map((c,i)=>chanHTML(c,i,'india')).join('');
-  $('turkishGrid').innerHTML=TURKISH.map((c,i)=>chanHTML(c,i,'turkish')).join('');
-  $('koreanGrid').innerHTML=KOREAN.map((c,i)=>chanHTML(c,i,'korean')).join('');
-  $('britishGrid').innerHTML=BRITISH.map((c,i)=>chanHTML(c,i,'british')).join('');
-  $('aussieGrid').innerHTML=AUSSIE.map((c,i)=>chanHTML(c,i,'aussie')).join('');
-  $('japaneseGrid').innerHTML=JAPANESE.map((c,i)=>chanHTML(c,i,'japanese')).join('');
-  $('russianGrid').innerHTML=RUSSIAN.map((c,i)=>chanHTML(c,i,'russian')).join('');
-  $('persianGrid').innerHTML=PERSIAN.map((c,i)=>chanHTML(c,i,'persian')).join('');
-  $('frenchGrid').innerHTML=FRENCH.map((c,i)=>chanHTML(c,i,'french')).join('');
-  $('germanGrid').innerHTML=GERMAN.map((c,i)=>chanHTML(c,i,'german')).join('');
-  $('docsGrid').innerHTML=DOCS.map((c,i)=>chanHTML(c,i,'docs')).join('');
-  $('cookingGrid').innerHTML=COOKING.map((c,i)=>chanHTML(c,i,'cooking')).join('');
-  $('musicGrid').innerHTML=MUSIC.map((c,i)=>chanHTML(c,i,'music')).join('');
-  $('travelGrid').innerHTML=TRAVEL.map((c,i)=>chanHTML(c,i,'travel')).join('');
-  $('punjabiGrid').innerHTML=PUNJABI.map((c,i)=>chanHTML(c,i,'punjabi')).join('');
-  $('worldSections').innerHTML=WORLD.map(w=>`<section><div class="rowhead"><h2>${w.title}</h2></div><div class="chan-grid">${w.c.map((c,i)=>chanHTML(c,i,w.key)).join('')}</div></section>`).join('');
+  $('islamicGrid').innerHTML=gridHTML(ISLAMIC,'islamic');
+  $('natGrid').innerHTML=gridHTML(NATIONAL,'nat');
+  $('newsGrid').innerHTML=gridHTML(NEWS,'news');
+  $('arabicGrid').innerHTML=gridHTML(ARABIC,'arabic');
+  $('moreGrid').innerHTML=gridHTML(MORE,'more');
+  $('linkGrid').innerHTML=gridHTML(LINKOUT,'link');
+  $('premiumGrid').innerHTML=gridHTML(PREMIUM,'premium');
+  $('indiaGrid').innerHTML=gridHTML(INDIA,'india');
+  $('turkishGrid').innerHTML=gridHTML(TURKISH,'turkish');
+  $('koreanGrid').innerHTML=gridHTML(KOREAN,'korean');
+  $('britishGrid').innerHTML=gridHTML(BRITISH,'british');
+  $('aussieGrid').innerHTML=gridHTML(AUSSIE,'aussie');
+  $('japaneseGrid').innerHTML=gridHTML(JAPANESE,'japanese');
+  $('russianGrid').innerHTML=gridHTML(RUSSIAN,'russian');
+  $('persianGrid').innerHTML=gridHTML(PERSIAN,'persian');
+  $('frenchGrid').innerHTML=gridHTML(FRENCH,'french');
+  $('germanGrid').innerHTML=gridHTML(GERMAN,'german');
+  $('docsGrid').innerHTML=gridHTML(DOCS,'docs');
+  $('cookingGrid').innerHTML=gridHTML(COOKING,'cooking');
+  $('musicGrid').innerHTML=gridHTML(MUSIC,'music');
+  $('travelGrid').innerHTML=gridHTML(TRAVEL,'travel');
+  $('punjabiGrid').innerHTML=gridHTML(PUNJABI,'punjabi');
+  $('worldSections').innerHTML=WORLD.map(w=>`<section><div class="rowhead"><h2>${w.title}</h2></div><div class="chan-grid">${gridHTML(w.c,w.key)}</div></section>`).join('');
 }
 function renderShots(){
   $('shotsRow').innerHTML=SHOTS.map((s,i)=>`<button class="card shotcard focusable" onclick="openShots(${i})">
