@@ -356,7 +356,15 @@ const NATIONAL=[
  {name:'Rohi TV',cat:'Regional • Saraiki',color:'#365314',live:'https://www.youtube.com/@RohiTV/live'},
  {name:'KTN',cat:'Regional • Sindhi',color:'#7c2d12',live:'https://www.youtube.com/@KTNOfficial/live'},
  {name:'Sindh TV',cat:'Regional • Sindhi',color:'#831843',live:'https://www.youtube.com/@SindhTV/live'},
- {name:'Mashriq TV',cat:'Regional • Pashto',color:'#134e4a',live:'https://www.youtube.com/@MashriqTV/live'}
+ {name:'Mashriq TV',cat:'Regional • Pashto',color:'#134e4a',live:'https://www.youtube.com/@MashriqTV/live'},
+ {name:'Hum News',cat:'News • Urdu',color:'#7c2d12',live:'https://www.youtube.com/@HUMNewsPakistan/live'},
+ {name:'Dawn News',cat:'News • Urdu',color:'#1e3a8a',live:'https://www.youtube.com/@DawnNews/live'},
+ {name:'City 42',cat:'News • Urdu • Lahore',color:'#831843',live:'https://www.youtube.com/@City42Lahore/live'},
+ {name:'Khyber News',cat:'Regional • Pashto',color:'#14532d',live:'https://www.youtube.com/@KhyberNews/live'},
+ {name:'Awaz TV',cat:'Regional • Sindhi',color:'#7c2d12',live:'https://www.youtube.com/@AwazTV/live'},
+ {name:'ARY Digital',cat:'Drama • Entertainment',color:'#b91c1c',live:'https://www.youtube.com/@ARYDigitalasia'},
+ {name:'PTV Home',cat:'Drama • National',color:'#166534',live:'https://www.youtube.com/@PTVHomeOfficial'},
+ {name:'ATV Pakistan',cat:'Entertainment • Urdu',color:'#0e7490',live:'https://www.youtube.com/@ATVPakistan'}
 ];
 /* In-app live: broadcasters' own open streams, each verified playable 5 Dec 2026 */
 const NEWS=[
@@ -366,6 +374,7 @@ const NEWS=[
  {name:'CGTN',cat:'News • English • China',color:'#991b1b',hls:'https://news.cgtn.com/resource/live/english/cgtn-news.m3u8',live:'https://www.youtube.com/@CGTN/live'},
  {name:'NHK World',cat:'News • English • Japan',color:'#1e40af',hls:'https://masterpl.hls.nhkworld.jp/hls/w/live/master.m3u8',live:'https://www.youtube.com/@NHKWORLDJAPAN/live'},
  {name:'Arirang TV',cat:'News • English • Korea',color:'#0369a1',hls:'https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8',live:'https://www.youtube.com/@arirangtv/live'},
+ {name:'DW Deutsch',cat:'News • German • Germany',color:'#004b7a',hls:'https://dwamdstream103.akamaized.net/hls/live/2015530/dwstream103/index.m3u8',live:'https://www.dw.com/de/'},
  {name:'Sky News',cat:'News • English • UK',color:'#5b21b6',embed:'UCkFclpi8U9VJjfxLYoms7Aw',live:'https://www.youtube.com/@SkyNews/live'}
 ];
 const ARABIC=[
@@ -396,6 +405,8 @@ const LINKOUT=[
 ];
 const ISLAMIC=[
  {name:'Al Quran — Makkah Live',cat:'Masjid al-Haram • Quran TV',color:'#14532d',yt:'Lp6OM0ctsyU',live:'https://www.youtube.com/@SaudiQuranTv/live'},
+ {name:'Quran TV — Makkah (Direct)',cat:'Masjid al-Haram • Direct Stream',color:'#14532d',hls:'https://streaming.rtl.lu/data/live/qurantv.m3u8',live:'https://www.youtube.com/@SaudiQuranTv/live'},
+ {name:'Sunnah TV — Madina (Direct)',cat:'Masjid an-Nabawi • Direct Stream',color:'#166534',hls:'https://streaming.rtl.lu/data/live/sunnah.m3u8',live:'https://www.youtube.com/@SaudiSunnahTv/live'},
  {name:'Madina Live — Sunnah TV',cat:"Masjid an-Nabawi • Sunnah TV",color:'#166534',yt:'iZP5q8bKTg0',live:'https://www.youtube.com/@SaudiSunnahTv/live'}
 ];
 const PREMIUM=[
@@ -405,8 +416,8 @@ const PREMIUM=[
  {name:'Apple TV+',cat:'Subscription',color:'#111111',live:'https://tv.apple.com'}
 ];
 const INDIA=[
- {name:'WION',cat:'News • English',color:'#7c3aed',live:'https://www.youtube.com/@WION/live'},
- {name:'India Today',cat:'News • English',color:'#dc2626',live:'https://www.youtube.com/@IndiaToday/live'},
+ {name:'WION',cat:'News • English',color:'#7c3aed',hls:'https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8',live:'https://www.youtube.com/@WION/live'},
+ {name:'India Today',cat:'News • English',color:'#dc2626',hls:'https://indiatodaylive.akamaized.net/hls/live/2014320/indiatoday/indiatodaylive/playlist.m3u8',live:'https://www.youtube.com/@IndiaToday/live'},
  {name:'Aaj Tak',cat:'News • Hindi',color:'#b91c1c',live:'https://www.youtube.com/@AajTak/live'},
  {name:'NDTV',cat:'News • English',color:'#991b1b',live:'https://www.youtube.com/@NDTV/live'},
  {name:'Times Now',cat:'News • English',color:'#1e3a8a',live:'https://www.youtube.com/@TimesNow/live'},
@@ -420,7 +431,16 @@ const INDIA=[
  {name:'Sony TV',cat:'Entertainment • Hindi',color:'#1e40af',live:'https://www.youtube.com/@SETIndia'},
  {name:'Star Bharat',cat:'Drama • Hindi',color:'#ea580c',live:'https://www.youtube.com/@StarBharat'},
  {name:'&TV',cat:'Drama • Hindi',color:'#0f766e',live:'https://www.youtube.com/@AndTV'},
- {name:'B4U Movies',cat:'Movies • Hindi',color:'#7f1d1d',live:'https://www.youtube.com/@B4UMovies'}
+ {name:'B4U Movies',cat:'Movies • Hindi',color:'#7f1d1d',live:'https://www.youtube.com/@B4UMovies'},
+ {name:'DD News',cat:'News • Hindi • National',color:'#991b1b',live:'https://www.youtube.com/@DDNews/live'},
+ {name:'DD National',cat:'General • National',color:'#7f1d1d',live:'https://www.youtube.com/@DDNational'},
+ {name:'India TV',cat:'News • Hindi',color:'#b91c1c',live:'https://www.youtube.com/@IndiaTV/live'},
+ {name:'TV9 Bharatvarsh',cat:'News • Hindi',color:'#065f46',live:'https://www.youtube.com/@TV9Bharatvarsh/live'},
+ {name:'Zee Business',cat:'Business • Hindi',color:'#6d28d9',live:'https://www.youtube.com/@ZeeBusiness/live'},
+ {name:'CNBC TV18',cat:'Business • English',color:'#1e40af',live:'https://www.youtube.com/@CNBCTV18/live'},
+ {name:'ET Now',cat:'Business • English',color:'#9a3412',live:'https://www.youtube.com/@ETNOW/live'},
+ {name:'News Nation',cat:'News • Hindi',color:'#831843',live:'https://www.youtube.com/@NewsNationTV/live'},
+ {name:'Good News Today',cat:'News • Hindi',color:'#0f766e',live:'https://www.youtube.com/@GoodNewsToday/live'}
 ];
 const TURKISH=[
  {name:'TRT 1',cat:'Entertainment • Turkish',color:'#0f766e',hls:'https://tv-trt1.medya.trt.com.tr/master.m3u8',live:'https://www.trt1.com.tr/'},

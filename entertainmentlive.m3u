@@ -71,3 +71,13 @@ https://dwamdstream103.akamaized.net/hls/live/2015530/dwstream103/index.m3u8
 https://bein-xtra-bein.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-name="Peace TV" group-title="Islamic",Peace TV
 https://dzkyvlfyge.erbvr.com/PeaceTvEnglish/index.m3u8
+#EXTINF:-1 group-title="News",DW Deutsch
+https://dwamdstream103.akamaized.net/hls/live/2015530/dwstream103/index.m3u8
+#EXTINF:-1 group-title="Islamic",Quran TV Makkah Direct
+https://streaming.rtl.lu/data/live/qurantv.m3u8
+#EXTINF:-1 group-title="Islamic",Sunnah TV Madina Direct
+https://streaming.rtl.lu/data/live/sunnah.m3u8
+#EXTINF:-1 group-title="India",WION
+https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8
+#EXTINF:-1 group-title="India",India Today
+https://indiatodaylive.akamaized.net/hls/live/2014320/indiatoday/indiatodaylive/playlist.m3u8
