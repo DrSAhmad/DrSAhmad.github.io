@@ -811,7 +811,7 @@ function playChannel(group,i){
       }
       if(window.Hls&&Hls.isSupported()){
         const hls=new Hls();hls.loadSource(c.hls);hls.attachMedia(v);
-        hls.on(Hls.Events.ERROR,(ev,data)=>{if(data.fatal){bp.innerHTML='⚠️ Live stream could not load.<br>Tap to retry, or use the button below.';bp.style.display='flex'}});
+        hls.on(Hls.Events.ERROR,(ev,data)=>{if(data.fatal){bp.innerHTML='⚠️ This stream could not load.<br>Community streams can be offline or region-locked — tap to retry, or go back and try another channel.';bp.style.display='flex'}});
       }else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.hls}
       else{bp.innerHTML='⚠️ This browser cannot play live streams.<br>Use the button below.';bp.style.display='flex';return}
       v.play().catch(()=>{});
