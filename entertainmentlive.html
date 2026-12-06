@@ -234,6 +234,19 @@ footer{padding:26px 16px 10px;color:var(--muted);font-size:12px;line-height:1.8;
     <li>Paste the link above and save.</li>
     <li>All in-app live channels appear, grouped by category.</li></ol>
     <p class="note" style="text-align:left">The playlist contains only broadcasters' official open streams — the same ▶ channels above.</p></div>
+  <div class="steps"><h3>🌍 Community Playlists — Thousands of Free Channels</h3>
+    <p style="color:#cfd6e2;font-size:14px;line-height:1.6">Tap a playlist and its channels load right here in the app. These are the public <b>iptv-org</b> and <b>Free-TV</b> community lists of free-to-air channels. Some streams may be offline or region-locked — that is normal for free streams; just try the next channel.</p>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn focusable" onclick="loadPreset('https://iptv-org.github.io/iptv/countries/pk.m3u')">🇵🇰 Pakistan</button>
+      <button class="btn focusable" onclick="loadPreset('https://iptv-org.github.io/iptv/countries/in.m3u')">🇮🇳 India</button>
+      <button class="btn focusable" onclick="loadPreset('https://iptv-org.github.io/iptv/categories/news.m3u')">📰 News</button>
+      <button class="btn focusable" onclick="loadPreset('https://iptv-org.github.io/iptv/categories/sports.m3u')">⚽ Sports</button>
+      <button class="btn focusable" onclick="loadPreset('https://iptv-org.github.io/iptv/categories/movies.m3u')">🎬 Movies</button>
+      <button class="btn focusable" onclick="loadPreset('https://iptv-org.github.io/iptv/categories/music.m3u')">🎵 Music</button>
+      <button class="btn focusable" onclick="loadPreset('https://iptv-org.github.io/iptv/categories/kids.m3u')">🧒 Kids</button>
+      <button class="btn focusable" onclick="loadPreset('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8')">📺 Free-TV HD</button>
+    </div>
+    <p class="note" style="text-align:left">For your TV player you can also paste these links directly: Pakistan — iptv-org.github.io/iptv/countries/pk.m3u • All 12,000+ — iptv-org.github.io/iptv/index.m3u</p></div>
   <div class="steps"><h3>Add your own IPTV playlist</h3>
     <p style="color:#cfd6e2;font-size:14px;line-height:1.6">Paste any M3U playlist URL you have the right to use, and its channels will appear here.</p>
     <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -954,6 +967,7 @@ async function testOwnPlaylist(){
   }catch(e){grid.innerHTML='<p class="note">Playlist could not load: '+e.message+'</p>'}
 }
 let customChans=[];
+function loadPreset(url){$('customM3u').value=url;loadCustomM3u();$('customNote').scrollIntoView({behavior:'smooth',block:'center'})}
 async function loadCustomM3u(){
   const url=$('customM3u').value.trim(),note=$('customNote'),grid=$('customGrid');
   if(!url){note.textContent='Paste a playlist URL first.';return}
@@ -971,7 +985,7 @@ async function loadCustomM3u(){
     if(!customChans.length){note.textContent='No channels found in that playlist.';return}
     GROUPS.custom=customChans;
     note.textContent=customChans.length+' channels loaded. Tap any channel to play.';
-    grid.innerHTML=customChans.slice(0,200).map((c,i)=>chanHTML(c,i,'custom')).join('');
+    grid.innerHTML=customChans.slice(0,500).map((c,i)=>chanHTML(c,i,'custom')).join('');
   }catch(err){
     note.textContent='Could not load that playlist ('+err.message+'). Many playlist servers block other websites from reading them — try the link in an IPTV app instead.';
   }
