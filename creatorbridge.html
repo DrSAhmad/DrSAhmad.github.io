@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorBridge Pro — Creator Marketing Execution Studio</title>
+<meta name="description" content="Turn one brief into a ranked creator shortlist, personalised outreach in 10 languages, a deal pipeline and honest ROI maths. By Mindful Designes.">
+<style>
+:root{--bg:#0a0f1e;--card:#121a30;--card2:#18233f;--gold:#e8b93e;--blue:#4f8cff;--green:#1db954;--txt:#eef2fb;--mut:#9fb0cc;--line:#243355;--red:#ff6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+header{background:linear-gradient(135deg,#16265c,#0a0f1e 72%);padding:34px 18px 26px;text-align:center;border-bottom:2px solid var(--gold)}
+header h1{font-size:clamp(26px,5vw,42px)}header h1 span{color:var(--gold)}
+header p{color:var(--mut);max-width:780px;margin:10px auto 0}
+.badge{display:inline-block;background:var(--gold);color:#231a00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:13px;margin-bottom:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px;background:#0d1528;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px}
+nav button.on{background:var(--gold);color:#231a00;font-weight:700;border-color:var(--gold)}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+.card h2{font-size:21px;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;background:#0a1226;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.btn{background:var(--gold);color:#231a00;border:none;border-radius:12px;padding:12px 22px;font-weight:800;cursor:pointer;font-size:15px;margin-top:16px}
+.btn2{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:12px;padding:11px 20px;font-weight:700;cursor:pointer;font-size:15px;margin-top:16px;margin-left:8px}
+.out{background:#0a1226;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px;white-space:pre-wrap;font-size:14.5px;display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.kpi b{display:block;font-size:23px;color:var(--gold)}.kpi span{font-size:12.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--gold)}
+.score{font-weight:800}.good{color:var(--green)}.mid{color:var(--gold)}.bad{color:var(--red)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.col{background:#0a1226;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:120px}
+.col h4{font-size:13px;color:var(--gold);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13.5px}
+.chip button{background:none;border:none;color:var(--blue);cursor:pointer;font-size:12.5px;padding:0;margin-top:4px}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+footer{text-align:center;color:var(--mut);padding:26px 16px;border-top:1px solid var(--line);font-size:13.5px}
+@media(max-width:560px){.btn2{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+<div class="badge">ONE BRIEF · RANKED SHORTLIST · PERSONAL OUTREACH</div>
+<h1>CreatorBridge <span>Pro</span></h1>
+<p>The creator marketing execution studio for brands and agencies: turn one brief into a scored shortlist, screen fake followers, send personal pitches in 10 languages, and track every deal to delivery — with honest ROI maths at every step.</p>
+</header>
+<nav>
+<button class="on" onclick="tab(this,'brief')">📝 Brief &amp; Shortlist</button>
+<button onclick="tab(this,'screen')">🛡️ Fake-Follower Screen</button>
+<button onclick="tab(this,'pitch')">✉️ Pitch Generator</button>
+<button onclick="tab(this,'pipeline')">🤝 Deal Pipeline</button>
+<button onclick="tab(this,'roi')">🧮 Budget &amp; ROI</button>
+</nav>
+<main>
+
+<section id="brief" class="on">
+<div class="card">
+<h2>📝 Brief → Ranked Shortlist</h2>
+<p class="sub">Describe the campaign, paste your creator list (one per line: name, platform, followers, avg views, engagement %, rate $, country, niche), and get a fit score for every creator. Sample data is pre-filled so you can see it work.</p>
+<div class="grid">
+<div><label>Brand / product</label><input id="b_brand" value="Mindful Designes"></div>
+<div><label>Product being promoted</label><input id="b_product" value="n8n Automation Pack Pro"></div>
+<div><label>Target country / region</label><input id="b_country" value="Pakistan"></div>
+<div><label>Target niche</label><input id="b_niche" value="business"></div>
+<div><label>Budget per creator (USD)</label><input id="b_budget" type="number" value="100"></div>
+<div><label>Minimum engagement %</label><input id="b_eng" type="number" step="0.1" value="2"></div>
+</div>
+<label>Creator list (name, platform, followers, avg views, engagement %, rate $, country, niche)</label>
+<textarea id="b_list" rows="8">Ayesha Tech, TikTok, 85000, 42000, 4.8, 80, Pakistan, business
+Bilal Reviews, YouTube, 240000, 60000, 2.1, 250, Pakistan, tech
+Sara Lifestyle, Instagram, 52000, 18000, 5.6, 60, Pakistan, lifestyle
+Omar Finance, TikTok, 310000, 90000, 3.4, 300, UAE, finance
+Fatima Urdu, YouTube, 67000, 35000, 4.2, 70, Pakistan, business
+John Gadgets, X, 120000, 15000, 0.9, 150, USA, tech
+Hira Cooks, Instagram, 98000, 51000, 6.1, 90, Pakistan, food
+Usman Biz, TikTok, 45000, 28000, 5.9, 50, Pakistan, business</textarea>
+<button class="btn" onclick="shortlist()">Rank My Creators</button>
+<button class="btn2" onclick="copyOut('briefOut')">Copy Shortlist</button>
+<div id="briefTable"></div>
+<div class="out" id="briefOut"></div>
+</div>
+</section>
+
+<section id="screen">
+<div class="card">
+<h2>🛡️ Fake-Follower Screen</h2>
+<p class="sub">Four quick checks that catch most inflated accounts before you pay. Enter the creator's public numbers.</p>
+<div class="grid">
+<div><label>Creator name</label><input id="f_name" value="Example Creator"></div>
+<div><label>Followers</label><input id="f_followers" type="number" value="100000"></div>
+<div><label>Average views per post</label><input id="f_views" type="number" value="8000"></div>
+<div><label>Average likes per post</label><input id="f_likes" type="number" value="1200"></div>
+<div><label>Average comments per post</label><input id="f_comments" type="number" value="25"></div>
+<div><label>Following count</label><input id="f_following" type="number" value="4500"></div>
+</div>
+<button class="btn" onclick="screen()">Screen This Creator</button>
+<div class="kpis" id="screenKpis"></div>
+<div class="out" id="screenOut"></div>
+</div>
+</section>
+
+<section id="pitch">
+<div class="card">
+<h2>✉️ Personal Pitch Generator — 10 Languages</h2>
+<p class="sub">One pitch per creator, personalised with their name, niche and audience — in English, Urdu, Hindi, Arabic, Persian, Italian, French, German, Pashto or Sindhi.</p>
+<div class="grid">
+<div><label>Creator name</label><input id="p_creator" value="Ayesha"></div>
+<div><label>Your name</label><input id="p_you" value="Dr. Saghir Ahmad"></div>
+<div><label>Brand</label><input id="p_brand" value="Mindful Designes"></div>
+<div><label>Product</label><input id="p_product" value="n8n Automation Pack Pro"></div>
+<div><label>Offer (USD)</label><input id="p_offer" type="number" value="80"></div>
+<div><label>Deliverable</label><input id="p_deliver" value="1 TikTok video + 1 story"></div>
+<div><label>Deadline</label><input id="p_deadline" value="20 December"></div>
+<div><label>Language</label><select id="p_lang"><option value="en">English</option><option value="ur">Urdu</option><option value="hi">Hindi</option><option value="ar">Arabic</option><option value="fa">Persian</option><option value="it">Italian</option><option value="fr">French</option><option value="de">German</option><option value="ps">Pashto</option><option value="sd">Sindhi</option></select></div>
+</div>
+<button class="btn" onclick="pitch()">Write My Pitch</button>
+<button class="btn2" onclick="copyOut('pitchOut')">Copy Pitch</button>
+<div class="out" id="pitchOut"></div>
+</div>
+</section>
+
+<section id="pipeline">
+<div class="card">
+<h2>🤝 Deal Pipeline</h2>
+<p class="sub">Every partnership in one board: shortlisted → pitched → replied → agreed → content live → paid. Saved on this device.</p>
+<div class="grid">
+<div><label>Creator name</label><input id="d_name" placeholder="e.g. Ayesha Tech"></div>
+<div><label>Platform</label><select id="d_platform"><option>TikTok</option><option>Instagram</option><option>YouTube</option><option>X</option></select></div>
+<div><label>Agreed rate (USD)</label><input id="d_rate" type="number" value="80"></div>
+</div>
+<button class="btn" onclick="addDeal()">Add to Pipeline</button>
+<button class="btn2" onclick="exportDeals()">Copy Pipeline Report</button>
+<div class="board" id="board"></div>
+<div class="out" id="pipeOut"></div>
+</div>
+</section>
+
+<section id="roi">
+<div class="card">
+<h2>🧮 Budget &amp; ROI Calculator</h2>
+<p class="sub">Honest maths before you sign: cost per view, expected sales and break-even.</p>
+<div class="grid">
+<div><label>Total creator budget (USD)</label><input id="r_budget" type="number" value="1000"></div>
+<div><label>Expected total views</label><input id="r_views" type="number" value="250000"></div>
+<div><label>Click rate % (view → click)</label><input id="r_ctr" type="number" step="0.1" value="1.2"></div>
+<div><label>Conversion % (click → sale)</label><input id="r_conv" type="number" step="0.1" value="3"></div>
+<div><label>Product price (USD)</label><input id="r_price" type="number" value="29"></div>
+</div>
+<button class="btn" onclick="roi()">Calculate</button>
+<div class="kpis" id="roiKpis"></div>
+<div class="out" id="roiOut"></div>
+</div>
+</section>
+
+</main>
+<footer>© 2026 Mindful Designes · CreatorBridge Pro · Licensed to Mindful Designes. All rights reserved.<br>Scores use the numbers you enter — always verify a creator's stats on their live profile before paying.</footer>
+
+<script>
+function tab(btn,id){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'})}
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function kpi(v,l){return '<div class="kpi"><b>'+v+'</b><span>'+l+'</span></div>'}
+function copyOut(id){const el=document.getElementById(id);if(!el.textContent){alert('Generate it first.');return}navigator.clipboard.writeText(el.textContent).then(()=>alert('Copied.'))}
+
+function shortlist(){
+ const country=document.getElementById('b_country').value.trim().toLowerCase();
+ const niche=document.getElementById('b_niche').value.trim().toLowerCase();
+ const budget=+document.getElementById('b_budget').value||0;
+ const minEng=+document.getElementById('b_eng').value||0;
+ const lines=document.getElementById('b_list').value.split('\n').filter(l=>l.trim());
+ const rows=lines.map(l=>{const p=l.split(',').map(s=>s.trim());
+  return {name:p[0],platform:p[1],followers:+p[2]||0,views:+p[3]||0,eng:+p[4]||0,rate:+p[5]||0,country:(p[6]||''),niche:(p[7]||'')}});
+ rows.forEach(r=>{
+  let s=0; const why=[];
+  if(r.country.toLowerCase()===country){s+=30;why.push('right country')} 
+  if(r.niche.toLowerCase()===niche){s+=30;why.push('right niche')}
+  if(r.eng>=minEng){s+=20;why.push('engagement '+r.eng+'%')} else why.push('low engagement');
+  if(r.rate<=budget){s+=20;why.push('within budget')} else why.push('over budget');
+  const viewRatio=r.followers?r.views/r.followers:0;
+  if(viewRatio<0.05){s-=15;why.push('⚠ views only '+(viewRatio*100).toFixed(1)+'% of followers')}
+  r.score=Math.max(0,Math.min(100,s)); r.why=why.join(' · ');
+  r.cpv=r.views?r.rate/r.views*1000:0;
+ });
+ rows.sort((a,b)=>b.score-a.score);
+ let html='<table><tr><th>#</th><th>Creator</th><th>Platform</th><th>Fit Score</th><th>Rate</th><th>Cost / 1k views</th><th>Why</th></tr>';
+ rows.forEach((r,i)=>{const cls=r.score>=70?'good':r.score>=45?'mid':'bad';
+  html+='<tr><td>'+(i+1)+'</td><td><b>'+r.name+'</b><br><span style="color:var(--mut)">'+fmt(r.followers)+' followers · '+fmt(r.views)+' avg views</span></td><td>'+r.platform+'</td><td class="score '+cls+'">'+r.score+'/100</td><td>$'+r.rate+'</td><td>$'+r.cpv.toFixed(2)+'</td><td>'+r.why+'</td></tr>'});
+ html+='</table>';
+ document.getElementById('briefTable').innerHTML=html;
+ const top=rows.filter(r=>r.score>=70);
+ let txt='SHORTLIST — '+document.getElementById('b_brand').value+' · '+document.getElementById('b_product').value+'\nTarget: '+document.getElementById('b_country').value+' · '+document.getElementById('b_niche').value+' · up to $'+budget+'/creator\n\n';
+ txt+='RECOMMENDED ('+top.length+'):\n'+(top.map((r,i)=>(i+1)+'. '+r.name+' ('+r.platform+') — score '+r.score+'/100, $'+r.rate+', $'+r.cpv.toFixed(2)+' per 1k views').join('\n')||'None reached 70 — widen country/niche or raise budget.');
+ txt+='\n\nNEXT: screen the top creators, generate personal pitches, add them to the pipeline.';
+ const o=document.getElementById('briefOut');o.textContent=txt;o.style.display='block';
+}
+
+function screen(){
+ const name=document.getElementById('f_name').value;
+ const fol=+document.getElementById('f_followers').value||1;
+ const views=+document.getElementById('f_views').value||0;
+ const likes=+document.getElementById('f_likes').value||0;
+ const comments=+document.getElementById('f_comments').value||0;
+ const following=+document.getElementById('f_following').value||0;
+ const viewRatio=views/fol*100, eng=(likes+comments)/fol*100;
+ const commentRatio=likes?comments/likes*100:0, followRatio=following/fol*100;
+ let flags=[];
+ if(viewRatio<5)flags.push('Views are only '+viewRatio.toFixed(1)+'% of followers — healthy accounts usually see 10%+.');
+ if(eng<1)flags.push('Engagement '+eng.toFixed(2)+'% is very low for this size.');
+ if(commentRatio<1)flags.push('Comments are under 1% of likes — possible bought likes.');
+ if(followRatio>20)flags.push('Following '+fmt(following)+' accounts ('+followRatio.toFixed(0)+'% of followers) — follow-for-follow pattern.');
+ const risk=flags.length>=3?'HIGH RISK':flags.length>=1?'CHECK FURTHER':'LOOKS HEALTHY';
+ document.getElementById('screenKpis').innerHTML=kpi(viewRatio.toFixed(1)+'%','views / followers')+kpi(eng.toFixed(2)+'%','engagement')+kpi(commentRatio.toFixed(1)+'%','comments / likes')+kpi(risk,'verdict');
+ const o=document.getElementById('screenOut');
+ o.textContent='SCREEN — '+name+'\nVerdict: '+risk+'\n\n'+(flags.length?flags.map(f=>'⚠ '+f).join('\n'):'✓ No red flags in these four checks.')+'\n\nAlways confirm on the live profile: recent post dates, real comments from real people, and audience country in their media kit.';
+ o.style.display='block';
+}
+
+const PITCH={
+en:"Hi {{creator}},\n\nI'm {{you}} from {{brand}}. I follow your content and your audience is exactly who we built {{product}} for.\n\nWould you create {{deliver}} for us by {{deadline}}? Our offer is ${{offer}}, paid on delivery, and we'll send you the product free to try first — only promote it if you genuinely like it.\n\nIf that works, reply here and I'll send the brief today.\n\nThank you,\n{{you}}",
+ur:"السلام علیکم {{creator}}،\n\nمیں {{brand}} سے {{you}} ہوں۔ آپ کا کانٹینٹ دیکھا، آپ کی آڈینس بالکل وہی ہے جن کے لیے ہم نے {{product}} بنایا ہے۔\n\nکیا آپ {{deadline}} تک ہمارے لیے {{deliver}} بنا سکیں گے؟ ہماری پیشکش ${{offer}} ہے، ادائیگی ڈیلیوری پر، اور پروڈکٹ پہلے مفت آزمانے کے لیے بھیجیں گے — پسند آئے تو ہی پروموٹ کریں۔\n\nمنظور ہو تو یہیں جواب دیں، بریف آج ہی بھیج دوں گا۔\n\nشکریہ،\n{{you}}",
+hi:"नमस्ते {{creator}},\n\nमैं {{brand}} से {{you}} हूँ। आपका कंटेंट देखा — आपकी ऑडियंस बिल्कुल वही है जिनके लिए हमने {{product}} बनाया है।\n\nक्या आप {{deadline}} तक हमारे लिए {{deliver}} बना सकेंगे? हमारा ऑफर ${{offer}} है, भुगतान डिलीवरी पर, और प्रोडक्ट पहले मुफ्त आज़माने के लिए भेजेंगे — पसंद आए तभी प्रमोट करें।\n\nठीक लगे तो यहीं जवाब दें, ब्रीफ आज ही भेज दूँगा।\n\nधन्यवाद,\n{{you}}",
+ar:"مرحباً {{creator}}،\n\nأنا {{you}} من {{brand}}. أتابع محتواك وجمهورك هو بالضبط من بنينا {{product}} من أجله.\n\nهل يمكنك إنشاء {{deliver}} لنا بحلول {{deadline}}؟ عرضنا ${{offer}} يُدفع عند التسليم، وسنرسل لك المنتج مجاناً لتجربته أولاً — روّج له فقط إذا أعجبك فعلاً.\n\nإذا ناسبك، رد هنا وسأرسل الموجز اليوم.\n\nشكراً،\n{{you}}",
+fa:"سلام {{creator}}،\n\nمن {{you}} از {{brand}} هستم. محتوای شما را دنبال می‌کنم و مخاطبان شما دقیقاً همان‌هایی هستند که {{product}} را برایشان ساخته‌ایم.\n\nآیا می‌توانید تا {{deadline}} برای ما {{deliver}} بسازید؟ پیشنهاد ما ${{offer}} است، پرداخت هنگام تحویل، و محصول را اول رایگان برای آزمایش می‌فرستیم — فقط اگر واقعاً پسندیدید تبلیغ کنید.\n\nاگر موافقید همین‌جا پاسخ دهید تا بریف را امروز بفرستم.\n\nممنون،\n{{you}}",
+it:"Ciao {{creator}},\n\nsono {{you}} di {{brand}}. Seguo i tuoi contenuti e il tuo pubblico è esattamente quello per cui abbiamo creato {{product}}.\n\nPotresti creare {{deliver}} per noi entro il {{deadline}}? La nostra offerta è ${{offer}}, pagati alla consegna, e ti invieremo il prodotto gratis da provare — promuovilo solo se ti piace davvero.\n\nSe ti va, rispondi qui e ti mando il brief oggi stesso.\n\nGrazie,\n{{you}}",
+fr:"Bonjour {{creator}},\n\nje suis {{you}} de {{brand}}. Je suis votre contenu et votre audience est exactement celle pour qui nous avons créé {{product}}.\n\nPourriez-vous créer {{deliver}} pour nous d'ici le {{deadline}} ? Notre offre est de ${{offer}}, payée à la livraison, et nous vous enverrons le produit gratuitement à essayer — ne le promouvez que si vous l'aimez vraiment.\n\nSi cela vous convient, répondez ici et je vous envoie le brief aujourd'hui.\n\nMerci,\n{{you}}",
+de:"Hallo {{creator}},\n\nich bin {{you}} von {{brand}}. Ich folge Ihren Inhalten und Ihr Publikum ist genau das, für das wir {{product}} gebaut haben.\n\nKönnten Sie bis zum {{deadline}} {{deliver}} für uns erstellen? Unser Angebot: ${{offer}}, Zahlung bei Lieferung, und Sie erhalten das Produkt vorab kostenlos zum Testen — bewerben Sie es nur, wenn es Ihnen wirklich gefällt.\n\nWenn das passt, antworten Sie hier und ich sende heute das Briefing.\n\nVielen Dank,\n{{you}}",
+ps:"سلام {{creator}}،\n\nزه له {{brand}} څخه {{you}} یم. ستاسو مینځپانګه ګورم او ستاسو لیدونکي بالکل هغه دي چې موږ {{product}} ورته جوړ کړی.\n\nایا تاسو کولی شئ تر {{deadline}} پورې زموږ لپاره {{deliver}} جوړ کړئ؟ زموږ وړاندیز ${{offer}} دی، تادیه د سپارلو پر وخت، او محصول به لومړی وړیا د ازموینې لپاره درولېږو — یوازې هغه وخت یې ترویج کړئ چې رښتیا مو خوښ شي.\n\nکه سم وي، دلته ځواب راکړئ، بریف به نن درولېږم.\n\nمننه،\n{{you}}",
+sd:"السلام عليڪم {{creator}}،\n\nمان {{brand}} مان {{you}} آهيان. اوهان جو ڪانٽينٽ ڏٺو — اوهان جي آڊينس بلڪل اها آهي جن لاءِ اسان {{product}} ٺاهيو آهي.\n\nڇا اوهان {{deadline}} تائين اسان لاءِ {{deliver}} ٺاهي سگهو ٿا؟ اسان جي آڇ ${{offer}} آهي، ادائيگي ڊيليوري تي، ۽ پروڊڪٽ پهرين مفت آزمائڻ لاءِ موڪلينداسين — پسند اچي ته ئي پروموٽ ڪريو.\n\nمنظور هجي ته هتي جواب ڏيو، بريف اڄ ئي موڪليندس.\n\nمهرباني،\n{{you}}"
+};
+function pitch(){
+ const d={creator:document.getElementById('p_creator').value,you:document.getElementById('p_you').value,brand:document.getElementById('p_brand').value,product:document.getElementById('p_product').value,offer:document.getElementById('p_offer').value,deliver:document.getElementById('p_deliver').value,deadline:document.getElementById('p_deadline').value};
+ let t=PITCH[document.getElementById('p_lang').value]||PITCH.en;
+ for(const[k,v]of Object.entries(d))t=t.split('{{'+k+'}}').join(v);
+ const o=document.getElementById('pitchOut');o.textContent=t;o.style.display='block';
+}
+
+const STAGES=['Shortlisted','Pitched','Replied','Agreed','Content Live','Paid'];
+function deals(){return JSON.parse(localStorage.getItem('cb_deals')||'[]')}
+function saveDeals(d){localStorage.setItem('cb_deals',JSON.stringify(d));renderBoard()}
+function addDeal(){const name=document.getElementById('d_name').value.trim();if(!name){alert('Enter creator name.');return}
+ const d=deals();d.push({name,platform:document.getElementById('d_platform').value,rate:+document.getElementById('d_rate').value||0,stage:0});saveDeals(d);document.getElementById('d_name').value=''}
+function moveDeal(i,dir){const d=deals();d[i].stage=Math.max(0,Math.min(STAGES.length-1,d[i].stage+dir));saveDeals(d)}
+function delDeal(i){const d=deals();d.splice(i,1);saveDeals(d)}
+function renderBoard(){
+ const d=deals();const board=document.getElementById('board');board.innerHTML='';
+ STAGES.forEach((s,si)=>{const col=document.createElement('div');col.className='col';
+  col.innerHTML='<h4>'+s+'</h4>';
+  d.forEach((deal,i)=>{if(deal.stage===si){const c=document.createElement('div');c.className='chip';
+   c.innerHTML='<b>'+deal.name+'</b><br>'+deal.platform+' · $'+deal.rate+'<br><button onclick="moveDeal('+i+',-1)">← back</button> · <button onclick="moveDeal('+i+',1)">next →</button> · <button onclick="delDeal('+i+')">remove</button>';
+   col.appendChild(c)}});
+  board.appendChild(col)});
+}
+function exportDeals(){const d=deals();let txt='CREATOR PIPELINE REPORT\nTotal creators: '+d.length+' · Total committed: $'+fmt(d.reduce((s,x)=>s+x.rate,0))+'\n\n';
+ STAGES.forEach((s,si)=>{const inStage=d.filter(x=>x.stage===si);txt+=s.toUpperCase()+' ('+inStage.length+')\n'+(inStage.map(x=>'• '+x.name+' — '+x.platform+' — $'+x.rate).join('\n')||'• none')+'\n\n'});
+ const o=document.getElementById('pipeOut');o.textContent=txt;o.style.display='block'}
+
+function roi(){
+ const budget=+document.getElementById('r_budget').value||0;
+ const views=+document.getElementById('r_views').value||0;
+ const ctr=(+document.getElementById('r_ctr').value||0)/100;
+ const conv=(+document.getElementById('r_conv').value||0)/100;
+ const price=+document.getElementById('r_price').value||0;
+ const clicks=views*ctr, sales=clicks*conv, revenue=sales*price, profit=revenue-budget;
+ const cpv=views?budget/views*1000:0, breakEven=price?budget/price:0;
+ document.getElementById('roiKpis').innerHTML=kpi('$'+cpv.toFixed(2),'cost / 1k views')+kpi(fmt(clicks),'expected clicks')+kpi(fmt(sales),'expected sales')+kpi('$'+fmt(revenue),'expected revenue')+kpi((profit>=0?'+':'−')+'$'+fmt(Math.abs(profit)),'net result');
+ let v=profit>budget?'Strong numbers — test with 2-3 creators first, then scale the winners.':profit>0?'Positive but thin — negotiate rates or improve the landing page before scaling.':'These numbers lose money — lower rates, pick higher-engagement creators, or raise the product price.';
+ const o=document.getElementById('roiOut');o.textContent='VERDICT: '+v+'\nBreak-even needs '+fmt(breakEven)+' sales. Estimates only — measure real clicks with a tracked link per creator.';
+ o.style.display='block';
+}
+renderBoard();
+</script>
+</body>
+</html>
