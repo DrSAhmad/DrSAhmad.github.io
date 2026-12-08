@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeadHunter Pro — Client Hunting & Growth Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#07131f;color:#e8f0f8}
+header{background:linear-gradient(135deg,#0d5c46,#07131f 60%,#1a2a4a);padding:28px 18px;text-align:center;border-bottom:3px solid #b98a1e}
+h1{margin:0;font-size:32px}h1 span{color:#ffd700}.sub{opacity:.85;margin-top:6px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px}
+nav button{background:#10263d;color:#fff;border:1px solid #b98a1e;padding:10px 14px;border-radius:999px;cursor:pointer}
+nav button.on{background:#b98a1e;color:#07131f;font-weight:700}
+main{max-width:1000px;margin:auto;padding:10px 16px 40px}
+.card{background:#0e2136;border:1px solid #23405e;border-radius:16px;padding:20px;margin:14px 0}
+label{display:block;margin:12px 0 5px;font-weight:600}input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #35597c;background:#07131f;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.btn{background:#b98a1e;color:#07131f;font-weight:800;border:0;padding:13px 20px;border-radius:12px;cursor:pointer;margin-top:16px}
+.btn2{background:#0d5c46;color:#fff}
+.out{background:#07131f;border:1px dashed #b98a1e;border-radius:12px;padding:16px;margin-top:16px;white-space:pre-wrap;line-height:1.55}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border-bottom:1px solid #23405e;padding:8px;text-align:left;font-size:14px}
+.badge{background:#0d5c46;padding:2px 8px;border-radius:999px;font-size:12px}.warn{background:#7a2d12}
+footer{text-align:center;opacity:.75;padding:24px;font-size:13px}.hide{display:none}
+</style></head><body>
+<header><h1>🎯 LeadHunter <span>Pro</span></h1><div class="sub">Find local clients · Audit before you pitch · Proposal in minutes · Follow up till they reply</div></header>
+<nav>
+<button class="on" onclick="tab(0,this)">🔎 Find Leads</button><button onclick="tab(1,this)">📊 Website Audit</button>
+<button onclick="tab(2,this)">📄 Proposal Maker</button><button onclick="tab(3,this)">✉️ Outreach in 10 Languages</button>
+<button onclick="tab(4,this)">🤝 CRM Pipeline</button></nav>
+<main>
+<section class="card tab"><h2>🔎 Find real local businesses</h2>
+<p>Live public map data (OpenStreetMap). Businesses with a phone but <b>no website</b> are your hottest leads — they need you most.</p>
+<div class="grid"><div><label>Business type</label><select id="niche">
+<option value="restaurant">Restaurants</option><option value="cafe">Cafes</option><option value="dentist">Dentists</option>
+<option value="clinic">Clinics</option><option value="school">Schools</option><option value="hotel">Hotels</option>
+<option value="pharmacy">Pharmacies</option><option value="gym">Gyms / Fitness</option><option value="salon">Beauty salons</option>
+<option value="car_repair">Car workshops</option><option value="estate_agent">Real estate agents</option><option value="bakery">Bakeries</option></select></div>
+<div><label>City</label><input id="city" value="Islamabad"></div></div>
+<button class="btn" onclick="findLeads()">Find leads</button> <button class="btn btn2" onclick="copyLeads()">Copy list</button>
+<div class="out" id="leadOut">Pick a type and city, then Find leads. Results show name, phone, website and a lead score.</div></section>
+
+<section class="card tab hide"><h2>📊 Quick website audit — pitch with proof</h2>
+<div class="grid"><div><label>Business name</label><input id="aName" value="Sunrise Dental Clinic"></div>
+<div><label>Website (leave empty if none)</label><input id="aSite" placeholder="https://example.com"></div>
+<div><label>Google rating (0–5)</label><input id="aRating" type="number" step="0.1" value="4.6"></div>
+<div><label>Number of reviews</label><input id="aReviews" type="number" value="212"></div>
+<div><label>Mobile friendly?</label><select id="aMobile"><option value="0">No / don't know</option><option value="1">Yes</option></select></div>
+<div><label>WhatsApp ordering / booking?</label><select id="aWa"><option value="0">No</option><option value="1">Yes</option></select></div></div>
+<button class="btn" onclick="audit()">Generate audit</button><button class="btn btn2" onclick="copyText('auditOut')">Copy audit</button>
+<div class="out" id="auditOut">Your audit report will appear here — send it to the owner as your first message.</div></section>
+
+<section class="card tab hide"><h2>📄 Proposal maker</h2>
+<div class="grid"><div><label>Your name / agency</label><input id="pFrom" value="Mindful Designes"></div>
+<div><label>Client business</label><input id="pClient" value="Sunrise Dental Clinic"></div>
+<div><label>Service</label><select id="pService"><option>Website + Google profile setup</option><option>SEO & local ranking</option><option>WhatsApp ordering system</option><option>Social media management</option><option>Complete digital growth package</option></select></div>
+<div><label>Price (PKR / $)</label><input id="pPrice" value="PKR 60,000"></div>
+<div><label>Delivery time</label><input id="pTime" value="14 days"></div>
+<div><label>Your contact</label><input id="pContact" value="+92 332 9239355"></div></div>
+<button class="btn" onclick="proposal()">Generate proposal</button><button class="btn btn2" onclick="copyText('propOut')">Copy proposal</button>
+<div class="out" id="propOut">Clean, client-ready proposal text will appear here.</div></section>
+
+<section class="card tab hide"><h2>✉️ Outreach sequence — 10 languages</h2>
+<div class="grid"><div><label>Language</label><select id="oLang">
+<option value="en">English</option><option value="ur">Urdu</option><option value="hi">Hindi</option><option value="ar">Arabic</option>
+<option value="fa">Persian</option><option value="it">Italian</option><option value="fr">French</option><option value="de">German</option>
+<option value="ps">Pashto</option><option value="sd">Sindhi</option></select></div>
+<div><label>Business name</label><input id="oBiz" value="Sunrise Dental Clinic"></div>
+<div><label>Your name</label><input id="oName" value="Dr. Saghir Ahmad"></div>
+<div><label>One problem you found</label><input id="oProblem" value="no website, so patients searching online cannot find you"></div></div>
+<button class="btn" onclick="outreach()">Generate 3-message sequence</button><button class="btn btn2" onclick="copyText('outOut')">Copy sequence</button>
+<div class="out" id="outOut">Day 1 intro · Day 3 audit reminder · Day 6 friendly follow-up. Send one by one, never bulk-spam.</div></section>
+
+<section class="card tab hide"><h2>🤝 CRM pipeline</h2>
+<div class="grid"><div><label>Business</label><input id="cBiz"></div>
+<div><label>Phone / email</label><input id="cContact"></div>
+<div><label>Stage</label><select id="cStage"><option>New lead</option><option>Audit sent</option><option>Replied</option><option>Meeting booked</option><option>Proposal sent</option><option>Client won</option><option>Lost</option></select></div>
+<div><label>Next follow-up date</label><input id="cDate" type="date"></div></div>
+<button class="btn" onclick="addDeal()">Add to pipeline</button><button class="btn btn2" onclick="copyPipeline()">Copy pipeline report</button>
+<div id="crmOut"></div></section>
+</main>
+<footer>© 2026 Mindful Designes · LeadHunter Pro · Licensed to Mindful Designes. All rights reserved.<br>
+Lead data is public OpenStreetMap data — always verify contact details, message politely, and respect opt-outs. No tool can guarantee clients.</footer>
+<script>
+function tab(i,b){document.querySelectorAll('.tab').forEach((s,j)=>s.classList.toggle('hide',i!==j));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+let leads=[];
+const AM={restaurant:'amenity=restaurant',cafe:'amenity=cafe',dentist:'amenity=dentist',clinic:'amenity=clinic',school:'amenity=school',hotel:'tourism=hotel',pharmacy:'amenity=pharmacy',gym:'leisure=fitness_centre',salon:'shop=beauty',car_repair:'shop=car_repair',estate_agent:'office=estate_agent',bakery:'shop=bakery'};
+async function findLeads(){
+ const out=document.getElementById('leadOut');out.textContent='Searching live map data… (can take 20–40 seconds)';
+ const city=document.getElementById('city').value.trim(),[k,v]=AM[document.getElementById('niche').value].split('=');
+ const q=`[out:json][timeout:40];area[name="${city}"]->.a;(node["${k}"="${v}"](area.a);way["${k}"="${v}"](area.a););out center 60;`;
+ try{
+  const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:q});
+  const d=await r.json();leads=[];
+  d.elements.forEach(e=>{const t=e.tags||{};if(!t.name)return;
+   const phone=t.phone||t['contact:phone']||'',site=t.website||t['contact:website']||'';
+   let score=30+(phone?30:0)+(site?5:35);
+   leads.push({name:t.name,phone,site,score});});
+  leads.sort((a,b)=>b.score-a.score);leads=leads.slice(0,40);
+  if(!leads.length){out.textContent='No results for that city/type in map data. Try a bigger city or another type.';return}
+  out.innerHTML='<table><tr><th>Business</th><th>Phone</th><th>Website</th><th>Score</th></tr>'+
+   leads.map(l=>`<tr><td>${l.name}</td><td>${l.phone||'—'}</td><td>${l.site?'<a style="color:#ffd700" href="'+l.site+'" target="_blank">site</a>':'<span class="badge warn">NO WEBSITE</span>'}</td><td><span class="badge">${l.score}</span></td></tr>`).join('')+'</table><p>Score 90+ = phone found, no website: pitch them first.</p>';
+ }catch(e){out.textContent='Search timed out — map server is busy. Wait a minute and try again, or try a smaller city.'}
+}
+function copyLeads(){navigator.clipboard.writeText(leads.map(l=>`${l.name} | ${l.phone} | ${l.site||'NO WEBSITE'} | score ${l.score}`).join('\n'));alert('Lead list copied')}
+function audit(){
+ const n=aName.value,site=aSite.value.trim(),r=+aRating.value||0,rev=+aReviews.value||0;
+ let score=0,fix=[];
+ if(site)score+=30;else fix.push('No website — customers searching online find competitors instead');
+ if(r>=4.5)score+=25;else if(r>=4)score+=15;else fix.push('Rating below 4.5 — needs a review-request system');
+ if(rev>=100)score+=20;else if(rev>=30)score+=10;else fix.push('Few reviews — happy customers are not being asked');
+ if(aMobile.value=='1')score+=15;else fix.push('Not mobile friendly — most customers search on phones');
+ if(aWa.value=='1')score+=10;else fix.push('No WhatsApp ordering/booking — losing ready-to-buy customers');
+ auditOut.textContent=`DIGITAL AUDIT — ${n}\nScore: ${score}/100\nRating: ${r}★ (${rev} reviews) · Website: ${site||'NONE'}\n\nWhat is costing you customers:\n${fix.length?fix.map(f=>'• '+f).join('\n'):'• Nothing major — you are ahead of most competitors'}\n\nWhat I would fix first (14 days):\n1. ${fix[0]||'Keep reviews growing weekly'}\n2. Google profile with photos, services and WhatsApp button\n3. Simple website that turns searches into calls\n\nWant me to walk you through it in 10 minutes? — Mindful Designes`;
+}
+function proposal(){
+ propOut.textContent=`PROPOSAL — ${pService.value}\nPrepared for: ${pClient.value}\nPrepared by: ${pFrom.value}\n\nTHE PROBLEM\nYour customers search online first. Right now, competitors are easier to find, easier to trust and easier to contact.\n\nWHAT YOU GET\n• Complete ${pService.value.toLowerCase()}, done for you\n• Google profile optimised with photos and services\n• WhatsApp contact button so enquiries come straight to you\n• 30 days of support after launch\n\nINVESTMENT: ${pPrice.value} (one time, no hidden charges)\nDELIVERY: ${pTime.value}\nPAYMENT: 50% to start, 50% on delivery\n\nNEXT STEP\nReply "yes" and we start this week. Questions: ${pContact.value}\n\n— ${pFrom.value}`;
+}
+const T={
+en:["Assalamu alaikum, I am {name} from Mindful Designes. I looked at {biz} online and noticed: {problem}. I made a free one-page audit showing 3 quick fixes. Shall I send it?","Just checking — did my audit for {biz} reach you? The first fix alone can bring more calls this month.","Last message from me: if growing {biz} online is a goal this quarter, I can show the full plan in a 10-minute call. If not, no problem at all."],
+ur:["السلام علیکم، میں {name} ہوں، مائنڈفل ڈیزائنز سے۔ میں نے {biz} کو آن لائن دیکھا تو یہ مسئلہ نظر آیا: {problem}۔ میں نے مفت ایک صفحے کی رپورٹ بنائی ہے جس میں 3 آسان حل ہیں۔ بھیج دوں؟","بس یہ پوچھنا تھا کہ {biz} کی رپورٹ آپ تک پہنچی؟ پہلا حل ہی اسی مہینے زیادہ کالز لا سکتا ہے۔","آخری پیغام: اگر اس سہ ماہی میں {biz} کو آن لائن بڑھانا مقصد ہے تو 10 منٹ کی کال میں پورا پلان دکھا سکتا ہوں۔ ورنہ کوئی بات نہیں۔"],
+hi:["नमस्ते, मैं {name} हूँ, Mindful Designes से। मैंने {biz} को ऑनलाइन देखा और यह समस्या मिली: {problem}। मैंने एक मुफ़्त एक-पेज ऑडिट बनाई है जिसमें 3 आसान सुधार हैं। भेज दूँ?","बस पूछना था — {biz} की ऑडिट आपको मिली? पहला सुधार ही इस महीने ज़्यादा कॉल ला सकता है।","आख़िरी संदेश: अगर इस तिमाही {biz} को ऑनलाइन बढ़ाना है, तो 10 मिनट की कॉल में पूरा प्लान दिखा सकता हूँ। नहीं तो कोई बात नहीं।"],
+ar:["السلام عليكم، أنا {name} من Mindful Designes. اطّلعت على {biz} عبر الإنترنت ولاحظت: {problem}. أعددت تقريرًا مجانيًا من صفحة واحدة فيه 3 حلول سريعة. هل أرسله؟","أردت التأكد فقط — هل وصلك تقرير {biz}؟ الحل الأول وحده قد يجلب مكالمات أكثر هذا الشهر.","رسالتي الأخيرة: إذا كان نمو {biz} عبر الإنترنت هدفًا هذا الربع، أستطيع عرض الخطة كاملة في مكالمة 10 دقائق. وإن لم يكن، فلا مشكلة."],
+fa:["سلام، من {name} هستم از Mindful Designes. {biz} را آنلاین بررسی کردم و این مشکل را دیدم: {problem}. یک گزارش رایگان یک‌صفحه‌ای با 3 راه‌حل سریع آماده کرده‌ام. بفرستم؟","فقط می‌خواستم مطمئن شوم — گزارش {biz} به دستتان رسید؟ راه‌حل اول به‌تنهایی می‌تواند این ماه تماس‌های بیشتری بیاورد.","آخرین پیام من: اگر رشد آنلاین {biz} در این فصل هدف است، در یک تماس 10 دقیقه‌ای برنامه کامل را نشان می‌دهم. اگر نه، مشکلی نیست."],
+it:["Buongiorno, sono {name} di Mindful Designes. Ho guardato {biz} online e ho notato: {problem}. Ho preparato un audit gratuito di una pagina con 3 soluzioni rapide. Posso inviarlo?","Volevo solo verificare: l'audit di {biz} le è arrivato? La prima soluzione da sola può portare più chiamate questo mese.","Ultimo messaggio: se far crescere {biz} online è un obiettivo di questo trimestre, posso mostrarle il piano completo in una chiamata di 10 minuti. Altrimenti, nessun problema."],
+fr:["Bonjour, je suis {name} de Mindful Designes. J'ai regardé {biz} en ligne et j'ai remarqué : {problem}. J'ai préparé un audit gratuit d'une page avec 3 solutions rapides. Puis-je l'envoyer ?","Je voulais simplement vérifier : l'audit de {biz} vous est-il parvenu ? La première solution seule peut apporter plus d'appels ce mois-ci.","Dernier message : si développer {biz} en ligne est un objectif ce trimestre, je peux vous montrer le plan complet en un appel de 10 minutes. Sinon, aucun souci."],
+de:["Guten Tag, ich bin {name} von Mindful Designes. Ich habe mir {biz} online angesehen und bemerkt: {problem}. Ich habe ein kostenloses einseitiges Audit mit 3 schnellen Lösungen erstellt. Darf ich es senden?","Ich wollte nur nachfragen: Ist das Audit für {biz} bei Ihnen angekommen? Die erste Lösung allein kann diesen Monat mehr Anrufe bringen.","Letzte Nachricht: Wenn {biz} online zu wachsen dieses Quartal ein Ziel ist, zeige ich Ihnen den kompletten Plan in einem 10-Minuten-Gespräch. Wenn nicht, kein Problem."],
+ps:["السلام علیکم، زه {name} یم له Mindful Designes څخه. ما {biz} آنلاین وکوت او دا ستونزه مې ولیده: {problem}. ما وړیا یو مخ راپور جوړ کړی چې 3 چټک حلونه لري. درولېږم؟","یوازې پوښتنه کوم — د {biz} راپور درورسېد؟ لومړی حل یوازې دا میاشت ډېر زنګونه راوړلی شي.","وروستی پیغام: که په دې ربع کې د {biz} آنلاین وده موخه وي، په 10 دقیقو زنګ کې بشپړ پلان ښودلی شم. که نه، هېڅ ستونزه نشته."],
+sd:["السلام عليڪم، مان {name} آهيان، Mindful Designes مان. مون {biz} کي آن لائن ڏٺو ۽ هي مسئلو نظر آيو: {problem}. مون مفت هڪ صفحي جي رپورٽ ٺاهي آهي جنهن ۾ 3 آسان حل آهن. موڪليان؟","رڳو پڇڻو هو — {biz} جي رپورٽ اوهان تائين پهتي؟ پهريون حل ئي هن مهيني وڌيڪ ڪالون آڻي سگهي ٿو.","آخري پيغام: جيڪڏهن هن ٽه ماهي ۾ {biz} کي آن لائن وڌائڻ مقصد آهي ته 10 منٽن جي ڪال ۾ پورو پلان ڏيکاري سگهان ٿو. نه ته ڪا ڳالهه ناهي."]};
+function outreach(){const t=T[oLang.value],f=s=>s.replaceAll('{name}',oName.value).replaceAll('{biz}',oBiz.value).replaceAll('{problem}',oProblem.value);
+ outOut.textContent=`DAY 1 — INTRO\n${f(t[0])}\n\nDAY 3 — AUDIT REMINDER\n${f(t[1])}\n\nDAY 6 — FRIENDLY FOLLOW-UP\n${f(t[2])}`}
+let deals=JSON.parse(localStorage.getItem('lh_deals')||'[]');
+function renderCRM(){crmOut.innerHTML=deals.length?'<table><tr><th>Business</th><th>Contact</th><th>Stage</th><th>Follow-up</th><th></th></tr>'+deals.map((d,i)=>`<tr><td>${d.biz}</td><td>${d.contact}</td><td>${d.stage}</td><td>${d.date||'—'}</td><td><button onclick="delDeal(${i})">✕</button></td></tr>`).join('')+'</table>':'<div class="out">No leads yet — add your first above.</div>'}
+function addDeal(){if(!cBiz.value)return alert('Business name needed');deals.push({biz:cBiz.value,contact:cContact.value,stage:cStage.value,date:cDate.value});localStorage.setItem('lh_deals',JSON.stringify(deals));renderCRM()}
+function delDeal(i){deals.splice(i,1);localStorage.setItem('lh_deals',JSON.stringify(deals));renderCRM()}
+function copyPipeline(){navigator.clipboard.writeText('PIPELINE\n'+deals.map(d=>`${d.biz} | ${d.contact} | ${d.stage} | follow-up ${d.date}`).join('\n'));alert('Pipeline copied')}
+function copyText(id){navigator.clipboard.writeText(document.getElementById(id).textContent);alert('Copied')}
+renderCRM();
+</script></body></html>
