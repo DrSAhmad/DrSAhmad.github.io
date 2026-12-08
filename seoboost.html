@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEOBoost Pro — Legit Website SEO Studio</title>
+<meta name="description" content="Audit, keyword plan, titles, schema, sitemap and a 30-day ranking plan for your website. White-hat SEO only.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:#07131f;color:#eaf2f8}
+header{background:linear-gradient(135deg,#0d5c46,#07131f 60%);padding:28px 18px;text-align:center}
+h1{margin:0;font-size:30px;color:#f4c95d}header p{color:#cfe3d8;margin:6px 0 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px}
+nav button{background:#10283d;color:#eaf2f8;border:1px solid #1f4a63;padding:10px 14px;border-radius:999px;cursor:pointer}
+nav button.on{background:#0d5c46;border-color:#f4c95d}
+main{max-width:920px;margin:auto;padding:0 16px 40px}
+section{display:none;background:#0b1e30;border:1px solid #173a52;border-radius:16px;padding:20px}
+section.on{display:block}h2{color:#f4c95d;margin-top:0}
+label{display:block;margin:12px 0 4px;color:#bcd3e4;font-size:14px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #24506e;background:#07131f;color:#fff}
+button.act{background:#f4c95d;color:#07131f;border:0;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:14px}
+button.ghost{background:transparent;color:#f4c95d;border:1px solid #f4c95d;padding:10px 14px;border-radius:10px;cursor:pointer;margin-top:14px;margin-left:8px}
+.out{white-space:pre-wrap;background:#07131f;border:1px solid #173a52;border-radius:12px;padding:16px;margin-top:16px;line-height:1.55}
+.score{font-size:44px;font-weight:800;color:#f4c95d}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #12314a}
+.chk input{width:auto;margin-top:4px}
+footer{text-align:center;color:#8fb0c4;padding:24px;font-size:13px}
+small{color:#8fb0c4}
+</style></head><body>
+<header><h1>SEOBoost Pro</h1><p>Legit Website SEO Studio — audit, keywords, titles, schema, sitemap, 30-day plan</p></header>
+<nav>
+<button class="on" onclick="tab(0,this)">🔍 SEO Audit</button>
+<button onclick="tab(1,this)">🔑 Keyword Plan</button>
+<button onclick="tab(2,this)">✍️ Title & Meta</button>
+<button onclick="tab(3,this)">🧩 Schema</button>
+<button onclick="tab(4,this)">🗺️ Sitemap</button>
+<button onclick="tab(5,this)">📅 30-Day Plan</button>
+</nav>
+<main>
+<section class="on"><h2>Website SEO Audit</h2>
+<p><small>Tick what your site already has. Honest score, fix list in priority order.</small></p>
+<div id="checks"></div>
+<button class="act" onclick="audit()">Get My Score</button>
+<div class="out" id="auditOut">Your score and fix list will appear here.</div></section>
+
+<section><h2>Keyword Plan</h2>
+<label>Your business / topic</label><input id="kwTopic" placeholder="e.g. maths tutor in Islamabad">
+<label>Your city / country (optional)</label><input id="kwCity" placeholder="e.g. Islamabad, Pakistan">
+<label>Language</label><select id="kwLang"><option>English</option><option>Urdu</option><option>Hindi</option><option>Arabic</option></select>
+<button class="act" onclick="keywords()">Build Keyword Plan</button>
+<button class="ghost" onclick="copyOut('kwOut')">Copy</button>
+<div class="out" id="kwOut">Money keywords, long-tail questions and one page per keyword will appear here.</div></section>
+
+<section><h2>Title & Meta Generator</h2>
+<label>Page topic</label><input id="tmTopic" placeholder="e.g. Free jobs in Pakistan">
+<label>Main keyword</label><input id="tmKw" placeholder="e.g. free jobs Pakistan">
+<label>Benefit / promise</label><input id="tmBen" placeholder="e.g. no fees, apply in minutes">
+<button class="act" onclick="titlemeta()">Generate</button>
+<button class="ghost" onclick="copyOut('tmOut')">Copy</button>
+<div class="out" id="tmOut">5 title options (under 60 characters) and meta descriptions (under 155) will appear here.</div></section>
+
+<section><h2>Schema Generator (JSON-LD)</h2>
+<label>Type</label><select id="scType"><option>LocalBusiness</option><option>Organization</option><option>WebSite</option><option>FAQPage</option><option>Product</option></select>
+<label>Name</label><input id="scName" placeholder="e.g. Albadar Associates">
+<label>Website URL</label><input id="scUrl" placeholder="https://example.com">
+<label>Phone (optional)</label><input id="scPhone" placeholder="+92 3xx xxxxxxx">
+<label>City (optional)</label><input id="scCity" placeholder="Islamabad">
+<button class="act" onclick="schema()">Generate Schema</button>
+<button class="ghost" onclick="copyOut('scOut')">Copy</button>
+<div class="out" id="scOut">Paste-ready JSON-LD will appear here. Add it inside your page &lt;head&gt;.</div></section>
+
+<section><h2>Sitemap Generator</h2>
+<label>Your page URLs (one per line)</label>
+<textarea id="smUrls" rows="8" placeholder="https://example.com/&#10;https://example.com/about.html&#10;https://example.com/services.html"></textarea>
+<button class="act" onclick="sitemap()">Generate sitemap.xml</button>
+<button class="ghost" onclick="copyOut('smOut')">Copy</button>
+<div class="out" id="smOut">Upload the result as sitemap.xml in your site root, then submit it in Google Search Console → Sitemaps.</div></section>
+
+<section><h2>30-Day Ranking Plan</h2>
+<label>Website URL</label><input id="plUrl" placeholder="https://example.com">
+<label>Main keyword you want to rank for</label><input id="plKw" placeholder="e.g. free jobs Pakistan">
+<button class="act" onclick="plan()">Build My 30-Day Plan</button>
+<button class="ghost" onclick="copyOut('plOut')">Copy</button>
+<div class="out" id="plOut">Week-by-week white-hat plan: indexing, content, internal links, backlinks, tracking.</div></section>
+</main>
+<footer>© 2026 Mindful Designes · SEOBoost Pro · Licensed to Mindful Designes. All rights reserved.<br>
+White-hat SEO only. No tool can guarantee a #1 ranking — Google decides. This studio gives you the correct work, in the correct order.</footer>
+<script>
+function tab(i,b){document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',i===j));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function copyOut(id){navigator.clipboard.writeText(document.getElementById(id).innerText);alert('Copied')}
+const ITEMS=[
+["Google Search Console verified for the site",12,"Verify in Search Console (URL-prefix property) — without it you are blind."],
+["sitemap.xml exists and submitted in Search Console",10,"Generate it in the Sitemap tab, upload to site root, submit in Search Console → Sitemaps."],
+["robots.txt allows crawling and links the sitemap",6,"Add robots.txt: User-agent: * / Allow: / / Sitemap: your-url/sitemap.xml"],
+["Every important page has a unique title under 60 chars with keyword first",10,"Use the Title & Meta tab. One keyword per page, keyword near the start."],
+["Meta descriptions under 155 chars with a benefit",6,"Write them like an ad: benefit + keyword + call to action."],
+["One H1 per page, H2/H3 in order",6,"Structure like a book: one chapter title, then sections."],
+["800+ words of useful content on money pages",10,"Answer the searcher's full question. Thin pages do not rank."],
+["Internal links from homepage to key pages",8,"Link every money page from the homepage and from related articles."],
+["Schema (JSON-LD) on homepage / business pages",6,"Generate it in the Schema tab and paste into <head>."],
+["Fast loading: images compressed, no heavy sliders",6,"Compress images under 200 KB, lazy-load below-fold images."],
+["Mobile friendly, readable text, tap targets big",6,"Test on your own phone first — most searches are mobile."],
+["HTTPS with valid certificate",4,"Free via your host or Cloudflare. Google prefers secure sites."],
+["Fresh content added weekly (blog/article/page)",6,"One useful post a week beats ten copied posts."],
+["Real backlinks: profiles, directories, partners, guest posts",4,"Never buy links. Earn them: Product Hunt, Pinterest, LinkedIn, local directories."]];
+document.getElementById('checks').innerHTML=ITEMS.map((it,i)=>`<div class="chk"><input type="checkbox" id="c${i}"><label for="c${i}" style="margin:0">${it[0]} <small>(${it[1]} pts)</small></label></div>`).join('');
+function audit(){let s=0,fix=[];ITEMS.forEach((it,i)=>{if(document.getElementById('c'+i).checked)s+=it[1];else fix.push(it)});fix.sort((a,b)=>b[1]-a[1]);
+let verdict=s>=85?"Strong. Now it is content + backlinks + time.":s>=60?"Good base. Fix the top items below and rankings should move.":s>=35?"Weak. Google cannot rank what it cannot read — fix indexing items first.":"Critical. Start from the top of the fix list, one per day.";
+document.getElementById('auditOut').innerHTML=`<span class="score">${s}/100</span>\n${verdict}\n\nFIX IN THIS ORDER:\n`+(fix.length?fix.map((f,i)=>`${i+1}. ${f[2]} (+${f[1]} pts)`).join('\n'):'Nothing missing. Publish weekly and earn backlinks.')}
+function keywords(){const t=document.getElementById('kwTopic').value.trim()||'your topic',c=document.getElementById('kwCity').value.trim(),l=document.getElementById('kwLang').value;
+const place=c?` in ${c}`:'';
+document.getElementById('kwOut').innerText=`KEYWORD PLAN — ${t}${place} (${l})
+
+MONEY KEYWORDS (one page each, these bring customers):
+1. ${t}${place}
+2. best ${t}${place}
+3. ${t} near me
+4. affordable ${t}${place}
+5. ${t} online
+
+LONG-TAIL QUESTIONS (one blog post each, easier to rank):
+1. How to choose ${t}${place}?
+2. How much does ${t} cost${place}?
+3. ${t} — complete guide for beginners
+4. Common mistakes people make with ${t}
+5. ${t} vs alternatives: which is better?
+
+RULES:
+• One page = one main keyword. Never two pages chasing the same keyword.
+• Keyword in title, first 100 words, one H2, and the URL.
+• Check real demand free: type the keyword in Google, read autocomplete + "People also ask".
+• Low competition first: long-tail questions rank in weeks, money keywords take months.`}
+function titlemeta(){const t=document.getElementById('tmTopic').value.trim()||'Your Topic',k=document.getElementById('tmKw').value.trim()||t,b=document.getElementById('tmBen').value.trim()||'fast and free';
+const titles=[`${k} — ${b} | ${t}`,`${t}: ${b}, Step by Step`,`Best ${k} (${new Date().getFullYear()}) — ${b}`,`${k} Guide: Everything You Need to Know`,`${t} — ${b}. Start Today`];
+document.getElementById('tmOut').innerText='TITLES (pick one, keep under 60 characters):\n'+titles.map((x,i)=>`${i+1}. ${x}  [${x.length} chars]`).join('\n')+
+`\n\nMETA DESCRIPTIONS (under 155 characters):\n1. ${t} — ${b}. Learn how it works, what it costs and how to start today. [${(t+' — '+b+'. Learn how it works, what it costs and how to start today.').length} chars]\n2. Looking for ${k}? ${b.charAt(0).toUpperCase()+b.slice(1)}, explained simply with real examples. Click to start.\n\nPaste into <head>:\n<title>${titles[0]}</title>\n<meta name="description" content="${t} — ${b}. Learn how it works and how to start today.">`}
+function schema(){const ty=document.getElementById('scType').value,n=document.getElementById('scName').value.trim()||'Your Business',u=document.getElementById('scUrl').value.trim()||'https://example.com',p=document.getElementById('scPhone').value.trim(),c=document.getElementById('scCity').value.trim();
+let o={"@context":"https://schema.org","@type":ty,"name":n,"url":u};
+if(p)o.telephone=p; if(c)o.address={"@type":"PostalAddress","addressLocality":c,"addressCountry":"PK"};
+if(ty==='FAQPage')o={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Your first question?","acceptedAnswer":{"@type":"Answer","text":"Your answer in 2-3 sentences."}}]};
+if(ty==='Product')o={"@context":"https://schema.org","@type":"Product","name":n,"url":u,"offers":{"@type":"Offer","priceCurrency":"USD","price":"39","availability":"https://schema.org/InStock"}};
+document.getElementById('scOut').innerText='Paste inside your page <head>:\n\n<script type="application/ld+json">\n'+JSON.stringify(o,null,2)+'\n<\/script>\n\nThen test it free: search "Google Rich Results Test", paste your URL.'}
+function sitemap(){const urls=document.getElementById('smUrls').value.split('\n').map(x=>x.trim()).filter(Boolean);
+if(!urls.length){document.getElementById('smOut').innerText='Paste at least one URL first.';return}
+const today=new Date().toISOString().slice(0,10);
+document.getElementById('smOut').innerText='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>`  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')+'\n</urlset>\n\nUpload as sitemap.xml in site root → Search Console → Sitemaps → submit "sitemap.xml".'}
+function plan(){const u=document.getElementById('plUrl').value.trim()||'your website',k=document.getElementById('plKw').value.trim()||'your keyword';
+document.getElementById('plOut').innerText=`30-DAY RANKING PLAN — ${u}
+Target keyword: "${k}"
+
+WEEK 1 — INDEXING (Google must find you)
+Day 1: Verify Search Console. Day 2: Submit sitemap.xml. Day 3: URL Inspection → Request Indexing for homepage + money pages. Day 4-7: Fix titles/meta on top 5 pages (Title tab).
+
+WEEK 2 — CONTENT (Google must trust you)
+Publish 3 long-tail posts answering real questions about "${k}". Each 800+ words, keyword in title + first paragraph, internal link to your money page.
+
+WEEK 3 — AUTHORITY (others must vouch for you)
+Complete profiles with your link: Pinterest, LinkedIn, Product Hunt, local directories, Google Business Profile if local. One guest post or partner mention. Share each post on WhatsApp Status / Facebook / X.
+
+WEEK 4 — MEASURE & IMPROVE
+Search Console → Performance: which queries show impressions? Improve those pages first (better title, more content). Request indexing again after changes.
+
+HONEST TIMELINE: indexing days, first impressions 2-4 weeks, page 1 for easy keywords 2-6 months. Anyone promising #1 in 7 days is selling fake traffic — that gets sites penalised.`}
+</script></body></html>
