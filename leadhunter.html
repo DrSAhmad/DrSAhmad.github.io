@@ -85,18 +85,21 @@ async function findLeads(){
  const out=document.getElementById('leadOut');out.textContent='Searching live map data…';
  const city=document.getElementById('city').value.trim();
  const sel=document.getElementById('niche');const label=sel.options[sel.selectedIndex].text.replace(/s$/,'');
- const url='https://nominatim.openstreetmap.org/search?format=json&limit=40&extratags=1&q='+encodeURIComponent(label+' in '+city);
+ const SYN={Dentist:'dental clinic',Clinic:'medical clinic',Gym:'fitness gym','Beauty salon':'beauty salon','Car workshop':'car repair workshop','Real estate agent':'estate agent',Pharmacy:'pharmacy',Bakery:'bakery',Hotel:'hotel',School:'school',Restaurant:'restaurant',Cafe:'cafe'};
+ const syn=SYN[label]||label;leads=[];
+ const add=(name,phone,site)=>{if(!name)return;let score=30+(phone?30:0)+(site?5:35);leads.push({name,phone:phone||'',site:site||'',score})};
  try{
-  const r=await fetch(url);const d=await r.json();leads=[];
-  d.forEach(e=>{const t=e.extratags||{};const name=e.name||(e.display_name||'').split(',')[0];if(!name)return;
-   const phone=t.phone||t['contact:phone']||'',site=t.website||t['contact:website']||'';
-   let score=30+(phone?30:0)+(site?5:35);
-   leads.push({name,phone,site,score});});
+  for(const q of [label+' in '+city, syn+' '+city]){
+   try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=40&extratags=1&q='+encodeURIComponent(q));
+   const d=await r.json();d.forEach(e=>{const t=e.extratags||{};add(e.name||(e.display_name||'').split(',')[0],t.phone||t['contact:phone'],t.website||t['contact:website'])})}catch(e){}
+  }
+  try{const r=await fetch('https://photon.komoot.io/api/?limit=30&q='+encodeURIComponent(syn+' '+city));
+   const d=await r.json();(d.features||[]).forEach(f=>{const t=f.properties||{};if((t.city||'').toLowerCase().includes(city.toLowerCase())||(t.state||'').toLowerCase().includes(city.toLowerCase())||true)add(t.name,t.phone,t.website)})}catch(e){}
   leads=[...new Map(leads.map(l=>[l.name.toLowerCase(),l])).values()];
-  leads.sort((a,b)=>b.score-a.score);
-  if(!leads.length){out.textContent='No results for that city/type in map data. Try a bigger city or another type.';return}
-  out.innerHTML='<table><tr><th>Business</th><th>Phone</th><th>Website</th><th>Score</th></tr>'+
-   leads.map(l=>`<tr><td>${l.name}</td><td>${l.phone||'—'}</td><td>${l.site?'<a style="color:#ffd700" href="'+l.site+'" target="_blank">site</a>':'<span class="badge warn">NO WEBSITE</span>'}</td><td><span class="badge">${l.score}</span></td></tr>`).join('')+'</table><p>Score 90+ = phone found, no website: pitch them first.</p>';
+  leads.sort((a,b)=>b.score-a.score);leads=leads.slice(0,40);
+  if(!leads.length){out.textContent='No results for that city/type in map data. Try Restaurants or Schools, or a bigger city.';return}
+  out.innerHTML='<p><b>'+leads.length+' leads found</b> — score 90+ pitch first.</p><table><tr><th>Business</th><th>Phone</th><th>Website</th><th>Score</th></tr>'+
+   leads.map(l=>`<tr><td>${l.name}</td><td>${l.phone||'—'}</td><td>${l.site?'<a style="color:#ffd700" href="'+l.site+'" target="_blank">site</a>':'<span class="badge warn">NO WEBSITE</span>'}</td><td><span class="badge">${l.score}</span></td></tr>`).join('')+'</table>';
  }catch(e){out.textContent='Search failed — check internet and try again.'}
 }
 function copyLeads(){navigator.clipboard.writeText(leads.map(l=>`${l.name} | ${l.phone} | ${l.site||'NO WEBSITE'} | score ${l.score}`).join('\n'));alert('Lead list copied')}
