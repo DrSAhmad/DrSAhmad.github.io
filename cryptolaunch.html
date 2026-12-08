@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CryptoLaunch Pro — Result-Oriented Token Marketing Studio</title>
+<meta name="description" content="Plan, budget and track a token/ICO marketing campaign with measurable targets: campaign planner, ROI calculator, listing tracker, content calendar and lead capture. By Mindful Designes.">
+<style>
+:root{--bg:#07140f;--card:#0d241b;--card2:#10301f;--gold:#e8b93e;--green:#1db954;--txt:#eef5f0;--mut:#9db8a8;--line:#1e4530;--red:#ff6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+header{background:linear-gradient(135deg,#0d5c46,#07140f 70%);padding:34px 18px 26px;text-align:center;border-bottom:2px solid var(--gold)}
+header h1{font-size:clamp(26px,5vw,42px);letter-spacing:.5px}
+header h1 span{color:var(--gold)}
+header p{color:var(--mut);max-width:760px;margin:10px auto 0}
+.badge{display:inline-block;background:var(--gold);color:#231a00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:13px;margin-bottom:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px;background:#0a1d15;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px}
+nav button.on{background:var(--gold);color:#231a00;font-weight:700;border-color:var(--gold)}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+.card h2{font-size:21px;margin-bottom:6px}.card h3{font-size:16px;margin:14px 0 6px;color:var(--gold)}
+.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;background:#081a12;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.btn{background:var(--gold);color:#231a00;border:none;border-radius:12px;padding:12px 22px;font-weight:800;cursor:pointer;font-size:15px;margin-top:16px}
+.btn2{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:12px;padding:11px 20px;font-weight:700;cursor:pointer;font-size:15px;margin-top:16px;margin-left:8px}
+.out{background:#081a12;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px;white-space:pre-wrap;font-size:14.5px;display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.kpi b{display:block;font-size:24px;color:var(--gold)}
+.kpi span{font-size:12.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--gold)}
+.pkg{border:2px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.pkg.hot{border-color:var(--gold)}
+.pkg h3{margin-top:0}
+.price{font-size:32px;font-weight:800;color:var(--gold)}
+.pkg ul{margin:12px 0 0 18px;color:var(--mut);font-size:14px}
+.pkg li{margin:5px 0}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.check input{width:auto;margin-top:4px}
+.progress{height:14px;background:#081a12;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin-top:10px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));width:0%;transition:width .4s}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.warn{border-left:4px solid var(--red);padding:10px 14px;background:#1d100f;border-radius:8px;font-size:14px;margin-top:14px}
+footer{text-align:center;color:var(--mut);padding:26px 16px;border-top:1px solid var(--line);font-size:13.5px}
+@media(max-width:560px){.btn2{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+<div class="badge">RESULT-ORIENTED · MEASURED WEEKLY</div>
+<h1>CryptoLaunch <span>Pro</span></h1>
+<p>The token marketing studio that starts from your target, not from a package. Plan the campaign, price the result, track every listing and post — with numbers you can check every week.</p>
+</header>
+<nav>
+<button class="on" onclick="tab(this,'planner')">🎯 Campaign Planner</button>
+<button onclick="tab(this,'roi')">🧮 ROI Calculator</button>
+<button onclick="tab(this,'packages')">📦 Packages</button>
+<button onclick="tab(this,'tracker')">✅ Listing Tracker</button>
+<button onclick="tab(this,'calendar')">🗓️ Content Calendar</button>
+<button onclick="tab(this,'start')">🚀 Start Campaign</button>
+</nav>
+<main>
+
+<section id="planner" class="on">
+<div class="card">
+<h2>🎯 Campaign Planner</h2>
+<p class="sub">Tell us the target. The planner works backwards to the audience, budget and weekly actions needed — so every rupee and dollar has a job.</p>
+<div class="grid">
+<div><label>Project / token name</label><input id="p_name" placeholder="e.g. GreenCoin"></div>
+<div><label>Fundraising target (USD)</label><input id="p_target" type="number" value="100000"></div>
+<div><label>Average investment per buyer (USD)</label><input id="p_avg" type="number" value="250"></div>
+<div><label>Campaign length (weeks)</label><input id="p_weeks" type="number" value="8"></div>
+<div><label>Marketing budget (USD)</label><input id="p_budget" type="number" value="5000"></div>
+<div><label>Main audience language</label><select id="p_lang"><option>English</option><option>Urdu</option><option>Hindi</option><option>Arabic</option><option>Persian</option><option>Italian</option><option>French</option><option>German</option><option>Pashto</option><option>Sindhi</option></select></div>
+</div>
+<button class="btn" onclick="plan()">Build My Plan</button>
+<button class="btn2" onclick="copyOut('planOut')">Copy Plan</button>
+<div class="kpis" id="planKpis"></div>
+<div class="out" id="planOut"></div>
+</div>
+</section>
+
+<section id="roi">
+<div class="card">
+<h2>🧮 ROI Calculator</h2>
+<p class="sub">Honest maths before you spend. If the numbers do not work, the calculator says so plainly.</p>
+<div class="grid">
+<div><label>Total marketing spend (USD)</label><input id="r_spend" type="number" value="5000"></div>
+<div><label>Visitors / reach expected</label><input id="r_reach" type="number" value="50000"></div>
+<div><label>Conversion rate % (visitor → buyer)</label><input id="r_conv" type="number" step="0.1" value="0.8"></div>
+<div><label>Average investment (USD)</label><input id="r_avg" type="number" value="250"></div>
+</div>
+<button class="btn" onclick="roi()">Calculate</button>
+<div class="kpis" id="roiKpis"></div>
+<div class="out" id="roiOut"></div>
+</div>
+</section>
+
+<section id="packages">
+<div class="card">
+<h2>📦 Result-Based Packages</h2>
+<p class="sub">Every package includes a weekly numbers report: reach, clicks, community growth, listings live, and cost per lead. No report, no next payment — that is the deal.</p>
+<div class="grid">
+<div class="pkg"><h3>Launch</h3><div class="price">$499<span style="font-size:15px;color:var(--mut)">/month</span></div>
+<ul><li>20 ICO/token listing portals</li><li>Social profiles + 1 post/day (2 platforms)</li><li>5 blog submissions + 5 PR submissions</li><li>Community setup (Telegram + X)</li><li>Weekly numbers report</li></ul></div>
+<div class="pkg hot"><h3>Growth ⭐</h3><div class="price">$999<span style="font-size:15px;color:var(--mut)">/month</span></div>
+<ul><li>Everything in Launch</li><li>40+ listing portals incl. premium submissions</li><li>2 posts/day (4 platforms) + Reddit &amp; Quora</li><li>10 blogs + 10 PR + guest posting</li><li>Exchange &amp; CoinMarketCap/CoinGecko listing assistance</li><li>Graphics + banners included</li><li>Weekly report + strategy call</li></ul></div>
+<div class="pkg"><h3>Dominate</h3><div class="price">$1,499<span style="font-size:15px;color:var(--mut)">/month</span></div>
+<ul><li>Everything in Growth</li><li>3 posts/day (6 platforms)</li><li>Airdrop + bounty program setup &amp; execution</li><li>Influencer outreach (YouTube, X, Telegram)</li><li>AMA sessions (text/audio/video)</li><li>20 blogs + 20 PR submissions</li><li>Priority support + dedicated manager</li></ul></div>
+</div>
+<p class="note">Third-party costs (paid listings, influencer fees, ad spend) are paid by the client at actuals, approved before spending. Marketing cannot guarantee fundraising — anyone who promises guaranteed returns is not being honest with you.</p>
+</div>
+</section>
+
+<section id="tracker">
+<div class="card">
+<h2>✅ Listing &amp; Launch Tracker</h2>
+<p class="sub">Tick each item as it goes live. Progress is saved on this device, so you can close the page and continue later.</p>
+<div class="progress"><div id="bar"></div></div>
+<p class="note" id="barTxt"></p>
+<div id="checks"></div>
+<button class="btn2" onclick="resetChecks()">Reset Tracker</button>
+</div>
+</section>
+
+<section id="calendar">
+<div class="card">
+<h2>🗓️ 30-Day Content Calendar Generator</h2>
+<p class="sub">A ready posting plan for X, Telegram, Facebook, Instagram, LinkedIn and Reddit — built around trust first, hype last.</p>
+<div class="grid">
+<div><label>Project / token name</label><input id="c_name" placeholder="e.g. GreenCoin"></div>
+<div><label>What problem does it solve? (one line)</label><input id="c_problem" placeholder="e.g. cheap remittances for overseas workers"></div>
+<div><label>Posts per day</label><select id="c_per"><option>1</option><option selected>2</option><option>3</option></select></div>
+</div>
+<button class="btn" onclick="calendar()">Generate Calendar</button>
+<button class="btn2" onclick="copyOut('calOut')">Copy Calendar</button>
+<div class="out" id="calOut"></div>
+</div>
+</section>
+
+<section id="start">
+<div class="card">
+<h2>🚀 Start Your Campaign</h2>
+<p class="sub">Send your project details and target. You will receive a written plan with weekly measurable targets before any payment.</p>
+<div class="grid">
+<div><label>Your name</label><input id="s_name"></div>
+<div><label>Email or WhatsApp</label><input id="s_contact"></div>
+<div><label>Project / token name</label><input id="s_project"></div>
+<div><label>Package</label><select id="s_pkg"><option>Launch — $499/month</option><option selected>Growth — $999/month</option><option>Dominate — $1,499/month</option><option>Not sure — advise me</option></select></div>
+<div><label>Fundraising target (USD)</label><input id="s_target" type="number"></div>
+<div><label>Website / whitepaper link</label><input id="s_link"></div>
+</div>
+<label>About your project</label><textarea id="s_about" rows="4" placeholder="What does the token do? Who is it for? What stage are you at?"></textarea>
+<button class="btn" onclick="sendLead()">Send via Email</button>
+<div class="warn"><b>Honest note:</b> Token sales are regulated differently in every country and many projects fail. This studio provides marketing services only — not financial advice, not a guarantee of fundraising or returns. Please take legal advice for your jurisdiction before selling any token.</div>
+</div>
+</section>
+
+</main>
+<footer>© 2026 Mindful Designes · CryptoLaunch Pro · Licensed to Mindful Designes. All rights reserved.<br>Marketing services only — not financial advice. No guaranteed returns.</footer>
+
+<script>
+function tab(btn,id){document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo({top:0,behavior:'smooth'})}
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function kpi(v,l){return '<div class="kpi"><b>'+v+'</b><span>'+l+'</span></div>'}
+function plan(){
+ const name=document.getElementById('p_name').value||'Your Token';
+ const target=+document.getElementById('p_target').value||0;
+ const avg=+document.getElementById('p_avg').value||1;
+ const weeks=+document.getElementById('p_weeks').value||1;
+ const budget=+document.getElementById('p_budget').value||0;
+ const lang=document.getElementById('p_lang').value;
+ const buyers=Math.ceil(target/avg);
+ const leads=Math.ceil(buyers/0.05); // 5% lead->buyer
+ const reach=Math.ceil(leads/0.02); // 2% reach->lead
+ const cpl=leads?budget/leads:0;
+ const perWeek=Math.ceil(buyers/weeks);
+ document.getElementById('planKpis').innerHTML=kpi(fmt(buyers),'buyers needed')+kpi(fmt(leads),'leads needed')+kpi(fmt(reach),'reach needed')+kpi('$'+cpl.toFixed(2),'max cost per lead')+kpi(fmt(perWeek),'buyers / week');
+ const split=[['Listing portals & directories',20],['Social media content & community',30],['PR, blogs & guest posts',20],['Influencer & AMA outreach',20],['Ads test budget',10]];
+ let txt='CAMPAIGN PLAN — '+name+'\nTarget: $'+fmt(target)+' in '+weeks+' weeks · Budget: $'+fmt(budget)+' · Audience language: '+lang+'\n\n';
+ txt+='THE MATHS (worked backwards from your target)\n• Buyers needed: '+fmt(buyers)+' at $'+fmt(avg)+' average\n• Leads needed (5% become buyers): '+fmt(leads)+'\n• Reach needed (2% become leads): '+fmt(reach)+'\n• Your budget allows max $'+cpl.toFixed(2)+' per lead — if real cost per lead is higher, raise budget or lower target.\n\n';
+ txt+='BUDGET SPLIT\n'+split.map(s=>'• '+s[0]+': '+s[1]+'% = $'+fmt(budget*s[1]/100)).join('\n')+'\n\n';
+ txt+='WEEKLY RHYTHM\n• Weeks 1–2: profiles, listings, community setup, trust content\n• Weeks 3–'+Math.max(3,weeks-2)+': daily content, PR wave, influencer outreach, AMA\n• Final 2 weeks: urgency content, reminder campaign, live Q&A\n• Every week: numbers report — reach, leads, cost per lead, buyers vs target ('+fmt(perWeek)+'/week)\n\n';
+ txt+='RESULT RULE: if cost per lead stays above $'+cpl.toFixed(2)+' for 2 straight weeks, we change channel or message before spending more.';
+ const o=document.getElementById('planOut');o.textContent=txt;o.style.display='block';
+}
+function roi(){
+ const spend=+document.getElementById('r_spend').value||0;
+ const reach=+document.getElementById('r_reach').value||0;
+ const conv=(+document.getElementById('r_conv').value||0)/100;
+ const avg=+document.getElementById('r_avg').value||0;
+ const buyers=reach*conv, revenue=buyers*avg, profit=revenue-spend;
+ const roiPct=spend?profit/spend*100:0, cpa=buyers?spend/buyers:0;
+ document.getElementById('roiKpis').innerHTML=kpi(fmt(buyers),'expected buyers')+kpi('$'+fmt(revenue),'expected raise')+kpi((profit>=0?'+':'−')+'$'+fmt(Math.abs(profit)),'net result')+kpi(roiPct.toFixed(0)+'%','ROI')+kpi('$'+cpa.toFixed(0),'cost per buyer');
+ let verdict;
+ if(profit>spend)verdict='Strong numbers — if the conversion assumption is real. Test small first, then scale what works.';
+ else if(profit>0)verdict='Positive but thin. Improve conversion (landing page, trust content, community) before increasing spend.';
+ else verdict='These numbers lose money. Do not scale. Either reach is too low, conversion too weak, or average investment too small for this spend.';
+ const o=document.getElementById('roiOut');o.textContent='VERDICT: '+verdict+'\n\nBreak-even needs '+fmt(spend/Math.max(avg,1))+' buyers, i.e. a conversion rate of '+(reach?(spend/Math.max(avg,1)/reach*100).toFixed(2):'—')+'% at this reach.\nAssumptions are estimates, not promises. Measure real conversion in week 1 and re-plan.';
+ o.style.display='block';
+}
+const ITEMS=['Whitepaper / litepaper published','Website with clear tokenomics + roadmap','Smart contract audited (or audit booked)','Telegram community live','X (Twitter) profile + pinned post','Facebook Page + Instagram + LinkedIn live','20 listing portals submitted','CoinMarketCap listing applied','CoinGecko listing applied','First 5 blog posts published','First PR wave sent','Reddit + Quora presence started','Influencer outreach list built (20+)','First AMA session booked','Airdrop / bounty program designed','Email capture + welcome sequence live','Analytics dashboard connected','Week 1 numbers report reviewed'];
+function renderChecks(){
+ const saved=JSON.parse(localStorage.getItem('clp_checks')||'[]');
+ const box=document.getElementById('checks');box.innerHTML='';
+ ITEMS.forEach((t,i)=>{const d=document.createElement('div');d.className='check';
+  d.innerHTML='<input type="checkbox" '+(saved[i]?'checked':'')+' onchange="toggleCheck('+i+',this.checked)"><span>'+t+'</span>';box.appendChild(d)});
+ const done=saved.filter(Boolean).length, pct=Math.round(done/ITEMS.length*100);
+ document.getElementById('bar').style.width=pct+'%';
+ document.getElementById('barTxt').textContent=done+' of '+ITEMS.length+' done — '+pct+'% launch-ready';
+}
+function toggleCheck(i,v){const s=JSON.parse(localStorage.getItem('clp_checks')||'[]');s[i]=v;localStorage.setItem('clp_checks',JSON.stringify(s));renderChecks()}
+function resetChecks(){localStorage.removeItem('clp_checks');renderChecks()}
+function calendar(){
+ const name=document.getElementById('c_name').value||'Your Token';
+ const prob=document.getElementById('c_problem').value||'a real problem for real users';
+ const per=+document.getElementById('c_per').value;
+ const themes=['Problem story: why '+prob+' matters','Meet the team — faces build trust','How '+name+' works in 60 seconds','Tokenomics explained simply','Roadmap milestone update','Community question of the day','Use-case story: one real user scenario','Behind the scenes — building in public','FAQ: top 3 questions answered','Partner / advisor spotlight','Security & audit update','Comparison: old way vs '+name+' way','Community poll','Educational thread: crypto basics','Milestone celebration + thanks','Founder live Q&A announcement','Whitepaper deep-dive (one section)','Listing / exchange news update','User testimonial or beta feedback','Myth vs fact about '+name,'Weekly numbers transparency post','Tutorial: how to participate safely','Ecosystem / integration spotlight','AMA recap highlights','Countdown / deadline reminder','Community challenge or quiz','Press mention roundup','What we learned this week','Final call + clear next step','Thank-you + what happens next'];
+ let txt='30-DAY CONTENT CALENDAR — '+name+' ('+per+' post(s)/day)\nPlatforms: X + Telegram daily; Facebook/Instagram/LinkedIn adapted; Reddit 3x/week.\n\n';
+ themes.forEach((t,i)=>{txt+='Day '+(i+1)+': '+t+(per>1?'  |  Post 2: community reply + engage 30 min':'')+(per>2?'  |  Post 3: short video / graphic':'')+'\n'});
+ txt+='\nRULES: reply to every comment within 2 hours · pin the best post weekly · never promise returns · every post ends with one clear action.';
+ const o=document.getElementById('calOut');o.textContent=txt;o.style.display='block';
+}
+function copyOut(id){const el=document.getElementById(id);if(!el.textContent){alert('Generate it first.');return}navigator.clipboard.writeText(el.textContent).then(()=>alert('Copied.'))}
+function sendLead(){
+ const g=id=>document.getElementById(id).value;
+ const body='Name: '+g('s_name')+'\nContact: '+g('s_contact')+'\nProject: '+g('s_project')+'\nPackage: '+g('s_pkg')+'\nTarget (USD): '+g('s_target')+'\nLink: '+g('s_link')+'\n\nAbout:\n'+g('s_about');
+ window.location.href='mailto:leaderoftime786@gmail.com?subject='+encodeURIComponent('CryptoLaunch Pro — '+(g('s_project')||'New Campaign'))+'&body='+encodeURIComponent(body);
+}
+renderChecks();
+</script>
+</body>
+</html>
