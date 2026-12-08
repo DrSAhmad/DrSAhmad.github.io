@@ -82,21 +82,22 @@ function tab(i,b){document.querySelectorAll('.tab').forEach((s,j)=>s.classList.t
 let leads=[];
 const AM={restaurant:'amenity=restaurant',cafe:'amenity=cafe',dentist:'amenity=dentist',clinic:'amenity=clinic',school:'amenity=school',hotel:'tourism=hotel',pharmacy:'amenity=pharmacy',gym:'leisure=fitness_centre',salon:'shop=beauty',car_repair:'shop=car_repair',estate_agent:'office=estate_agent',bakery:'shop=bakery'};
 async function findLeads(){
- const out=document.getElementById('leadOut');out.textContent='Searching live map data… (can take 20–40 seconds)';
- const city=document.getElementById('city').value.trim(),[k,v]=AM[document.getElementById('niche').value].split('=');
- const q=`[out:json][timeout:40];area[name="${city}"]->.a;(node["${k}"="${v}"](area.a);way["${k}"="${v}"](area.a););out center 60;`;
+ const out=document.getElementById('leadOut');out.textContent='Searching live map data…';
+ const city=document.getElementById('city').value.trim();
+ const sel=document.getElementById('niche');const label=sel.options[sel.selectedIndex].text.replace(/s$/,'');
+ const url='https://nominatim.openstreetmap.org/search?format=json&limit=40&extratags=1&q='+encodeURIComponent(label+' in '+city);
  try{
-  const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:q});
-  const d=await r.json();leads=[];
-  d.elements.forEach(e=>{const t=e.tags||{};if(!t.name)return;
+  const r=await fetch(url);const d=await r.json();leads=[];
+  d.forEach(e=>{const t=e.extratags||{};const name=e.name||(e.display_name||'').split(',')[0];if(!name)return;
    const phone=t.phone||t['contact:phone']||'',site=t.website||t['contact:website']||'';
    let score=30+(phone?30:0)+(site?5:35);
-   leads.push({name:t.name,phone,site,score});});
-  leads.sort((a,b)=>b.score-a.score);leads=leads.slice(0,40);
+   leads.push({name,phone,site,score});});
+  leads=[...new Map(leads.map(l=>[l.name.toLowerCase(),l])).values()];
+  leads.sort((a,b)=>b.score-a.score);
   if(!leads.length){out.textContent='No results for that city/type in map data. Try a bigger city or another type.';return}
   out.innerHTML='<table><tr><th>Business</th><th>Phone</th><th>Website</th><th>Score</th></tr>'+
    leads.map(l=>`<tr><td>${l.name}</td><td>${l.phone||'—'}</td><td>${l.site?'<a style="color:#ffd700" href="'+l.site+'" target="_blank">site</a>':'<span class="badge warn">NO WEBSITE</span>'}</td><td><span class="badge">${l.score}</span></td></tr>`).join('')+'</table><p>Score 90+ = phone found, no website: pitch them first.</p>';
- }catch(e){out.textContent='Search timed out — map server is busy. Wait a minute and try again, or try a smaller city.'}
+ }catch(e){out.textContent='Search failed — check internet and try again.'}
 }
 function copyLeads(){navigator.clipboard.writeText(leads.map(l=>`${l.name} | ${l.phone} | ${l.site||'NO WEBSITE'} | score ${l.score}`).join('\n'));alert('Lead list copied')}
 function audit(){
