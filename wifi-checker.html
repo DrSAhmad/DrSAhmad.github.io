@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WiFi Security Checker — Personal Use</title>
+<style>body{font-family:system-ui;background:#06281f;color:#eafff3;margin:0;padding:20px}main{max-width:760px;margin:auto}h1{color:#ffd54f}.card{background:#0b3d2e;border:1px solid #1d6b52;border-radius:14px;padding:18px;margin:14px 0}input,button{font-size:16px;padding:10px;border-radius:8px;border:0}input{width:100%;box-sizing:border-box}button{background:#ffd54f;font-weight:700;cursor:pointer;margin-top:10px}label{display:block;margin:10px 0}.bar{height:12px;background:#123;border-radius:6px;overflow:hidden}.fill{height:100%;background:#2ecc71;width:0}small{color:#bfe8d2}</style></head>
+<body><main><h1>WiFi Security Checker</h1><p>Personal use — check and strengthen <b>your own</b> WiFi. Nothing is sent anywhere; everything runs on this device.</p>
+<div class="card"><h2>1. Password strength</h2><input id="pw" type="text" placeholder="Type your WiFi password (stays on device)"><div class="bar"><div class="fill" id="fill"></div></div><p id="verdict">Type to check.</p>
+<button onclick="gen()">Generate strong password</button><p id="genout"></p></div>
+<div class="card"><h2>2. Router checklist</h2><div id="checks"></div><p id="score"></p></div>
+<div class="card"><h2>3. Fix steps</h2><ol><li>Open router page (often 192.168.1.1 or 192.168.0.1), log in with admin password — change default admin password.</li><li>Security mode: WPA3, or WPA2-AES if WPA3 missing. Never WEP/TKIP.</li><li>Turn WPS OFF.</li><li>Set 12+ character password (use generator above).</li><li>Update router firmware.</li><li>Guest network ON for visitors, separate password.</li><li>Check connected devices list monthly; remove unknown devices and change password.</li></ol></div>
+<footer><small>© 2026 Mindful Designes · Personal use · Only test networks you own.</small></footer></main>
+<script>
+const pw=document.getElementById('pw'),fill=document.getElementById('fill'),v=document.getElementById('verdict');
+pw.oninput=()=>{let s=pw.value,score=0;if(s.length>=8)score+=20;if(s.length>=12)score+=25;if(s.length>=16)score+=15;if(/[a-z]/.test(s)&&/[A-Z]/.test(s))score+=15;if(/\d/.test(s))score+=10;if(/[^A-Za-z0-9]/.test(s))score+=15;if(/123|password|admin|qwerty/i.test(s))score=Math.min(score,25);fill.style.width=score+'%';fill.style.background=score<40?'#e74c3c':score<70?'#f39c12':'#2ecc71';v.textContent='Score '+score+'/100 — '+(score<40?'WEAK: change it today.':score<70?'OK: make it 12+ characters with symbols.':'STRONG: good.');};
+function gen(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';let o='';const a=new Uint32Array(16);crypto.getRandomValues(a);a.forEach(n=>o+=c[n%c.length]);document.getElementById('genout').textContent=o;}
+const items=['WPA3 or WPA2-AES on','WPS off','Admin password changed from default','WiFi password 12+ characters','Firmware updated','Guest network separate','Connected devices checked'];
+const box=document.getElementById('checks');
+items.forEach((t,i)=>{box.innerHTML+=`<label><input type="checkbox" onchange="upd()"> ${t}</label>`});
+function upd(){const n=document.querySelectorAll('#checks input:checked').length;document.getElementById('score').textContent=n+' / '+items.length+' done'+(n===items.length?' — your WiFi is well protected.':'');}
+upd();
+</script></body></html>
