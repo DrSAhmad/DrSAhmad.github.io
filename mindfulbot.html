@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindfulBot Studio — AI Chat Assistant by Mindful Designes</title>
+<meta name="description" content="MindfulBot Studio: chat with Teacher, Business Coach, Writer, Maths Tutor and Islamic Studies assistant personas. Bring your own Gemini or OpenAI key, or try the offline demo.">
+<style>
+:root{
+  --purple:#3b1470; --purple2:#5b21b6; --purple3:#7c3aed;
+  --gold:#d4a017; --gold2:#f3c94e; --bg:#160a2e; --panel:#221040;
+  --panel2:#2c1552; --text:#f5f0ff; --muted:#c9b8ec; --line:#4a2a86;
+  --user:#5b21b6; --bot:#2c1552; --ok:#34d399; --warn:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#4c1d95 0,transparent 60%),radial-gradient(800px 400px at 0% 110%,#3b1470 0,transparent 55%),var(--bg);color:var(--text);min-height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(22,10,46,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+header img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:2px solid var(--gold)}
+header h1{font-size:1.15rem;line-height:1.15}
+header h1 span{color:var(--gold2)}
+header p{font-size:.78rem;color:var(--muted)}
+.spacer{flex:1}
+.iconbtn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;font-size:.85rem}
+.iconbtn:hover{border-color:var(--gold)}
+main{flex:1;width:100%;max-width:900px;margin:0 auto;padding:14px 14px 8px;display:flex;flex-direction:column;min-height:0}
+.personas{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.persona{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:10px 14px;cursor:pointer;text-align:left;min-width:128px}
+.persona b{display:block;font-size:.92rem}
+.persona small{color:var(--muted);font-size:.72rem}
+.persona.active{border-color:var(--gold);background:linear-gradient(145deg,var(--purple2),var(--panel2));box-shadow:0 0 0 1px var(--gold) inset}
+#modebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem;color:var(--muted);padding:0 2px 10px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--panel)}
+.pill b{color:var(--gold2)}
+.pill.demo b{color:var(--warn)}
+.pill.live b{color:var(--ok)}
+#chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:6px 2px 14px;min-height:300px}
+.msg{max-width:88%;padding:12px 15px;border-radius:18px;line-height:1.55;font-size:.97rem;word-wrap:break-word;white-space:normal}
+.msg.user{align-self:flex-end;background:linear-gradient(145deg,var(--purple3),var(--user));border-bottom-right-radius:5px}
+.msg.bot{align-self:flex-start;background:var(--bot);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg .who{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);margin-bottom:5px;font-weight:700}
+.msg.user .who{color:#e9d5ff}
+.msg p{margin:.35em 0}
+.msg ul,.msg ol{margin:.4em 0 .4em 1.3em}
+.msg code{background:#170b33;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.88em}
+.msg pre{background:#170b33;border:1px solid var(--line);padding:10px;border-radius:10px;overflow-x:auto;margin:.5em 0}
+.msg pre code{border:0;padding:0;background:none}
+.msg h3,.msg h4{margin:.6em 0 .3em;color:var(--gold2)}
+.msg .actions{margin-top:8px;display:flex;gap:6px}
+.msg .actions button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.75rem}
+.msg .actions button:hover{color:var(--text);border-color:var(--gold)}
+.typing{display:inline-flex;gap:5px;padding:4px 2px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--gold2);animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+#suggest{display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 12px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 13px;cursor:pointer;font-size:.83rem;text-align:left}
+.chip:hover{color:var(--text);border-color:var(--gold)}
+.composer{display:flex;gap:8px;align-items:flex-end;padding:10px 0 4px}
+#input{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:16px;color:var(--text);padding:13px 15px;font:inherit;font-size:1rem;resize:none;max-height:140px;min-height:50px}
+#input:focus{outline:2px solid var(--purple3);border-color:var(--gold)}
+.send{background:linear-gradient(145deg,var(--gold2),var(--gold));color:#2a1a00;border:0;border-radius:16px;padding:14px 20px;font-weight:800;cursor:pointer;font-size:.95rem}
+.send:disabled{opacity:.55;cursor:wait}
+.mic{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:14px 15px;cursor:pointer;font-size:1rem}
+.mic.listening{border-color:#f87171;color:#f87171;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(248,113,113,.18)}}
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding:12px 16px 18px;line-height:1.6}
+footer b{color:var(--gold2)}
+dialog{border:1px solid var(--gold);background:var(--panel);color:var(--text);border-radius:18px;padding:0;max-width:min(520px,92vw);width:100%}
+dialog::backdrop{background:rgba(8,3,20,.75)}
+.dlg{padding:22px}
+.dlg h2{font-size:1.1rem;margin-bottom:6px}
+.dlg p{color:var(--muted);font-size:.86rem;line-height:1.55;margin-bottom:14px}
+.dlg label{display:block;font-size:.82rem;font-weight:700;margin:12px 0 5px;color:var(--gold2)}
+.dlg select,.dlg input{width:100%;background:#170b33;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;font:inherit}
+.dlg .row{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.btn{border-radius:11px;padding:11px 16px;cursor:pointer;font-weight:700;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+.btn.gold{background:linear-gradient(145deg,var(--gold2),var(--gold));color:#2a1a00;border:0}
+.btn.danger{color:#fca5a5}
+.note{background:#170b33;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:10px 12px;font-size:.82rem;color:var(--muted);line-height:1.55;margin-top:12px}
+@media (max-width:560px){.msg{max-width:95%}.send{padding:14px 15px}header p{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/jpeg;base64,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" alt="Mindful Designes logo">
+  <div>
+    <h1>MindfulBot <span>Studio</span></h1>
+    <p>AI chat personas by Dr. Saghir Ahmad · Mindful Designes</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="iconbtn" id="exportBtn" title="Export chat">⬇ Export</button>
+  <button class="iconbtn" id="clearBtn" title="Clear chat">🗑 Clear</button>
+  <button class="iconbtn" id="settingsBtn" title="API key settings">⚙ Settings</button>
+</header>
+
+<main>
+  <nav class="personas" id="personas" aria-label="Choose a persona"></nav>
+
+  <div id="modebar">
+    <span class="pill demo" id="modePill">Mode: <b>Offline Demo</b></span>
+    <span class="pill" id="personaPill">Persona: <b>Teacher</b></span>
+    <span>Live AI needs your own free Gemini or OpenAI key — add it in ⚙ Settings.</span>
+  </div>
+
+  <section id="chat" aria-live="polite"></section>
+  <div id="suggest"></div>
+
+  <div class="composer">
+    <button class="mic" id="micBtn" title="Voice input" aria-label="Voice input">🎤</button>
+    <textarea id="input" rows="1" placeholder="Ask MindfulBot anything… (Enter to send, Shift+Enter for new line)"></textarea>
+    <button class="send" id="sendBtn">Send ➤</button>
+  </div>
+</main>
+
+<footer>
+  <b>MindfulBot Studio</b> is an original Mindful Designes app. It is <b>not Grok</b> and is not affiliated with xAI, Google or OpenAI.<br>
+  Your API key is stored only in this browser (localStorage) and sent only to the provider you choose. Demo mode works fully offline.<br>
+  © 2026 Mindful Designes. Licensed to Mindful Designes. All rights reserved.
+</footer>
+
+<dialog id="settingsDlg">
+  <div class="dlg">
+    <h2>⚙ AI Settings — Bring Your Own Key</h2>
+    <p>MindfulBot Studio has no built-in AI account. For live answers, paste <b>your own</b> API key below. It is saved only in this browser's localStorage, never uploaded to Mindful Designes, and you pay the provider directly (Gemini has a free tier). Without a key, the offline demo answers instead.</p>
+    <label for="providerSel">Provider</label>
+    <select id="providerSel">
+      <option value="gemini">Google Gemini</option>
+      <option value="openai">OpenAI</option>
+    </select>
+    <label for="modelInput">Model</label>
+    <input id="modelInput" type="text" spellcheck="false">
+    <label for="keyInput">Your API key</label>
+    <input id="keyInput" type="password" placeholder="Paste your key here" autocomplete="off" spellcheck="false">
+    <div class="note">🔒 Privacy: the key stays on this device. Anyone with access to this browser profile could read it, so use a key with spending limits and remove it on shared devices.</div>
+    <div class="row">
+      <button class="btn gold" id="saveSettings">Save</button>
+      <button class="btn danger" id="removeKey">Remove key</button>
+      <button class="btn" id="closeSettings">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+/* ============ Personas ============ */
+const PERSONAS = {
+  teacher:{icon:"🎓",name:"Teacher",tag:"Explain anything simply",
+    system:"You are a warm, patient teacher. Explain concepts step by step in simple language, use everyday examples, and end with one quick check question. Keep answers focused and encouraging.",
+    hello:"Assalam-o-Alaikum! I am your Teacher persona. Ask me to explain any topic — science, history, English, geography — and I will break it into simple steps.",
+    prompts:["Explain photosynthesis in simple words","What is the difference between a noun and a pronoun?","Teach me the water cycle step by step","How do I improve my English writing?"]},
+  coach:{icon:"💼",name:"Business Coach",tag:"Grow your small business",
+    system:"You are a practical small-business coach for Pakistan and online sellers. Give concrete, low-cost actions, honest numbers, and a short 7-day action plan when useful. Never promise guaranteed income.",
+    hello:"Welcome! I am your Business Coach. Tell me about your shop, service or digital product and I will help with pricing, marketing and sales — practical steps, no hype.",
+    prompts:["How do I get my first 10 customers?","Price my digital product for Gumroad","Write a WhatsApp sales message for my shop","7-day marketing plan with zero budget"]},
+  islamic:{icon:"🕌",name:"Islamic Studies",tag:"Learn with respect",
+    system:"You are an Islamic Studies assistant. Answer respectfully from the Qur'an and authentic Sunnah in general terms, avoid issuing fatwas, and advise consulting a qualified local scholar for personal rulings. Never invent hadith or verse references; if unsure, say so.",
+    hello:"Assalam-o-Alaikum wa Rahmatullah. I can help you learn about the Qur'an, Seerah, prayer and Islamic history. Please note: I am a learning assistant, not a mufti — for personal fatwa, consult a qualified scholar.",
+    prompts:["How do I build a daily Salah habit?","Tell me about the Seerah in Makkah period","What are the 5 pillars of Islam?","Morning adhkar for beginners"]},
+  writer:{icon:"✒️",name:"Writer",tag:"Stories, posts & books",
+    system:"You are a creative writing partner. Help with outlines, hooks, captions, stories and book chapters. Write original text only, match the requested tone and length, and offer one improved alternative when helpful.",
+    hello:"Hello, writer! I can draft stories, social posts, book outlines and hooks. Tell me your topic and tone, and let us create something original.",
+    prompts:["Write a hook for my new eBook","Outline a 10-chapter self-help book","Caption for a motivational Instagram post","Start a short story about hope"]},
+  maths:{icon:"📐",name:"Maths Tutor",tag:"Step-by-step solutions",
+    system:"You are a maths tutor for Matric, FSc, O/A Level and university statistics. Solve step by step, show every working line, state the formula used, and finish with the final answer boxed in bold. Ask for the exact question if unclear.",
+    hello:"Hello! I am your Maths Tutor. Send any question — algebra, trigonometry, calculus or statistics — and I will solve it step by step.",
+    prompts:["Solve x² − 5x + 6 = 0","Explain mean, median and mode","Differentiate sin(x)·e^x","Probability of two heads in 3 coin tosses?"]}
+};
+let personaKey = localStorage.getItem("mb_persona") || "teacher";
+if(!PERSONAS[personaKey]) personaKey = "teacher";
+let history = []; // {role:'user'|'bot', text}
+
+/* ============ Settings (BYOK) ============ */
+const DEFAULT_MODELS = {gemini:"gemini-2.0-flash", openai:"gpt-4o-mini"};
+function getSettings(){
+  try{ return JSON.parse(localStorage.getItem("mb_settings")||"{}"); }catch(e){ return {}; }
+}
+function isLive(){ const s=getSettings(); return !!(s.key && s.key.trim()); }
+
+/* ============ DOM helpers ============ */
+const $ = id => document.getElementById(id);
+const chatEl=$("chat"), inputEl=$("input"), sendBtn=$("sendBtn");
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function mdLite(src){
+  let t = esc(src);
+  t = t.replace(/```([\s\S]*?)```/g,(m,c)=>"<pre><code>"+c.trim()+"</code></pre>");
+  t = t.replace(/`([^`]+)`/g,"<code>$1</code>");
+  t = t.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
+  t = t.replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<i>$2</i>");
+  const lines=t.split(/\n/); let html="", inUl=false, inOl=false;
+  for(const raw of lines){
+    const line=raw.trim();
+    const ul=line.match(/^[-•]\s+(.*)/), ol=line.match(/^\d+[.)]\s+(.*)/);
+    if(ul){ if(inOl){html+="</ol>";inOl=false;} if(!inUl){html+="<ul>";inUl=true;} html+="<li>"+ul[1]+"</li>"; continue; }
+    if(ol){ if(inUl){html+="</ul>";inUl=false;} if(!inOl){html+="<ol>";inOl=true;} html+="<li>"+ol[1]+"</li>"; continue; }
+    if(inUl){html+="</ul>";inUl=false;} if(inOl){html+="</ol>";inOl=false;}
+    if(/^#{1,3}\s+/.test(line)) html+="<h4>"+line.replace(/^#{1,3}\s+/,"")+"</h4>";
+    else if(line) html+="<p>"+line+"</p>";
+  }
+  if(inUl)html+="</ul>"; if(inOl)html+="</ol>";
+  return html;
+}
+function scrollChat(){ chatEl.scrollTop = chatEl.scrollHeight; }
+
+function addMsg(role, text, opts){
+  opts = opts||{};
+  const div=document.createElement("div");
+  div.className="msg "+role;
+  const who = role==="user" ? "You" : PERSONAS[personaKey].icon+" "+PERSONAS[personaKey].name;
+  div.innerHTML = '<div class="who">'+esc(who)+'</div><div class="body"></div>';
+  const body=div.querySelector(".body");
+  if(opts.typing){
+    body.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  }else{
+    body.innerHTML=mdLite(text);
+    if(role==="bot") addCopyBtn(div,text);
+  }
+  chatEl.appendChild(div); scrollChat();
+  return {div,body};
+}
+function addCopyBtn(div,text){
+  const bar=document.createElement("div"); bar.className="actions";
+  const b=document.createElement("button"); b.textContent="📋 Copy";
+  b.onclick=()=>{ navigator.clipboard && navigator.clipboard.writeText(text); b.textContent="✅ Copied"; setTimeout(()=>b.textContent="📋 Copy",1500); };
+  bar.appendChild(b); div.appendChild(bar);
+}
+async function typeInto(handle, fullText){
+  const words = fullText.split(/(\s+)/);
+  let shown="";
+  const step = Math.max(1, Math.floor(words.length/60));
+  for(let i=0;i<words.length;i+=step){
+    shown += words.slice(i,i+step).join("");
+    handle.body.innerHTML = mdLite(shown);
+    scrollChat();
+    await new Promise(r=>setTimeout(r,18));
+  }
+  handle.body.innerHTML = mdLite(fullText);
+  addCopyBtn(handle.div, fullText);
+  scrollChat();
+}
+
+/* ============ Offline demo brain ============ */
+function demoAnswer(q){
+  const s=q.toLowerCase();
+  // simple arithmetic
+  const arith=q.replace(/,/g,"").match(/(-?\d+(?:\.\d+)?)\s*([+\-*/x×÷])\s*(-?\d+(?:\.\d+)?)/);
+  if(arith && /(what|calculate|solve|=|\?|plus|minus|times|divided)/.test(s) || (arith && q.trim().length<25)){
+    const a=parseFloat(arith[1]), b=parseFloat(arith[3]); let op=arith[2], r;
+    if(op==="+" )r=a+b; else if(op==="-")r=a-b; else if(op==="/"||op==="÷")r=b===0?"undefined (division by zero)":a/b; else r=a*b;
+    return "**Step 1:** Identify the numbers: "+a+" and "+b+".\n**Step 2:** Apply the operation ("+op+").\n\n**Answer: "+a+" "+op+" "+b+" = "+r+"**\n\n_Send me a full question and I will show complete working. For live AI answers, add your own Gemini/OpenAI key in ⚙ Settings._";
+  }
+  const bank=[
+    [/photosynthesis/,"**Photosynthesis** is how green plants make their own food.\n\n- Plants take in **sunlight**, **water** (from roots) and **carbon dioxide** (from air).\n- Using the green pigment **chlorophyll**, they convert these into **glucose** (food) and release **oxygen**.\n- Equation: 6CO₂ + 6H₂O + sunlight → C₆H₁₂O₆ + 6O₂\n\n**Quick check:** Which gas do plants release during photosynthesis?"],
+    [/water cycle/,"**The Water Cycle** has four main stages:\n\n1. **Evaporation** — sun heats water in seas, rivers and lakes; it rises as vapour.\n2. **Condensation** — vapour cools high up and forms clouds.\n3. **Precipitation** — water falls as rain, snow or hail.\n4. **Collection** — water gathers in rivers, lakes and underground, and the cycle repeats.\n\n**Quick check:** What is it called when vapour turns back into liquid droplets?"],
+    [/noun|pronoun/,"A **noun** names a person, place or thing: *Ali, Lahore, book*.\n\nA **pronoun** replaces a noun to avoid repetition: *he, she, it, they*.\n\nExample: **Fatima** (noun) is kind. **She** (pronoun) helps everyone.\n\n**Quick check:** In “The teacher praised him”, which word is the pronoun?"],
+    [/mean|median|mode/,"For the data **2, 4, 4, 6, 9**:\n\n- **Mean** (average) = (2+4+4+6+9) ÷ 5 = 25 ÷ 5 = **5**\n- **Median** (middle value) = **4**\n- **Mode** (most frequent) = **4**\n\n**Remember:** Mean uses every value, median uses position, mode uses frequency."],
+    [/x²|x\^2|quadratic/,"Solve **x² − 5x + 6 = 0** by factorisation:\n\n**Step 1:** Find two numbers that multiply to +6 and add to −5 → **−2 and −3**.\n**Step 2:** (x − 2)(x − 3) = 0\n**Step 3:** x − 2 = 0 or x − 3 = 0\n\n**Answer: x = 2 or x = 3**"],
+    [/probab|coin/,"**Probability** = favourable outcomes ÷ total outcomes.\n\nFor exactly two heads in 3 coin tosses:\n- Total outcomes: 2³ = 8\n- Favourable: HHT, HTH, THH = 3\n\n**Answer: P = 3/8 = 0.375 = 37.5%**"],
+    [/pillar/,"The **Five Pillars of Islam** are:\n\n1. **Shahada** — declaration of faith\n2. **Salah** — five daily prayers\n3. **Zakat** — obligatory charity on qualifying wealth\n4. **Sawm** — fasting in Ramadan\n5. **Hajj** — pilgrimage to Makkah once in a lifetime, if able\n\nMay Allah make us steadfast on all five. For personal rulings, please consult a qualified scholar."],
+    [/salah|prayer habit/,"Building a **daily Salah habit**:\n\n- Anchor each prayer to an existing routine (after meals, before work).\n- Keep a prayer mat visible where you spend time.\n- Start with praying on time, even if short — consistency before perfection.\n- Track 7 days on paper; do not break the chain.\n- Make dua after Fajr asking Allah for steadfastness.\n\nSmall consistent deeds are most beloved to Allah."],
+    [/adhkar|morning/,"**Simple morning adhkar for beginners:**\n\n- Ayat al-Kursi (once)\n- Surah Al-Ikhlas, Al-Falaq, An-Nas (3 times each)\n- *SubhanAllahi wa bihamdihi* (100 times, or start with 33)\n- *La ilaha illallah, wahdahu la sharika lah…* (10 times)\n\nStart with 5 minutes after Fajr. For authentic wording and references, use a reliable adhkar book/app and verify with a scholar."],
+    [/seerah|makkah period/,"The **Makkah period** of the Seerah (13 years) in brief:\n\n- Revelation began in Cave Hira when the Prophet ﷺ was 40.\n- Early believers faced hardship and boycott; patience (sabr) was the lesson.\n- The Year of Sorrow, then the journey to Taif, then Isra and Mi'raj.\n- Finally, migration (Hijrah) to Madinah opened a new chapter.\n\n**Lesson:** Deep faith is built in hardship before victory."],
+    [/customer|first 10|sales/,"**First 10 customers — practical plan:**\n\n1. List 30 people who already trust you; message them personally, not a broadcast.\n2. Offer one clear result, one price, one deadline.\n3. Give the first 3 buyers a founding discount in exchange for a testimonial.\n4. Post proof daily: before/after, screenshots, short videos.\n5. Ask every happy buyer: “Who else needs this?”\n\nNo income is guaranteed — consistency and trust are the real engine."],
+    [/price|pricing|gumroad/,"**Pricing a digital product:**\n\n- Price the **result**, not the pages: what problem does it solve?\n- Starter products: **$5–$12**; complete systems/tools: **$19–$49**.\n- One clear price beats confusing tiers at the start.\n- Add a bonus checklist instead of discounting.\n- Test for 30 days, then adjust using real sales data.\n\nTell me your product and I will suggest a price range."],
+    [/whatsapp.*message|sales message/,"Here is a ready WhatsApp sales message:\n\n*Assalam-o-Alaikum! I have just launched [product], which helps you [main result] in [time]. Launch price is [price] for this week only. Reply YES and I will send details. JazakAllah!*\n\nKeep it short, personal, and send only to people who know you — never spam strangers."],
+    [/marketing plan|7-day|zero budget/,"**7-day zero-budget marketing plan:**\n\n1. **Day 1:** One clear offer post on Facebook + WhatsApp Status.\n2. **Day 2:** Teach one tip from your product (Reel/Short).\n3. **Day 3:** Share a testimonial or your own result.\n4. **Day 4:** Answer 5 questions in relevant groups (help first).\n5. **Day 5:** Behind-the-scenes post — build trust.\n6. **Day 6:** Limited-time bonus reminder.\n7. **Day 7:** Thank buyers publicly; collect reviews.\n\nRepeat weekly. Organic growth is slow but real."],
+    [/hook/,"Here are 3 book hooks — pick your style:\n\n1. *“You are not lazy. Your system is broken — and this book rebuilds it in 7 days.”*\n2. *“One small habit changed everything. Here is the exact method.”*\n3. *“Stop starting over every Monday. Start finishing.”*\n\nTell me your book topic and I will write hooks made for it."],
+    [/outline|chapter/,"**10-chapter self-help book outline:**\n\n1. The Real Problem\n2. Why Willpower Fails\n3. The Mindset Shift\n4. Your Environment Audit\n5. The 5-Minute Start\n6. Daily System Design\n7. Handling Setbacks\n8. Tracking Progress\n9. Identity Change\n10. Your 30-Day Plan\n\nEach chapter: story → lesson → exercise → summary."],
+    [/caption|instagram/,"Motivational caption options:\n\n*“Small steps daily beat big plans yearly. Start today. 🌱”*\n\n*“Your future is built by what you do today, not tomorrow.”*\n\nAdd 5–8 focused hashtags and post when your audience is active (evening works well)."],
+    [/story|hope/,"**The Lamp Keeper**\n\nEvery evening, old Yusuf lit the street lamp outside his small shop, though the city had long installed electric lights. “Why?” asked a boy one winter night. Yusuf smiled: “Because someone walking home in the dark needs to know a human being still cares.” The boy began lighting it with him. Years later, the whole street glowed — not from lamps, but from people who had learned to care.\n\n*Hope spreads one small light at a time.*"],
+    [/english writing|improve.*english/,"**Improve English writing in 4 habits:**\n\n1. Write 10 lines daily — a diary is perfect.\n2. Read one page aloud daily; notice sentence patterns.\n3. Learn 5 new words a day and use each in your own sentence.\n4. Rewrite yesterday's paragraph better — editing is where growth happens.\n\n**Quick check:** Write one sentence about your day and send it to me."],
+    [/differentiat|sin\(x\)/,"Differentiate **y = sin(x)·e^x** using the product rule:\n\n**Step 1:** u = sin(x) → u′ = cos(x); v = e^x → v′ = e^x\n**Step 2:** y′ = u′v + uv′ = cos(x)e^x + sin(x)e^x\n\n**Answer: y′ = e^x (sin x + cos x)**"],
+    [/assalam|salam|hello|hi\b/,"Wa Alaikum Assalam! Welcome to **MindfulBot Studio**. Choose a persona above — Teacher, Business Coach, Islamic Studies, Writer or Maths Tutor — and ask your question. Tap a suggestion below to start."],
+    [/who are you|your name|grok/,"I am **MindfulBot Studio**, an original AI chat app by **Mindful Designes** (Dr. Saghir Ahmad). I am not Grok and have no connection with xAI. In demo mode I answer from built-in educational content; add your own Gemini or OpenAI key in ⚙ Settings for live AI answers."],
+    [/thank|jazak/,"You are most welcome! May your learning be blessed. Ask me anything else, or try another persona above."]
+  ];
+  for(const [re,ans] of bank){ if(re.test(s)) return ans; }
+  const p=PERSONAS[personaKey];
+  return "Good question! I am running in **offline demo mode**, so my built-in answers cover common study, business, writing and Islamic-learning topics.\n\nTry one of the suggestion chips below, or ask about: photosynthesis, mean/median/mode, pricing a product, Salah habits, or a book outline.\n\nFor full live AI answers as your **"+p.name+"**, add your own free Gemini or OpenAI API key in **⚙ Settings** — it stays only in this browser.";
+}
+
+/* ============ Live AI (BYOK) ============ */
+async function liveAnswer(){
+  const s=getSettings();
+  const provider=s.provider||"gemini";
+  const model=(s.model||DEFAULT_MODELS[provider]).trim();
+  const system=PERSONAS[personaKey].system;
+  const recent=history.slice(-12);
+  if(provider==="gemini"){
+    const contents=recent.map(m=>({role:m.role==="user"?"user":"model",parts:[{text:m.text}]}));
+    const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent?key="+encodeURIComponent(s.key.trim()),{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents})
+    });
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error((data.error&&data.error.message)||("Gemini error "+res.status));
+    const text=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts.map(p=>p.text||"").join("");
+    if(!text) throw new Error("Gemini returned an empty reply (possibly blocked).");
+    return text;
+  }else{
+    const messages=[{role:"system",content:system}].concat(recent.map(m=>({role:m.role==="user"?"user":"assistant",content:m.text})));
+    const res=await fetch("https://api.openai.com/v1/chat/completions",{
+      method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+s.key.trim()},
+      body:JSON.stringify({model,messages})
+    });
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error((data.error&&data.error.message)||("OpenAI error "+res.status));
+    const text=data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;
+    if(!text) throw new Error("OpenAI returned an empty reply.");
+    return text;
+  }
+}
+
+/* ============ Send flow ============ */
+let busy=false;
+async function send(text){
+  const q=(text!==undefined?text:inputEl.value).trim();
+  if(!q||busy) return;
+  busy=true; sendBtn.disabled=true;
+  inputEl.value=""; autoGrow();
+  addMsg("user",q);
+  history.push({role:"user",text:q});
+  const handle=addMsg("bot","",{typing:true});
+  try{
+    let ans;
+    if(isLive()){
+      ans=await liveAnswer();
+    }else{
+      await new Promise(r=>setTimeout(r,650));
+      ans=demoAnswer(q);
+    }
+    history.push({role:"bot",text:ans});
+    await typeInto(handle,ans);
+  }catch(err){
+    const msg="⚠️ **Live AI error:** "+err.message+"\n\nCheck your key and model in ⚙ Settings, or remove the key to use offline demo mode.";
+    history.push({role:"bot",text:msg});
+    await typeInto(handle,msg);
+  }finally{
+    busy=false; sendBtn.disabled=false; inputEl.focus();
+  }
+}
+sendBtn.onclick=()=>send();
+inputEl.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); send(); }
+});
+function autoGrow(){ inputEl.style.height="auto"; inputEl.style.height=Math.min(140,inputEl.scrollHeight)+"px"; }
+inputEl.addEventListener("input",autoGrow);
+
+/* ============ Personas UI ============ */
+function renderPersonas(){
+  const nav=$("personas"); nav.innerHTML="";
+  Object.keys(PERSONAS).forEach(k=>{
+    const p=PERSONAS[k];
+    const b=document.createElement("button");
+    b.className="persona"+(k===personaKey?" active":"");
+    b.innerHTML="<b>"+p.icon+" "+esc(p.name)+"</b><small>"+esc(p.tag)+"</small>";
+    b.onclick=()=>{ if(k!==personaKey){ personaKey=k; localStorage.setItem("mb_persona",k); renderPersonas(); greet(); } };
+    nav.appendChild(b);
+  });
+  $("personaPill").innerHTML="Persona: <b>"+esc(PERSONAS[personaKey].name)+"</b>";
+  const sug=$("suggest"); sug.innerHTML="";
+  PERSONAS[personaKey].prompts.forEach(pr=>{
+    const c=document.createElement("button"); c.className="chip"; c.textContent=pr;
+    c.onclick=()=>send(pr); sug.appendChild(c);
+  });
+}
+function greet(){
+  chatEl.innerHTML=""; history=[];
+  const p=PERSONAS[personaKey];
+  let hello=p.hello;
+  if(personaKey==="islamic") hello+="\n\n*Disclaimer: general learning only — not a fatwa service.*";
+  addMsg("bot",hello);
+  history.push({role:"bot",text:hello});
+}
+function renderMode(){
+  const pill=$("modePill");
+  if(isLive()){
+    const s=getSettings();
+    pill.className="pill live";
+    pill.innerHTML="Mode: <b>Live AI ("+esc(s.provider==="openai"?"OpenAI":"Gemini")+")</b>";
+  }else{
+    pill.className="pill demo";
+    pill.innerHTML="Mode: <b>Offline Demo</b>";
+  }
+}
+
+/* ============ Toolbar ============ */
+$("clearBtn").onclick=()=>greet();
+$("exportBtn").onclick=()=>{
+  const lines=["MindfulBot Studio — Chat Export","Persona: "+PERSONAS[personaKey].name,"Date: "+new Date().toLocaleString(),"",];
+  history.forEach(m=>{ lines.push((m.role==="user"?"You":PERSONAS[personaKey].name)+":"); lines.push(m.text); lines.push(""); });
+  lines.push("© 2026 Mindful Designes. Licensed to Mindful Designes. All rights reserved.");
+  const blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="mindfulbot-chat.txt"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+
+/* ============ Voice input ============ */
+(function(){
+  const btn=$("micBtn");
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ btn.title="Voice input not supported in this browser"; btn.style.opacity=".45"; btn.onclick=()=>alert("Voice input is not supported in this browser. Try Chrome."); return; }
+  const rec=new SR(); rec.lang="en-US"; rec.interimResults=true;
+  let listening=false;
+  rec.onresult=e=>{
+    let txt=""; for(const r of e.results) txt+=r[0].transcript;
+    inputEl.value=txt; autoGrow();
+  };
+  rec.onend=()=>{ listening=false; btn.classList.remove("listening"); };
+  rec.onerror=()=>{ listening=false; btn.classList.remove("listening"); };
+  btn.onclick=()=>{
+    if(listening){ rec.stop(); }
+    else{ try{ rec.start(); listening=true; btn.classList.add("listening"); }catch(e){} }
+  };
+})();
+
+/* ============ Settings dialog ============ */
+const dlg=$("settingsDlg");
+function openSettings(){
+  const s=getSettings();
+  $("providerSel").value=s.provider||"gemini";
+  $("modelInput").value=s.model||DEFAULT_MODELS[$("providerSel").value];
+  $("keyInput").value=s.key||"";
+  if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
+}
+$("settingsBtn").onclick=openSettings;
+$("providerSel").onchange=e=>{ $("modelInput").value=DEFAULT_MODELS[e.target.value]; };
+$("saveSettings").onclick=()=>{
+  const s={provider:$("providerSel").value,model:$("modelInput").value.trim(),key:$("keyInput").value.trim()};
+  localStorage.setItem("mb_settings",JSON.stringify(s));
+  renderMode(); dlg.close();
+  addMsg("bot", s.key ? "✅ **Live AI saved.** Your key is stored only in this browser. Ask me anything!" : "ℹ️ No key saved — offline demo mode remains active.");
+};
+$("removeKey").onclick=()=>{
+  localStorage.removeItem("mb_settings");
+  $("keyInput").value=""; renderMode(); dlg.close();
+  addMsg("bot","🗑️ API key removed from this browser. Offline demo mode is active.");
+};
+$("closeSettings").onclick=()=>dlg.close();
+
+/* ============ Init ============ */
+renderPersonas(); renderMode(); greet(); inputEl.focus();
+</script>
+</body>
+</html>
