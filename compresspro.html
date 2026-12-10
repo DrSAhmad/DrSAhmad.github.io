@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CompressPro Studio — Image Compressor by Mindful Designes</title>
+<meta name="description" content="Compress, resize and convert images free in your browser. Batch queue, before/after compare, JPEG PNG WebP. Images never leave your device.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#150a2e;color:#f5efff}
+header{padding:22px 16px;text-align:center;background:linear-gradient(135deg,#2a0a5e,#4b1487 55%,#7a2ea0)}
+header img{width:72px;height:72px;object-fit:cover;border-radius:16px;border:2px solid #e9c46a}
+h1{margin:10px 0 4px;font-size:30px}h1 span{color:#e9c46a}.sub{opacity:.9;max-width:640px;margin:0 auto}
+main{max-width:980px;margin:0 auto;padding:16px}
+.drop{border:2px dashed #e9c46a;border-radius:18px;padding:34px 16px;text-align:center;background:#1e0f42;cursor:pointer}
+.drop.over{background:#341a6e}.drop b{font-size:19px}
+.panel{background:#1e0f42;border:1px solid #4b2a86;border-radius:16px;padding:16px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+label{font-size:14px;opacity:.95}select,input[type=number]{padding:9px;border-radius:10px;border:1px solid #6b45b8;background:#150a2e;color:#fff;width:110px}
+input[type=range]{flex:1;min-width:140px;accent-color:#e9c46a}
+button{background:linear-gradient(135deg,#e9c46a,#c9971f);color:#24103f;border:0;padding:11px 18px;border-radius:12px;font-weight:700;cursor:pointer}
+button.ghost{background:#341a6e;color:#f5efff;border:1px solid #6b45b8}
+.preset{padding:8px 13px;border-radius:999px}
+.card{background:#241154;border:1px solid #4b2a86;border-radius:16px;padding:14px;margin-top:14px}
+.card h3{margin:0 0 6px;font-size:16px;word-break:break-all}
+.meta{font-size:14px;line-height:1.6}.save{color:#7CFC9B;font-weight:700}
+.compare{position:relative;overflow:hidden;border-radius:12px;margin:10px 0;background:#000;touch-action:none}
+.compare img{display:block;width:100%;max-height:420px;object-fit:contain}
+.compare .after{position:absolute;inset:0;overflow:hidden}
+.compare .after img{width:100%;height:100%;object-fit:contain}
+.compare input{position:absolute;inset:auto 0 8px 0;width:100%}
+.tag{position:absolute;top:8px;background:#000a;padding:3px 9px;border-radius:999px;font-size:12px;z-index:2}
+footer{text-align:center;padding:26px 16px;opacity:.85;font-size:14px}
+.note{background:#0f3d2e;border:1px solid #2e8b6a;padding:12px;border-radius:12px;margin-top:14px}
+@media(max-width:560px){h1{font-size:24px}select,input[type=number]{width:92px}}
+</style></head><body>
+<header><img src="data:image/jpeg;base64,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" alt="Mindful Designes logo">
+<h1>Compress<span>Pro</span> Studio</h1>
+<p class="sub">Compress, resize and convert images — batch queue, smart presets and before/after compare. Free, professional, private.</p></header>
+<main>
+<div class="drop" id="drop" tabindex="0"><b>Drop images here</b><br>or tap to choose files · or paste with Ctrl+V<br><small>JPEG, PNG, WebP, GIF, BMP — multiple files supported</small></div>
+<input type="file" id="picker" accept="image/*" multiple hidden>
+
+<section class="panel"><h2 style="margin-top:0">Settings</h2>
+<div class="row"><b>Presets:</b>
+<button class="preset ghost" data-p="web">🌐 Web Fast</button>
+<button class="preset ghost" data-p="whatsapp">💬 WhatsApp</button>
+<button class="preset ghost" data-p="email">✉️ Email</button>
+<button class="preset ghost" data-p="thumb">🖼 Thumbnail</button>
+<button class="preset ghost" data-p="hq">✨ High Quality</button></div>
+<div class="row"><label>Format <select id="fmt"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option><option value="image/avif" id="avifOpt">AVIF</option></select></label>
+<label>Quality <b id="qv">80</b>%</label><input type="range" id="quality" min="10" max="100" value="80"></div>
+<div class="row"><label>Resize <select id="mode"><option value="none">Original size</option><option value="percent">Percent %</option><option value="width">Max width</option><option value="wh">Width × Height</option></select></label>
+<label>Value <input type="number" id="rval" value="50" min="1"></label>
+<label>Height <input type="number" id="rheight" value="600" min="1"></label></div>
+<div class="row"><button id="apply">Apply to All</button>
+<button id="dlAll" class="ghost">⬇ Download All</button>
+<button id="clear" class="ghost">Clear Queue</button>
+<span id="summary"></span></div>
+<div class="note">🔒 <b>Private by design:</b> every image is processed on your device with Canvas. Nothing is uploaded — your images never leave this browser.</div>
+</section>
+<div id="queue"></div>
+</main>
+<footer>© 2026 Mindful Designes. Licensed to Mindful Designes. All rights reserved.<br>CompressPro Studio by Dr. Saghir Ahmad</footer>
+<script>
+const $=id=>document.getElementById(id);
+let items=[]; // {file,name,img,url,outBlob,outUrl,outW,outH}
+const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'};
+const fmtSize=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';
+// AVIF support detect
+(()=>{const c=document.createElement('canvas');c.width=c.height=2;
+ if(!c.toDataURL('image/avif').startsWith('data:image/avif')){$('avifOpt').disabled=true;$('avifOpt').textContent='AVIF (not supported in this browser)';}})();
+$('quality').oninput=e=>$('qv').textContent=e.target.value;
+const drop=$('drop'),picker=$('picker');
+drop.onclick=()=>picker.click();
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')picker.click()};
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+picker.onchange=()=>{addFiles(picker.files);picker.value=''};
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData||{}).files||[]].filter(x=>x.type.startsWith('image/'));if(f.length)addFiles(f)});
+function addFiles(files){[...files].filter(f=>f.type.startsWith('image/')).forEach(f=>{
+ const url=URL.createObjectURL(f),img=new Image();
+ img.onload=()=>{items.push({file:f,name:f.name,img,url});render();process(items.length-1)};
+ img.src=url;});}
+function targetDims(it){const w=it.img.naturalWidth,h=it.img.naturalHeight,m=$('mode').value,v=+$('rval').value||100;
+ if(m==='percent'){const s=Math.min(v,400)/100;return[Math.max(1,Math.round(w*s)),Math.max(1,Math.round(h*s))]}
+ if(m==='width'){const s=Math.min(1,v/w);return[Math.round(w*s),Math.round(h*s)]}
+ if(m==='wh')return[Math.max(1,v),Math.max(1,+$('rheight').value||h)];
+ return[w,h];}
+function process(i){const it=items[i];if(!it)return;const[w,h]=targetDims(it);
+ const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');
+ if($('fmt').value==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}
+ ctx.drawImage(it.img,0,0,w,h);
+ c.toBlob(b=>{if(!b){alert('This browser could not create '+$('fmt').value+'. Try WebP or JPEG.');return}
+  if(it.outUrl)URL.revokeObjectURL(it.outUrl);
+  it.outBlob=b;it.outUrl=URL.createObjectURL(b);it.outW=w;it.outH=h;render()},$('fmt').value,+$('quality').value/100);}
+function render(){const q=$('queue');q.innerHTML='';
+ let tot0=0,tot1=0;
+ items.forEach((it,i)=>{tot0+=it.file.size;if(it.outBlob)tot1+=it.outBlob.size;
+  const d=document.createElement('div');d.className='card';
+  const saved=it.outBlob?Math.round((1-it.outBlob.size/it.file.size)*100):null;
+  d.innerHTML=`<h3>${i+1}. ${it.name.replace(/</g,'&lt;')}</h3>
+  <div class="meta">Original: <b>${fmtSize(it.file.size)}</b> · ${it.img.naturalWidth}×${it.img.naturalHeight}px
+  ${it.outBlob?`<br>Compressed: <b>${fmtSize(it.outBlob.size)}</b> · ${it.outW}×${it.outH}px · <span class="save">${saved>=0?'Saved '+saved+'%':'Larger by '+Math.abs(saved)+'%'}</span>`:'<br>Processing…'}</div>
+  ${it.outUrl?`<div class="compare"><span class="tag" style="left:8px">Before</span><span class="tag" style="right:8px">After</span>
+   <img src="${it.url}" alt="before"><div class="after" style="clip-path:inset(0 0 0 50%)"><img src="${it.outUrl}" alt="after"></div>
+   <input type="range" min="0" max="100" value="50" aria-label="Before after slider"></div>`:''}
+  <div class="row">${it.outBlob?`<button data-dl="${i}">⬇ Download</button>`:''}
+  <button class="ghost" data-rm="${i}">Remove</button></div>`;
+  q.appendChild(d);
+  const slider=d.querySelector('.compare input');
+  if(slider)slider.oninput=()=>{d.querySelector('.after').style.clipPath=`inset(0 0 0 ${slider.value}%)`};
+ });
+ q.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>download(+b.dataset.dl));
+ q.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{items.splice(+b.dataset.rm,1);render()});
+ $('summary').textContent=items.length?`${items.length} image(s) · ${fmtSize(tot0)} → ${fmtSize(tot1)}`:'';
+}
+function download(i){const it=items[i];if(!it||!it.outBlob)return;
+ const a=document.createElement('a');a.href=it.outUrl;
+ a.download=it.name.replace(/\.[^.]+$/,'')+'-compressed.'+ext[$('fmt').value];
+ document.body.appendChild(a);a.click();a.remove();}
+$('apply').onclick=()=>items.forEach((_,i)=>process(i));
+$('dlAll').onclick=async()=>{for(let i=0;i<items.length;i++){download(i);await new Promise(r=>setTimeout(r,600))}};
+$('clear').onclick=()=>{items=[];render()};
+const presets={web:{fmt:'image/webp',q:75,mode:'width',v:1600},
+ whatsapp:{fmt:'image/jpeg',q:80,mode:'width',v:1600},
+ email:{fmt:'image/jpeg',q:70,mode:'width',v:1200},
+ thumb:{fmt:'image/jpeg',q:75,mode:'width',v:400},
+ hq:{fmt:'image/jpeg',q:92,mode:'none',v:100}};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=presets[b.dataset.p];
+ $('fmt').value=p.fmt;$('quality').value=p.q;$('qv').textContent=p.q;$('mode').value=p.mode;$('rval').value=p.v;
+ items.forEach((_,i)=>process(i));});
+</script></body></html>
