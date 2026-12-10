@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeskLink Pro — Phone + Computer One Desk Studio</title>
+<meta name="description" content="Plan your one-desk setup: device pairing guides, clipboard bridge, file drop, desk layout planner, shortcuts and focus timer.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e8edf7;line-height:1.55}
+a{color:#f2c94c}header{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b1220,#12325e,#0d5c46,#0b1220);background-size:300% 300%;animation:grad 14s ease infinite;padding:44px 20px 34px;text-align:center}
+@keyframes grad{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+header h1{font-size:clamp(30px,6vw,52px);letter-spacing:.5px}header h1 span{color:#f2c94c}
+header p{max-width:720px;margin:10px auto 0;color:#c9d6ee}.badge{display:inline-block;border:1px solid #f2c94c;color:#f2c94c;border-radius:999px;padding:4px 14px;font-size:13px;margin-bottom:14px}
+.stars{position:absolute;inset:0;pointer-events:none}.stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#f2c94c;opacity:.7;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,18,32,.94);backdrop-filter:blur(6px);display:flex;gap:6px;overflow-x:auto;padding:10px;justify-content:flex-start}
+nav button{flex:0 0 auto;background:#16233d;color:#dbe6fa;border:1px solid #2a3d63;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:14px}
+nav button.on{background:#f2c94c;color:#14213d;font-weight:700;border-color:#f2c94c}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 50px}section{display:none;animation:fade .35s ease}section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:#121e35;border:1px solid #24365c;border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h2{font-size:24px;margin-bottom:8px}h3{margin:14px 0 8px;color:#f2c94c}.muted{color:#a9bad6;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+label{font-size:13px;color:#a9bad6;display:block;margin-bottom:5px}
+select,input[type=text],textarea{width:100%;background:#0b1426;color:#e8edf7;border:1px solid #2a3d63;border-radius:10px;padding:11px;font-size:15px}
+textarea{min-height:130px;resize:vertical}
+.btn{background:#f2c94c;color:#14213d;border:none;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+.btn.alt{background:#1d2f52;color:#e8edf7;border:1px solid #35507f}.btn:active{transform:scale(.98)}
+.step{display:flex;gap:12px;padding:12px;border:1px solid #24365c;border-radius:12px;margin-bottom:10px;background:#0e1930}
+.step input{width:20px;height:20px;margin-top:3px;accent-color:#f2c94c}.step b{color:#fff}
+.tag{font-size:11px;background:#0d5c46;color:#bff0dd;border-radius:999px;padding:2px 9px;margin-left:6px;white-space:nowrap}
+#drop{border:2px dashed #35507f;border-radius:16px;padding:38px 16px;text-align:center;color:#a9bad6;cursor:pointer}
+#drop.over{border-color:#f2c94c;color:#f2c94c;background:#16233d}
+.file{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #24365c;border-radius:12px;margin-top:10px;background:#0e1930}
+.file img{width:54px;height:54px;object-fit:cover;border-radius:8px}.file .grow{flex:1;min-width:0;word-break:break-all}
+#stage{position:relative;height:420px;background:radial-gradient(circle at 50% 0,#1a2c4f,#0b1426 70%);border:1px solid #2a3d63;border-radius:16px;overflow:hidden;touch-action:none}
+.dev{position:absolute;border:2px solid #f2c94c;border-radius:10px;background:linear-gradient(160deg,#1d3a6b,#0d5c46);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;cursor:grab;user-select:none;padding:6px}
+.dev.sel{outline:3px solid #fff}
+input[type=range]{width:100%;accent-color:#f2c94c}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #24365c;text-align:left}kbd{background:#0b1426;border:1px solid #35507f;border-bottom-width:3px;border-radius:6px;padding:2px 8px;font-family:inherit}
+#clock{font-size:64px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#0b1426;border-radius:999px;overflow:hidden;margin:14px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0d5c46,#f2c94c);width:100%;transition:width 1s linear}
+footer{text-align:center;color:#8fa3c4;font-size:13px;padding:26px 16px;border-top:1px solid #24365c}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#f2c94c;color:#14213d;font-weight:700;padding:11px 20px;border-radius:999px;display:none;z-index:9}
+@media(max-width:560px){#clock{font-size:48px}#stage{height:340px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="stars" id="stars"></div><div class="badge">MINDFUL DESIGNES STUDIO</div>
+<h1>DeskLink <span>Pro</span></h1>
+<p>Phone + computer, one calm desk. Plan your setup, bridge your clipboard, drop files, design your layout, master shortcuts and focus — all in your browser. Your data stays on your device.</p></header>
+<nav id="tabs">
+<button data-t="setup" class="on">🧭 Setup Planner</button><button data-t="clip">📋 Clipboard Bridge</button><button data-t="files">📂 File Drop</button><button data-t="layout">🖥️ Desk Layout</button><button data-t="keys">⌨️ Shortcuts</button><button data-t="timer">🍅 Focus Timer</button>
+</nav>
+<main>
+<section id="setup" class="on"><div class="card"><h2>🧭 Device Setup Planner</h2>
+<p class="muted">Pick your devices. DeskLink Pro builds an honest step-by-step checklist using built-in and free methods — no fake “magic mirroring” claims. Tick steps off as you go; progress saves on this device.</p>
+<div class="grid" style="margin-top:14px">
+<div><label>Computer</label><select id="pc"><option>Windows</option><option>Mac</option><option>Linux</option></select></div>
+<div><label>Phone / tablet</label><select id="ph"><option>Android</option><option>iPhone</option></select></div>
+<div><label>Main goal</label><select id="goal"><option>Everything</option><option>Screen mirroring</option><option>Clipboard sync</option><option>File transfer</option><option>Notifications</option></select></div>
+</div><button class="btn" onclick="buildPlan()">Build my plan</button>
+<button class="btn alt" onclick="resetPlan()">Reset ticks</button>
+<div id="plan" style="margin-top:16px"></div></div></section>
+
+<section id="clip"><div class="card"><h2>📋 Clipboard Bridge</h2>
+<p class="muted">Paste text here, then copy it, download it, share it, or create a private link that carries the text inside the link itself. Nothing is uploaded — text stays in your browser. Only share the link with people you trust, because whoever opens it can read the text.</p>
+<textarea id="cliptext" placeholder="Paste or type text to move between phone and computer…"></textarea>
+<p class="muted" id="clipcount">0 characters</p>
+<button class="btn" onclick="copyClip()">Copy text</button>
+<button class="btn alt" onclick="shareClip()">Share…</button>
+<button class="btn alt" onclick="downloadClip()">Download .txt</button>
+<button class="btn alt" onclick="linkClip()">Copy private link</button>
+<button class="btn alt" onclick="document.getElementById('cliptext').value='';clipCount()">Clear</button>
+</div></section>
+
+<section id="files"><div class="card"><h2>📂 File Drop Zone</h2>
+<p class="muted">Drop files to preview and re-download them on this device. Files never leave your browser — this is a local staging tray, not cloud storage.</p>
+<div id="drop">📥 Drag &amp; drop files here, or tap to choose<input type="file" id="filein" multiple hidden></div>
+<p class="muted" id="filestat" style="margin-top:10px">No files yet.</p><div id="filelist"></div>
+<button class="btn alt" onclick="clearFiles()">Clear tray</button></div></section>
+
+<section id="layout"><div class="card"><h2>🖥️ Desk Layout Planner</h2>
+<p class="muted">Drag screens around your virtual desk. Tap a screen to select it, resize with the slider, then save or export your layout.</p>
+<div>
+<button class="btn" onclick="addDev('Monitor',220,130)">+ Monitor</button>
+<button class="btn" onclick="addDev('Laptop',180,115)">+ Laptop</button>
+<button class="btn" onclick="addDev('Phone',70,140)">+ Phone</button>
+<button class="btn" onclick="addDev('Tablet',120,160)">+ Tablet</button>
+<button class="btn alt" onclick="delDev()">Remove selected</button></div>
+<div id="stage" style="margin-top:14px"></div>
+<label style="margin-top:12px">Selected screen size</label><input type="range" id="devsize" min="50" max="320" value="180" oninput="resizeDev(this.value)">
+<button class="btn" onclick="saveLayout()">Save layout</button>
+<button class="btn alt" onclick="exportLayout()">Export JSON</button>
+<button class="btn alt" onclick="exportPNG()">Export PNG</button>
+<button class="btn alt" onclick="defaultLayout()">Reset desk</button>
+</div></section>
+
+<section id="keys"><div class="card"><h2>⌨️ Shortcut Cheat Sheets</h2>
+<div class="grid"><div><label>System</label><select id="keyos" onchange="renderKeys()"><option>Windows</option><option>Mac</option><option>Linux</option><option>Android</option><option>iPhone</option></select></div>
+<div><label>Search</label><input type="text" id="keyq" placeholder="e.g. screenshot" oninput="renderKeys()"></div></div>
+<div id="keylist" style="margin-top:12px"></div></div></section>
+
+<section id="timer"><div class="card"><h2>🍅 Focus Timer</h2>
+<p class="muted" style="text-align:center" id="tlabel">Focus session</p><div id="clock">25:00</div>
+<div class="bar"><i id="tbar"></i></div>
+<div style="text-align:center">
+<button class="btn" onclick="setTimer(25,'Focus session')">25 min focus</button>
+<button class="btn alt" onclick="setTimer(5,'Short break')">5 min break</button>
+<button class="btn alt" onclick="setTimer(50,'Deep work')">50 min deep</button><br>
+<button class="btn" id="tbtn" onclick="toggleTimer()">▶ Start</button>
+<button class="btn alt" onclick="setTimer(curMin,curLabel)">↺ Reset</button>
+<p class="muted" id="sessions" style="margin-top:10px">Sessions completed: 0</p></div></div></section>
+</main>
+<footer>DeskLink Pro — Phone + Computer One Desk Studio<br>© 2026 Mindful Designes. Licensed to Mindful Designes. All rights reserved.</footer>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('main section').forEach(s=>s.classList.remove('on'));$(b.dataset.t).classList.add('on')});
+for(let i=0;i<28;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*6)+'s';$('stars').appendChild(s)}
+/* Setup planner */
+const PLANS={
+'Windows|Android':[['Screen mirroring','Open Settings → System → Projecting to this PC on Windows, then use Smart View / Cast on Android to mirror.','Built-in'],['Clipboard & notifications','Install Microsoft Phone Link on Windows and Link to Windows on Android; sign in with the same Microsoft account to sync clipboard, photos and notifications.','Free'],['File transfer','Use Nearby Share / Quick Share for wireless files, or a USB-C cable for large folders.','Built-in'],['Second screen','Use Windows Wireless Display, or a free spacedesk-style display app if your phone supports it — check reviews before installing.','Free option']],
+'Windows|iPhone':[['Screen mirroring','Windows has no built-in AirPlay receiver; use a reputable AirPlay receiver app, or mirror through a browser meeting (join from both devices and share screen).','Honest limit'],['Clipboard sync','Use iCloud for Windows for photos/files, and the Clipboard Bridge tab here for quick text.','Free'],['File transfer','iCloud Drive on both devices, or cable + Windows Photos import.','Built-in'],['Notifications','iPhone notifications do not sync natively to Windows; keep the phone on a stand in view.','Honest limit']],
+'Mac|iPhone':[['Screen mirroring','Use AirPlay: Control Centre on iPhone → Screen Mirroring → your Mac. Sidecar can extend the Mac screen to iPad.','Built-in'],['Clipboard sync','Turn on Handoff (Settings → General → AirPlay & Handoff) with the same Apple ID — copy on one, paste on the other.','Built-in'],['File transfer','AirDrop between iPhone and Mac; iCloud Drive for folders.','Built-in'],['Notifications','Allow notifications mirroring in macOS Settings → Notifications for your iPhone apps.','Built-in']],
+'Mac|Android':[['Screen mirroring','Mac has no built-in Android receiver; use Chrome + a reputable mirroring extension, or a meeting link shared from the phone.','Honest limit'],['Clipboard sync','Use the Clipboard Bridge tab here, or a notes app signed in on both devices.','Free'],['File transfer','Android File Transfer / OpenMTP by cable, or Quick Share to a nearby device; cloud drive for wireless.','Free'],['Notifications','No native sync; use your messaging apps’ web versions in the Mac browser.','Workaround']],
+'Linux|Android':[['Screen mirroring','Use scrcpy (free, open source) over USB or Wi-Fi to mirror and control Android from Linux.','Free'],['Clipboard sync','scrcpy syncs clipboard both ways; KDE Connect also syncs clipboard and notifications.','Free'],['File transfer','KDE Connect or USB file transfer; Syncthing for automatic folder sync.','Free'],['Notifications','KDE Connect shows phone notifications on the desktop.','Free']],
+'Linux|iPhone':[['Screen mirroring','No native AirPlay receiver by default; UxPlay (open source) can receive AirPlay on many distros.','Free option'],['Clipboard sync','Use the Clipboard Bridge tab here, or a shared notes app.','Free'],['File transfer','iCloud web in the browser, or cable with libimobiledevice tools.','Workaround'],['Notifications','No native sync; keep phone visible on a stand.','Honest limit']]};
+function buildPlan(){
+ const pc=$('pc').value,ph=$('ph').value,goal=$('goal').value;
+ let steps=PLANS[pc+'|'+ph]||[];
+ if(goal!=='Everything')steps=steps.filter(s=>s[0].toLowerCase().includes(goal.split(' ')[0].toLowerCase())||goal==='Screen mirroring'&&s[0].includes('mirroring')||goal==='Clipboard sync'&&s[0].includes('Clipboard')||goal==='File transfer'&&s[0].includes('File')||goal==='Notifications'&&s[0].includes('Notification'));
+ if(!steps.length)steps=PLANS[pc+'|'+ph];
+ const saved=JSON.parse(localStorage.getItem('dl-steps')||'{}');
+ $('plan').innerHTML='<h3>Your '+pc+' + '+ph+' plan</h3>'+steps.map((s,i)=>{const id=pc+ph+s[0];return '<div class="step"><input type="checkbox" data-id="'+id+'" '+(saved[id]?'checked':'')+' onchange="tick(this)"><div><b>'+s[0]+'</b><span class="tag">'+s[2]+'</span><div class="muted">'+s[1]+'</div></div></div>'}).join('')+'<p class="muted">Tip: same Wi-Fi network, updated OS, and a phone stand make every method above work better.</p>';
+}
+function tick(c){const s=JSON.parse(localStorage.getItem('dl-steps')||'{}');s[c.dataset.id]=c.checked;localStorage.setItem('dl-steps',JSON.stringify(s))}
+function resetPlan(){localStorage.removeItem('dl-steps');buildPlan();toast('Ticks reset')}
+buildPlan();
+/* Clipboard */
+function clipCount(){$('clipcount').textContent=$('cliptext').value.length+' characters'}
+$('cliptext').addEventListener('input',clipCount);
+if(location.hash.startsWith('#t=')){try{$('cliptext').value=decodeURIComponent(escape(atob(location.hash.slice(3))));clipCount();document.querySelector('[data-t=clip]').click()}catch(e){}}
+async function copyClip(){try{await navigator.clipboard.writeText($('cliptext').value);toast('Copied ✓')}catch(e){$('cliptext').select();document.execCommand('copy');toast('Copied ✓')}}
+async function shareClip(){if(navigator.share){try{await navigator.share({text:$('cliptext').value})}catch(e){}}else copyClip()}
+function downloadClip(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('cliptext').value],{type:'text/plain'}));a.download='desklink-clipboard.txt';a.click()}
+async function linkClip(){const link=location.href.split('#')[0]+'#t='+btoa(unescape(encodeURIComponent($('cliptext').value)));try{await navigator.clipboard.writeText(link);toast('Private link copied ✓')}catch(e){prompt('Copy your private link:',link)}}
+/* Files */
+let tray=[];
+const drop=$('drop');drop.onclick=()=>$('filein').click();
+['dragover','dragenter'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',ev=>addFiles(ev.dataTransfer.files));
+$('filein').onchange=e=>addFiles(e.target.files);
+function addFiles(fs){[...fs].forEach(f=>tray.push({f,url:URL.createObjectURL(f)}));renderFiles()}
+function fmt(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB'}
+function renderFiles(){
+ $('filestat').textContent=tray.length?tray.length+' file(s), '+fmt(tray.reduce((a,x)=>a+x.f.size,0))+' total — stored only in this browser tab.':'No files yet.';
+ $('filelist').innerHTML=tray.map((x,i)=>'<div class="file">'+(x.f.type.startsWith('image/')?'<img src="'+x.url+'">':'<div style="font-size:34px">📄</div>')+'<div class="grow"><b>'+x.f.name.replace(/</g,'&lt;')+'</b><div class="muted">'+fmt(x.f.size)+' • '+(x.f.type||'file')+'</div></div><a class="btn alt" style="text-decoration:none" href="'+x.url+'" download="'+x.f.name.replace(/"/g,'')+'">Download</a><button class="btn alt" onclick="tray.splice('+i+',1);renderFiles()">✕</button></div>').join('');
+}
+function clearFiles(){tray=[];renderFiles()}
+/* Layout */
+let devs=[],sel=null;
+function addDev(name,w,h,x,y){const d={name,w,h,x:x??30+devs.length*36,y:y??40+devs.length*24};devs.push(d);sel=d;drawDevs()}
+function drawDevs(){const st=$('stage');st.innerHTML='';devs.forEach(d=>{const el=document.createElement('div');el.className='dev'+(d===sel?' sel':'');el.style.cssText='left:'+d.x+'px;top:'+d.y+'px;width:'+d.w+'px;height:'+d.h+'px';el.textContent=(d.name==='Phone'?'📱 ':d.name==='Tablet'?'▭ ':'🖥️ ')+d.name;
+ el.onpointerdown=e=>{sel=d;drawDevs();const sx=e.clientX-d.x,sy=e.clientY-d.y;const mv=ev=>{d.x=Math.max(0,Math.min(st.clientWidth-d.w,ev.clientX-sx));d.y=Math.max(0,Math.min(st.clientHeight-d.h,ev.clientY-sy));el.style.left=d.x+'px';el.style.top=d.y+'px'};const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+ st.appendChild(el)});if(sel)$('devsize').value=sel.w}
+function resizeDev(v){if(!sel)return;const r=sel.h/sel.w;sel.w=+v;sel.h=Math.round(v*r);drawDevs()}
+function delDev(){if(sel){devs=devs.filter(d=>d!==sel);sel=devs[0]||null;drawDevs()}}
+function saveLayout(){localStorage.setItem('dl-layout',JSON.stringify(devs));toast('Layout saved ✓')}
+function exportLayout(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(devs,null,2)],{type:'application/json'}));a.download='desklink-layout.json';a.click()}
+function exportPNG(){const c=document.createElement('canvas');c.width=1000;c.height=560;const x=c.getContext('2d');x.fillStyle='#0b1426';x.fillRect(0,0,1000,560);x.fillStyle='#f2c94c';x.font='bold 26px sans-serif';x.fillText('DeskLink Pro — My Desk Layout',30,42);
+ const sx=1000/$('stage').clientWidth,sy=480/$('stage').clientHeight;devs.forEach(d=>{x.fillStyle='#1d3a6b';x.strokeStyle='#f2c94c';x.lineWidth=3;const X=d.x*sx,Y=60+d.y*sy,W=d.w*sx,H=d.h*sy;x.fillRect(X,Y,W,H);x.strokeRect(X,Y,W,H);x.fillStyle='#fff';x.font='16px sans-serif';x.fillText(d.name,X+10,Y+24)});
+ const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='desklink-layout.png';a.click()}
+function defaultLayout(){devs=[];addDev('Monitor',240,140,60,50);addDev('Laptop',190,120,340,90);addDev('Phone',72,144,560,70);sel=devs[0];drawDevs()}
+try{const s=JSON.parse(localStorage.getItem('dl-layout')||'null');if(s&&s.length){devs=s;sel=devs[0];drawDevs()}else defaultLayout()}catch(e){defaultLayout()}
+/* Shortcuts */
+const KEYS={Windows:[['Copy / Paste','Ctrl+C / Ctrl+V'],['Screenshot region','Win+Shift+S'],['Snap window left/right','Win+← / Win+→'],['Task view','Win+Tab'],['Lock PC','Win+L'],['Emoji panel','Win+.'],['Clipboard history','Win+V'],['Dictation','Win+H']],
+Mac:[['Copy / Paste','Cmd+C / Cmd+V'],['Screenshot region','Cmd+Shift+4'],['Spotlight search','Cmd+Space'],['Switch apps','Cmd+Tab'],['Lock Mac','Ctrl+Cmd+Q'],['Emoji panel','Ctrl+Cmd+Space'],['Force quit','Cmd+Option+Esc'],['New Finder window','Cmd+N']],
+Linux:[['Copy / Paste','Ctrl+C / Ctrl+V'],['Screenshot','PrtSc / Shift+PrtSc'],['Terminal','Ctrl+Alt+T'],['Switch windows','Alt+Tab'],['Lock screen','Super+L'],['Show desktop','Super+D'],['Files','Super+E (many distros)'],['Kill app','Alt+F4']],
+Android:[['Screenshot','Power + Volume Down'],['Split screen','Recents → app icon → Split'],['Quick settings','Swipe down twice'],['Assistant','Long-press Home / swipe corner'],['Screen record','Quick settings tile'],['App info','Long-press app → ⓘ']],
+iPhone:[['Screenshot','Side button + Volume Up'],['Control Centre','Swipe down from top-right'],['Reachability','Swipe down on home bar'],['Spotlight','Swipe down on Home Screen'],['Screen record','Control Centre tile'],['Back gesture','Swipe from left edge']]};
+function renderKeys(){const os=$('keyos').value,q=$('keyq').value.toLowerCase();const rows=KEYS[os].filter(r=>!q||r.join(' ').toLowerCase().includes(q));
+ $('keylist').innerHTML=rows.length?'<table>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td><kbd>'+r[1]+'</kbd></td></tr>').join('')+'</table>':'<p class="muted">No shortcut matches.</p>'}
+renderKeys();
+/* Timer */
+let curMin=25,curLabel='Focus session',remain=1500,total=1500,tInt=null,sessions=+localStorage.getItem('dl-sessions')||0;
+function showTimer(){const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');$('clock').textContent=m+':'+s;$('tbar').style.width=(remain/total*100)+'%';$('sessions').textContent='Sessions completed: '+sessions}
+function setTimer(min,label){curMin=min;curLabel=label;remain=total=min*60;clearInterval(tInt);tInt=null;$('tbtn').textContent='▶ Start';$('tlabel').textContent=label;showTimer()}
+function toggleTimer(){if(tInt){clearInterval(tInt);tInt=null;$('tbtn').textContent='▶ Start';return}
+ $('tbtn').textContent='⏸ Pause';tInt=setInterval(()=>{remain--;if(remain<=0){remain=0;clearInterval(tInt);tInt=null;$('tbtn').textContent='▶ Start';sessions++;localStorage.setItem('dl-sessions',sessions);toast('Session complete 🎉');if(navigator.vibrate)navigator.vibrate([150,80,150])}showTimer()},1000)}
+showTimer();
+</script></body></html>
