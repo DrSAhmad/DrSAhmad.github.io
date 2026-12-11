@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KnowledgeVault Studio — Cheatsheet Library by Mindful Designes</title>
+<meta name="description" content="A curated cheatsheet of CLI, web, security, productivity, teaching and business tools. Search, favourite, add notes and export.">
+<style>
+:root{--purple:#3b1470;--purple2:#5b21b6;--gold:#c9a227;--gold2:#e8c766;--bg:#150a2e;--card:#221145;--text:#f5f0ff;--muted:#cbbde8;--line:#4a2d85}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(160deg,var(--bg),#24104d 55%,#170b33);color:var(--text);min-height:100vh}
+header{padding:2.2rem 1rem 1.4rem;text-align:center;background:radial-gradient(ellipse at top,rgba(201,162,39,.28),transparent 60%)}
+h1{margin:.2rem 0;font-size:clamp(1.9rem,5vw,3rem)}h1 span{color:var(--gold2)}
+.tag{color:var(--muted);max-width:640px;margin:.4rem auto}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:.2rem .8rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+main{max-width:1100px;margin:0 auto;padding:1rem}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+input[type=search]{flex:1 1 240px;padding:.75rem 1rem;border-radius:12px;border:1px solid var(--line);background:#1b0d3d;color:var(--text);font-size:1rem}
+button{cursor:pointer;border-radius:999px;border:1px solid var(--line);background:#2a1660;color:var(--text);padding:.55rem 1rem;font-size:.92rem}
+button:hover{border-color:var(--gold)}button.active{background:var(--gold);color:#24104d;font-weight:700;border-color:var(--gold)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.stats{color:var(--muted);font-size:.9rem;margin-bottom:.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem;display:flex;flex-direction:column;gap:.55rem}
+.card:hover{border-color:var(--gold)}
+.card h3{margin:0;font-size:1.15rem}.card p{margin:0;color:var(--muted);line-height:1.45;flex:1}
+.cat{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.row{display:flex;gap:.5rem;align-items:center;justify-content:space-between}
+a.visit{color:#24104d;background:var(--gold);text-decoration:none;font-weight:700;padding:.5rem 1rem;border-radius:999px}
+a.visit:hover{background:var(--gold2)}
+.star{font-size:1.25rem;background:none;border:none;color:var(--muted);padding:.2rem .4rem}
+.star.on{color:var(--gold2)}
+textarea{width:100%;background:#1b0d3d;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.55rem;font-family:inherit;resize:vertical;min-height:2.4rem}
+textarea::placeholder{color:#8f7cc0}
+section.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin-top:1.6rem}
+section.panel h2{margin-top:0;color:var(--gold2)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem}
+.form input,.form select{padding:.7rem;border-radius:10px;border:1px solid var(--line);background:#1b0d3d;color:var(--text);font-size:.95rem;width:100%}
+.empty{text-align:center;color:var(--muted);padding:2.5rem 1rem}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
+footer b{color:var(--gold2)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header>
+<div class="badge">Mindful Designes</div>
+<h1>Knowledge<span>Vault</span> Studio</h1>
+<p class="tag">Your personal cheatsheet library — 66 hand-picked tools for the terminal, the web, security, productivity, teaching and business. Search, star your favourites, add your own notes, and export your vault.</p>
+</header>
+<main>
+<div class="controls">
+<input type="search" id="q" placeholder="Search tools… e.g. password, maths, download" aria-label="Search tools">
+<button id="favToggle" aria-pressed="false">★ Favourites only</button>
+<button id="exportBtn">⬇ Export vault</button>
+<button id="exportFavBtn">⬇ Export favourites</button>
+</div>
+<div class="filters" id="filters"></div>
+<div class="stats" id="stats"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden>No tools match. Try a different search or category.</div>
+
+<section class="panel">
+<h2>Add your own tool</h2>
+<div class="form">
+<input id="newName" placeholder="Tool name">
+<input id="newDesc" placeholder="One-line description">
+<input id="newUrl" placeholder="https://official-site.example" inputmode="url">
+<select id="newCat"></select>
+<button id="addBtn" class="active">+ Add to vault</button>
+</div>
+<p style="color:var(--muted);font-size:.9rem">Your additions, favourites and notes are saved only in this browser (localStorage). Export regularly to keep a backup.</p>
+</section>
+</main>
+<footer><b>KnowledgeVault Studio</b> · An original Mindful Designes cheatsheet. Tool names belong to their owners; links go to official sites.<br>
+© 2026 Mindful Designes. Licensed to Mindful Designes. All rights reserved.</footer>
+<script>
+"use strict";
+const BUILTIN = [{"id": "kv1", "name": "tmux", "desc": "Keep terminal sessions alive and split one window into panes.", "url": "https://github.com/tmux/tmux", "cat": "CLI"}, {"id": "kv2", "name": "fzf", "desc": "Fuzzy-find files and commands from the terminal in seconds.", "url": "https://github.com/junegunn/fzf", "cat": "CLI"}, {"id": "kv3", "name": "ripgrep", "desc": "Search inside folders extremely fast, respecting ignore files.", "url": "https://github.com/BurntSushi/ripgrep", "cat": "CLI"}, {"id": "kv4", "name": "fd", "desc": "A friendly, fast alternative to the classic find command.", "url": "https://github.com/sharkdp/fd", "cat": "CLI"}, {"id": "kv5", "name": "tldr", "desc": "Short, example-first help pages for common commands.", "url": "https://tldr.sh", "cat": "CLI"}, {"id": "kv6", "name": "aria2", "desc": "Download files quickly with resume and multiple connections.", "url": "https://aria2.github.io", "cat": "CLI"}, {"id": "kv7", "name": "curl", "desc": "Send web requests and test APIs from the command line.", "url": "https://curl.se", "cat": "CLI"}, {"id": "kv8", "name": "jq", "desc": "Read, filter and reshape JSON data in the terminal.", "url": "https://jqlang.github.io/jq/", "cat": "CLI"}, {"id": "kv9", "name": "Git", "desc": "Track code changes and collaborate without overwriting work.", "url": "https://git-scm.com", "cat": "CLI"}, {"id": "kv10", "name": "htop", "desc": "See which processes are using CPU and memory, live.", "url": "https://htop.dev", "cat": "CLI"}, {"id": "kv11", "name": "ncdu", "desc": "Find which folders are eating your disk space.", "url": "https://dev.yorhel.nl/ncdu", "cat": "CLI"}, {"id": "kv12", "name": "SSL Labs Test", "desc": "Grade a website's HTTPS setup and spot weak settings.", "url": "https://www.ssllabs.com/ssltest/", "cat": "Web Tools"}, {"id": "kv13", "name": "urlscan.io", "desc": "Safely preview where a suspicious link really goes.", "url": "https://urlscan.io", "cat": "Web Tools"}, {"id": "kv14", "name": "Can I Use", "desc": "Check which browsers support a web feature before using it.", "url": "https://caniuse.com", "cat": "Web Tools"}, {"id": "kv15", "name": "PageSpeed Insights", "desc": "Measure page speed and get concrete fix suggestions.", "url": "https://pagespeed.web.dev", "cat": "Web Tools"}, {"id": "kv16", "name": "TinyPNG", "desc": "Shrink PNG and JPEG images with little visible loss.", "url": "https://tinypng.com", "cat": "Web Tools"}, {"id": "kv17", "name": "Squoosh", "desc": "Compress and convert images right in your browser.", "url": "https://squoosh.app", "cat": "Web Tools"}, {"id": "kv18", "name": "Photopea", "desc": "Edit layered images in the browser, no install needed.", "url": "https://www.photopea.com", "cat": "Web Tools"}, {"id": "kv19", "name": "Excalidraw", "desc": "Sketch diagrams and wireframes with a hand-drawn feel.", "url": "https://excalidraw.com", "cat": "Web Tools"}, {"id": "kv20", "name": "VirusTotal", "desc": "Scan a file or link with many antivirus engines at once.", "url": "https://www.virustotal.com", "cat": "Web Tools"}, {"id": "kv21", "name": "Have I Been Pwned", "desc": "Check if an email appeared in a known data breach.", "url": "https://haveibeenpwned.com", "cat": "Web Tools"}, {"id": "kv22", "name": "GTmetrix", "desc": "Test loading speed and see what slows a page down.", "url": "https://gtmetrix.com", "cat": "Web Tools"}, {"id": "kv23", "name": "Bitwarden", "desc": "Open-source password manager for all your devices.", "url": "https://bitwarden.com", "cat": "Security"}, {"id": "kv24", "name": "KeePassXC", "desc": "Offline password vault stored in a file you control.", "url": "https://keepassxc.org", "cat": "Security"}, {"id": "kv25", "name": "Signal", "desc": "Private messaging with end-to-end encryption by default.", "url": "https://signal.org", "cat": "Security"}, {"id": "kv26", "name": "Tor Browser", "desc": "Browse with stronger privacy against tracking.", "url": "https://www.torproject.org", "cat": "Security"}, {"id": "kv27", "name": "Proton Mail", "desc": "Encrypted email based in Switzerland.", "url": "https://proton.me", "cat": "Security"}, {"id": "kv28", "name": "WireGuard", "desc": "Modern, fast VPN protocol with a small codebase.", "url": "https://www.wireguard.com", "cat": "Security"}, {"id": "kv29", "name": "OpenSSL", "desc": "The toolkit behind most HTTPS certificates and encryption.", "url": "https://www.openssl.org", "cat": "Security"}, {"id": "kv30", "name": "Let's Encrypt", "desc": "Free HTTPS certificates, renewed automatically.", "url": "https://letsencrypt.org", "cat": "Security"}, {"id": "kv31", "name": "Mozilla Observatory", "desc": "Scan a site for common web security headers.", "url": "https://observatory.mozilla.org", "cat": "Security"}, {"id": "kv32", "name": "CyberChef", "desc": "Decode, decrypt and transform data in your browser.", "url": "https://gchq.github.io/CyberChef/", "cat": "Security"}, {"id": "kv33", "name": "Wireshark", "desc": "Inspect network traffic on your own network in detail.", "url": "https://www.wireshark.org", "cat": "Security"}, {"id": "kv34", "name": "Notion", "desc": "Notes, docs and simple databases in one workspace.", "url": "https://www.notion.so", "cat": "Productivity"}, {"id": "kv35", "name": "Obsidian", "desc": "Local markdown notes linked like a personal wiki.", "url": "https://obsidian.md", "cat": "Productivity"}, {"id": "kv36", "name": "Trello", "desc": "Visual boards to move tasks from to-do to done.", "url": "https://trello.com", "cat": "Productivity"}, {"id": "kv37", "name": "Todoist", "desc": "Clean task lists with natural-language due dates.", "url": "https://todoist.com", "cat": "Productivity"}, {"id": "kv38", "name": "Zotero", "desc": "Collect references and cite sources while writing.", "url": "https://www.zotero.org", "cat": "Productivity"}, {"id": "kv39", "name": "Cal.com", "desc": "Open-source booking pages for lessons and meetings.", "url": "https://cal.com", "cat": "Productivity"}, {"id": "kv40", "name": "Google Drive", "desc": "Store and share files with easy collaboration.", "url": "https://drive.google.com", "cat": "Productivity"}, {"id": "kv41", "name": "DeepL", "desc": "High-quality translation that reads naturally.", "url": "https://www.deepl.com", "cat": "Productivity"}, {"id": "kv42", "name": "Grammarly", "desc": "Grammar and clarity checks while you write.", "url": "https://www.grammarly.com", "cat": "Productivity"}, {"id": "kv43", "name": "Pomofocus", "desc": "A simple Pomodoro timer for focused work sprints.", "url": "https://pomofocus.io", "cat": "Productivity"}, {"id": "kv44", "name": "Toggl Track", "desc": "Track time per project to see where hours go.", "url": "https://toggl.com", "cat": "Productivity"}, {"id": "kv45", "name": "Khan Academy", "desc": "Free lessons and practice for maths, science and more.", "url": "https://www.khanacademy.org", "cat": "Teaching"}, {"id": "kv46", "name": "GeoGebra", "desc": "Interactive geometry, algebra and graphing for class.", "url": "https://www.geogebra.org", "cat": "Teaching"}, {"id": "kv47", "name": "Desmos", "desc": "Beautiful graphing calculator students grasp quickly.", "url": "https://www.desmos.com", "cat": "Teaching"}, {"id": "kv48", "name": "WolframAlpha", "desc": "Step-by-step answers for maths and science questions.", "url": "https://www.wolframalpha.com", "cat": "Teaching"}, {"id": "kv49", "name": "PhET Simulations", "desc": "Free interactive science and maths simulations.", "url": "https://phet.colorado.edu", "cat": "Teaching"}, {"id": "kv50", "name": "Quizlet", "desc": "Flashcards and study sets for memorisation.", "url": "https://quizlet.com", "cat": "Teaching"}, {"id": "kv51", "name": "Kahoot!", "desc": "Live quiz games that energise a classroom.", "url": "https://kahoot.com", "cat": "Teaching"}, {"id": "kv52", "name": "Google Classroom", "desc": "Assignments, grading and class communication in one place.", "url": "https://classroom.google.com", "cat": "Teaching"}, {"id": "kv53", "name": "BBC Bitesize", "desc": "Curriculum-aligned revision guides and videos.", "url": "https://www.bbc.co.uk/bitesize", "cat": "Teaching"}, {"id": "kv54", "name": "Duolingo", "desc": "Bite-size language lessons with daily streaks.", "url": "https://www.duolingo.com", "cat": "Teaching"}, {"id": "kv55", "name": "Canva for Education", "desc": "Design worksheets, slides and posters quickly.", "url": "https://www.canva.com/education/", "cat": "Teaching"}, {"id": "kv56", "name": "Gumroad", "desc": "Sell digital products with a simple checkout page.", "url": "https://gumroad.com", "cat": "Business"}, {"id": "kv57", "name": "Stripe", "desc": "Accept card payments and subscriptions online.", "url": "https://stripe.com", "cat": "Business"}, {"id": "kv58", "name": "Shopify", "desc": "Build an online store without coding.", "url": "https://www.shopify.com", "cat": "Business"}, {"id": "kv59", "name": "Systeme.io", "desc": "Funnels, email marketing and courses in one tool.", "url": "https://systeme.io", "cat": "Business"}, {"id": "kv60", "name": "Mailchimp", "desc": "Email campaigns and audience management for small teams.", "url": "https://mailchimp.com", "cat": "Business"}, {"id": "kv61", "name": "Buffer", "desc": "Schedule social posts across platforms from one queue.", "url": "https://buffer.com", "cat": "Business"}, {"id": "kv62", "name": "Google Analytics", "desc": "See who visits your site and what they do.", "url": "https://analytics.google.com", "cat": "Business"}, {"id": "kv63", "name": "Search Console", "desc": "Check how Google indexes and ranks your pages.", "url": "https://search.google.com/search-console", "cat": "Business"}, {"id": "kv64", "name": "HubSpot", "desc": "CRM, marketing and sales tools with a free tier.", "url": "https://www.hubspot.com", "cat": "Business"}, {"id": "kv65", "name": "Zoho", "desc": "Affordable business apps: CRM, books, mail and more.", "url": "https://www.zoho.com", "cat": "Business"}, {"id": "kv66", "name": "Wave", "desc": "Free invoicing and accounting for small businesses.", "url": "https://www.waveapps.com", "cat": "Business"}];
+const CATS = ["All","CLI","Web Tools","Security","Productivity","Teaching","Business"];
+const LS = {fav:"kv_favourites", notes:"kv_notes", custom:"kv_custom"};
+function load(key, fallback){ try{ const v=JSON.parse(localStorage.getItem(key)); return v==null?fallback:v; }catch(e){ return fallback; } }
+function save(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+let favourites = new Set(load(LS.fav, []));
+let notes = load(LS.notes, {});
+let custom = load(LS.custom, []);
+let activeCat = "All", favOnly = false;
+const grid=document.getElementById("grid"), empty=document.getElementById("empty"),
+      stats=document.getElementById("stats"), q=document.getElementById("q"),
+      filters=document.getElementById("filters"), newCat=document.getElementById("newCat");
+CATS.forEach(c=>{
+  const b=document.createElement("button"); b.textContent=c; b.dataset.cat=c;
+  if(c==="All") b.classList.add("active");
+  b.onclick=()=>{ activeCat=c; filters.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x.dataset.cat===c)); render(); };
+  filters.appendChild(b);
+  if(c!=="All"){ const o=document.createElement("option"); o.value=c; o.textContent=c; newCat.appendChild(o); }
+});
+function allEntries(){ return BUILTIN.concat(custom); }
+function esc(s){ return String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+function visible(){
+  const term=q.value.trim().toLowerCase();
+  return allEntries().filter(e=>{
+    if(activeCat!=="All" && e.cat!==activeCat) return false;
+    if(favOnly && !favourites.has(e.id)) return false;
+    if(term && !(e.name+" "+e.desc+" "+e.cat).toLowerCase().includes(term)) return false;
+    return true;
+  });
+}
+function render(){
+  const list=visible();
+  stats.textContent = list.length+" of "+allEntries().length+" tools shown · "+favourites.size+" favourite(s) · "+Object.keys(notes).filter(k=>notes[k]).length+" note(s) saved";
+  empty.hidden = list.length>0;
+  grid.innerHTML = list.map(e=>{
+    const fav=favourites.has(e.id);
+    return '<article class="card"><div class="row"><span class="cat">'+esc(e.cat)+'</span>'+
+      '<button class="star'+(fav?" on":"")+'" data-fav="'+esc(e.id)+'" title="Toggle favourite" aria-label="Toggle favourite for '+esc(e.name)+'">'+(fav?"★":"☆")+'</button></div>'+
+      '<h3>'+esc(e.name)+'</h3><p>'+esc(e.desc)+'</p>'+
+      '<textarea data-note="'+esc(e.id)+'" placeholder="Add your own note…">'+esc(notes[e.id]||"")+'</textarea>'+
+      '<div class="row"><a class="visit" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">Visit official site ↗</a>'+
+      (e.custom?'<button data-del="'+esc(e.id)+'">Delete</button>':"")+'</div></article>';
+  }).join("");
+  grid.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.fav;
+    if(favourites.has(id)) favourites.delete(id); else favourites.add(id);
+    save(LS.fav,[...favourites]); render();
+  });
+  grid.querySelectorAll("[data-note]").forEach(t=>t.oninput=()=>{
+    const id=t.dataset.note;
+    if(t.value.trim()) notes[id]=t.value; else delete notes[id];
+    save(LS.notes,notes);
+  });
+  grid.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    custom=custom.filter(e=>e.id!==b.dataset.del);
+    favourites.delete(b.dataset.del); delete notes[b.dataset.del];
+    save(LS.custom,custom); save(LS.fav,[...favourites]); save(LS.notes,notes); render();
+  });
+}
+q.oninput=render;
+const favToggle=document.getElementById("favToggle");
+favToggle.onclick=()=>{ favOnly=!favOnly; favToggle.classList.toggle("active",favOnly); favToggle.setAttribute("aria-pressed",String(favOnly)); render(); };
+document.getElementById("addBtn").onclick=()=>{
+  const name=document.getElementById("newName").value.trim(),
+        desc=document.getElementById("newDesc").value.trim(),
+        url=document.getElementById("newUrl").value.trim();
+  if(!name||!desc||!/^https?:\/\//i.test(url)){ alert("Please add a name, a one-line description and a full https:// link."); return; }
+  custom.push({id:"custom-"+Date.now(),name:name,desc:desc,url:url,cat:newCat.value,custom:true});
+  save(LS.custom,custom);
+  document.getElementById("newName").value=""; document.getElementById("newDesc").value=""; document.getElementById("newUrl").value="";
+  activeCat="All"; filters.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));
+  q.value=""; render();
+};
+function exportVault(favOnlyExport){
+  const rows=allEntries().filter(e=>!favOnlyExport||favourites.has(e.id));
+  if(!rows.length){ alert("Nothing to export yet — star some favourites first."); return; }
+  let md="# KnowledgeVault Studio — "+(favOnlyExport?"My Favourites":"Full Vault")+"\nExported "+new Date().toLocaleString()+"\n";
+  CATS.slice(1).forEach(c=>{
+    const inCat=rows.filter(e=>e.cat===c); if(!inCat.length) return;
+    md+="\n## "+c+"\n";
+    inCat.forEach(e=>{
+      md+="- ["+e.name+"]("+e.url+") — "+e.desc+(favourites.has(e.id)?" ★":"")+"\n";
+      if(notes[e.id]) md+="  - My note: "+notes[e.id].replace(/\n/g," ")+"\n";
+    });
+  });
+  md+="\n© 2026 Mindful Designes. Licensed to Mindful Designes. All rights reserved.\n";
+  const blob=new Blob([md],{type:"text/markdown"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=favOnlyExport?"knowledgevault-favourites.md":"knowledgevault-export.md";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+document.getElementById("exportBtn").onclick=()=>exportVault(false);
+document.getElementById("exportFavBtn").onclick=()=>exportVault(true);
+render();
+</script></body></html>
