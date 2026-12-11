@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkPilot Studio — Honest Backlink Campaign Planner by Mindful Designes</title>
+<meta name="description" content="Plan legitimate outreach, guest posts and digital PR. No paid links. Campaign builder, prospect tracker, email templates, article briefs.">
+<style>
+:root{--purple:#3b1163;--purple2:#5b21b6;--gold:#c9a227;--gold2:#f3d27a;--bg:#f7f3ff;--card:#fff;--ink:#221533;--muted:#6b5f7d;--ok:#0d7a4f;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#2a0a4a,#3b1163 320px,var(--bg) 320px);color:var(--ink)}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+header{color:#fff;padding:22px 4px}.brand{color:var(--gold2);letter-spacing:.18em;font-size:12px;font-weight:800}
+h1{margin:6px 0;font-size:clamp(30px,6vw,52px)}header p{color:#e9ddff;max-width:760px;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px;color:#fff}.stat b{font-size:26px;display:block;color:var(--gold2)}
+.card{background:var(--card);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 30px rgba(59,17,99,.12)}
+h2{margin:0 0 10px;color:var(--purple)}label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid #ddd3f5;border-radius:10px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+button{background:var(--purple2);color:#fff;border:0;padding:11px 16px;border-radius:999px;font-weight:800;cursor:pointer;margin:6px 6px 0 0}
+button.gold{background:var(--gold);color:#2a1a00}button.ghost{background:#efe8ff;color:var(--purple)}button.danger{background:#fee2e2;color:var(--bad)}
+.note{background:#fff8e1;border-left:5px solid var(--gold);padding:12px;border-radius:10px;line-height:1.5}
+.warn{background:#fef3c7;border-left:5px solid var(--warn);padding:10px;border-radius:8px;margin-top:8px;display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+th{color:var(--purple)}.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#efe8ff;font-size:12px;font-weight:700}
+pre{white-space:pre-wrap;background:#faf7ff;border:1px solid #e9ddff;padding:14px;border-radius:12px;line-height:1.55;font-family:inherit}
+.check li{margin:8px 0;line-height:1.5}.small{color:var(--muted);font-size:13px;line-height:1.5}
+footer{text-align:center;color:var(--muted);padding:26px 10px;line-height:1.6}
+@media(max-width:640px){table{font-size:12px}th:nth-child(3),td:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<header><div class="brand">MINDFUL DESIGNES</div><h1>LinkPilot Studio</h1>
+<p>Plan <b>legitimate</b> outreach, guest posts and digital PR — the honest way to earn backlinks. Build campaigns, track prospects, generate outreach emails and article briefs, and stay inside Google's rules.</p>
+<div class="stats">
+<div class="stat"><b id="sTotal">0</b>Prospects</div><div class="stat"><b id="sContacted">0</b>Contacted</div>
+<div class="stat"><b id="sReplied">0</b>Replied</div><div class="stat"><b id="sLive">0</b>Links live</div>
+<div class="stat"><b id="sRate">0%</b>Reply rate</div></div></header>
+
+<div class="card"><h2>⚠️ Honest promise</h2><div class="note">LinkPilot Studio <b>does not place paid links</b>, sell backlinks, or publish articles on link farms. Paid dofollow links and link schemes violate Google's spam policies and can get a site penalised. This tool helps you earn links through real value: useful content, genuine relationships and digital PR. Your data stays in your browser (localStorage).</div></div>
+
+<div class="card"><h2>1 · Campaign builder</h2><div class="grid">
+<div><label>Campaign name</label><input id="cName" placeholder="e.g. Teaching resources outreach"></div>
+<div><label>Target URL (your page)</label><input id="cUrl" placeholder="https://mindfuldesignes.cv/..."></div>
+<div><label>Main anchor text</label><input id="cAnchor" placeholder="e.g. free maths practice"></div>
+<div><label>Niche</label><select id="cNiche"><option>Education</option><option>Small business</option><option>Islamic / faith</option><option>Health & wellbeing</option><option>Books & publishing</option><option>Technology / AI tools</option><option>Property</option><option>Other</option></select></div>
+<div><label>Your name</label><input id="cFrom" placeholder="Dr. Saghir Ahmad"></div>
+<div><label>Your site / brand</label><input id="cBrand" placeholder="Mindful Designes"></div></div>
+<div class="warn" id="anchorWarn"></div>
+<button class="gold" onclick="saveCampaign()">Save campaign</button>
+<button class="ghost" onclick="anchorIdeas()">Suggest natural anchor variations</button>
+<pre id="anchorOut" style="display:none"></pre></div>
+
+<div class="card"><h2>2 · Prospect tracker</h2><div class="grid">
+<div><label>Website / publication</label><input id="pSite" placeholder="exampleblog.com"></div>
+<div><label>Contact name</label><input id="pContact" placeholder="Editor name"></div>
+<div><label>Contact email</label><input id="pEmail" placeholder="editor@example.com"></div>
+<div><label>Type</label><select id="pType"><option>Guest post</option><option>Resource page</option><option>Digital PR / journalist</option><option>Broken link replacement</option><option>Podcast / interview</option><option>Community / forum (genuine)</option></select></div>
+<div><label>Status</label><select id="pStatus"><option>To research</option><option>Ready to contact</option><option>Contacted</option><option>Replied</option><option>Writing</option><option>Published — link live</option><option>Declined</option></select></div>
+<div><label>Notes</label><input id="pNotes" placeholder="Why this site fits"></div></div>
+<button class="gold" onclick="addProspect()">Add prospect</button>
+<button class="ghost" onclick="exportCSV()">Export CSV</button>
+<button class="danger" onclick="clearAll()">Clear all data</button>
+<div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Site</th><th>Contact</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="small" id="emptyMsg">No prospects yet. Add real, relevant sites where your content genuinely helps their readers.</p></div>
+
+<div class="card"><h2>3 · Outreach email generator</h2>
+<label>Template</label><select id="tKind"><option value="guest">Guest post pitch</option><option value="resource">Resource page suggestion</option><option value="broken">Broken link replacement</option><option value="pr">Digital PR / expert quote</option><option value="follow">Polite follow-up</option></select>
+<label>Article / idea title</label><input id="tTitle" placeholder="e.g. 7 free ways students can practise maths daily">
+<button class="gold" onclick="genEmail()">Generate email</button><button class="ghost" onclick="copyOut('emailOut')">Copy</button>
+<pre id="emailOut">Fill the campaign above, pick a template, then generate.</pre></div>
+
+<div class="card"><h2>4 · Article brief generator</h2>
+<label>Topic</label><input id="bTopic" placeholder="e.g. How small shops can reply to WhatsApp customers faster">
+<button class="gold" onclick="genBrief()">Generate brief</button><button class="ghost" onclick="copyOut('briefOut')">Copy</button>
+<pre id="briefOut">A brief keeps guest articles original, useful and on-topic.</pre></div>
+
+<div class="card"><h2>5 · Google link-scheme rules checklist</h2><ul class="check">
+<li>✅ Earn links with genuinely useful, original content.</li>
+<li>❌ Never buy or sell dofollow links, or exchange links at scale.</li>
+<li>❌ No link farms, PBNs, automated link blasts or fake-brand sites.</li>
+<li>✅ Sponsored/paid placements must use <b>rel="sponsored"</b> or <b>nofollow</b> and be disclosed.</li>
+<li>✅ Vary anchor text naturally — mostly brand and natural phrases, not exact-match keywords.</li>
+<li>✅ Only pitch relevant sites with real readers in your niche.</li>
+<li>✅ Disclose affiliate links clearly to readers.</li>
+<li>❌ No fake reviews, impersonation, or copied articles.</li></ul>
+<p class="small">When in doubt, ask: "Would I still want this link if Google ignored it?" If yes, it is probably legitimate marketing.</p></div>
+
+<footer>LinkPilot Studio by Mindful Designes<br>© 2026 Mindful Designes. Licensed to Mindful Designes. All rights reserved.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let prospects=JSON.parse(localStorage.getItem('linkpilot_prospects')||'[]');
+let campaign=JSON.parse(localStorage.getItem('linkpilot_campaign')||'{}');
+['cName','cUrl','cAnchor','cNiche','cFrom','cBrand'].forEach(k=>{if(campaign[k])$(k).value=campaign[k]});
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persist(){localStorage.setItem('linkpilot_prospects',JSON.stringify(prospects))}
+function saveCampaign(){campaign={};['cName','cUrl','cAnchor','cNiche','cFrom','cBrand'].forEach(k=>campaign[k]=$(k).value.trim());localStorage.setItem('linkpilot_campaign',JSON.stringify(campaign));checkAnchor();alert('Campaign saved in this browser.')}
+function checkAnchor(){const a=$('cAnchor').value.trim();const w=$('anchorWarn');
+ if(a.split(/\s+/).length>=4){w.style.display='block';w.textContent='⚠️ Long exact-match anchor text looks manipulative if repeated. Vary anchors naturally: brand name, page title, and natural phrases like "this guide".';}
+ else w.style.display='none';}
+$('cAnchor').addEventListener('input',checkAnchor);checkAnchor();
+function anchorIdeas(){const a=$('cAnchor').value.trim()||'your page',b=$('cBrand').value.trim()||'Mindful Designes';
+ const out=['Natural anchor variations (rotate, never repeat one exact phrase everywhere):','• '+b+' (brand — use most often)','• '+a,'• this guide','• read more here','• '+b+' guide to '+( $('cNiche').value.toLowerCase()),'• the full article','Rule of thumb: brand/natural anchors for most links; descriptive anchors occasionally.'].join('\n');
+ $('anchorOut').style.display='block';$('anchorOut').textContent=out;}
+function addProspect(){const site=$('pSite').value.trim();if(!site){alert('Enter a website first.');return}
+ prospects.push({site,contact:$('pContact').value.trim(),email:$('pEmail').value.trim(),type:$('pType').value,status:$('pStatus').value,notes:$('pNotes').value.trim(),date:new Date().toISOString().slice(0,10)});
+ persist();render();['pSite','pContact','pEmail','pNotes'].forEach(k=>$(k).value='');}
+function setStatus(i,v){prospects[i].status=v;persist();render()}
+function delP(i){if(confirm('Delete this prospect?')){prospects.splice(i,1);persist();render()}}
+function render(){const tb=$('rows');tb.innerHTML=prospects.map((p,i)=>'<tr><td><b>'+esc(p.site)+'</b><br><span class="small">'+esc(p.notes)+'</span></td><td>'+esc(p.contact)+'<br><span class="small">'+esc(p.email)+'</span></td><td>'+esc(p.type)+'</td><td><select onchange="setStatus('+i+',this.value)">'+['To research','Ready to contact','Contacted','Replied','Writing','Published — link live','Declined'].map(s=>'<option '+(s===p.status?'selected':'')+'>'+s+'</option>').join('')+'</select></td><td><button class="danger" onclick="delP('+i+')">Delete</button></td></tr>').join('');
+ $('emptyMsg').style.display=prospects.length?'none':'block';
+ const c=s=>prospects.filter(p=>p.status===s).length;
+ const contacted=c('Contacted')+c('Replied')+c('Writing')+c('Published — link live')+c('Declined');
+ $('sTotal').textContent=prospects.length;$('sContacted').textContent=contacted;
+ $('sReplied').textContent=c('Replied')+c('Writing')+c('Published — link live');
+ $('sLive').textContent=c('Published — link live');
+ $('sRate').textContent=contacted?Math.round((c('Replied')+c('Writing')+c('Published — link live'))/contacted*100)+'%':'0%';}
+function exportCSV(){const rows=[['Site','Contact','Email','Type','Status','Notes','Date']].concat(prospects.map(p=>[p.site,p.contact,p.email,p.type,p.status,p.notes,p.date]));
+ const csv=rows.map(r=>r.map(x=>'"'+String(x||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='linkpilot-prospects.csv';a.click();}
+function clearAll(){if(confirm('Clear all prospects and campaign from this browser?')){prospects=[];campaign={};localStorage.removeItem('linkpilot_prospects');localStorage.removeItem('linkpilot_campaign');render();}}
+function genEmail(){const kind=$('tKind').value,title=$('tTitle').value.trim()||'an original article for your readers';
+ const from=$('cFrom').value.trim()||'Dr. Saghir Ahmad',brand=$('cBrand').value.trim()||'Mindful Designes',url=$('cUrl').value.trim()||'[your page URL]',niche=$('cNiche').value.toLowerCase();
+ const T={
+ guest:'Subject: Guest article idea — '+title+'\n\nAssalamu alaikum / Hello,\n\nI am '+from+' from '+brand+'. I write practical '+niche+' content and would like to offer your readers an original article: "'+title+'".\n\nIt will be written only for your site, with useful steps your readers can apply immediately. Where relevant, I may reference one resource from my site ('+url+') — only if it genuinely helps the reader.\n\nWould you like me to send an outline first?\n\nKind regards,\n'+from+'\n'+brand,
+ resource:'Subject: A free resource for your readers\n\nHello,\n\nI found your resource page while researching '+niche+' and noticed it helps readers a lot. I have a free resource that may fit: '+url+'\n\nNo pressure at all — please include it only if you feel it genuinely helps your audience.\n\nThank you for the helpful page.\n\n'+from+'\n'+brand,
+ broken:'Subject: Broken link on your page + a helpful replacement\n\nHello,\n\nWhile reading your page I noticed one of the linked resources no longer works. I have a similar free resource that covers the topic: '+url+'\n\nHappy for you to use it as a replacement if it fits, or simply fix the broken link — either way your readers win.\n\nKind regards,\n'+from+'\n'+brand,
+ pr:'Subject: Expert comment available — '+niche+'\n\nHello,\n\nI am '+from+', founder of '+brand+', with experience in '+niche+'. If you are working on a story in this area, I am happy to provide a short expert quote, practical tips, or original insight for your readers.\n\nNo fee and no link required — a mention of '+brand+' is appreciated only if you use the comment.\n\nKind regards,\n'+from,
+ follow:'Subject: Quick follow-up\n\nHello,\n\nJust a polite follow-up on my message below about "'+title+'". I understand editors are busy — a simple yes/no is perfectly fine, and I will not chase further.\n\nThank you for your time.\n\n'+from+'\n'+brand};
+ $('emailOut').textContent=T[kind];}
+function genBrief(){const t=$('bTopic').value.trim()||'[topic]',url=$('cUrl').value.trim()||'[your page URL]',anchor=$('cAnchor').value.trim()||'natural phrase';
+ $('briefOut').textContent=['ARTICLE BRIEF','Topic: '+t,'Audience: real readers of the host site — write for them first, search engines second.','Length: 900–1,400 words, original, never published elsewhere.','','Structure:','1. Hook: the reader problem in 2–3 lines.','2. Why it matters (honest facts, no hype or income promises).','3. Step-by-step practical advice (the main value).','4. Common mistakes to avoid.','5. Short checklist / summary.','6. Gentle closing.','','Linking: at most ONE link to '+url+' with natural anchor (e.g. "'+anchor+'" or brand name), placed where it truly helps. Disclose any affiliate/sponsored relationship.','Images: original or properly licensed only.','Tone: helpful, honest, no keyword stuffing.'].join('\n');}
+function copyOut(id){navigator.clipboard&&navigator.clipboard.writeText($(id).textContent);alert('Copied.');}
+render();
+</script></body></html>
