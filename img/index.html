@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindful Code Studio — Mobile AI Coding Workspace (Demo)</title>
+<meta name="description" content="Mindful Code Studio: an original mobile-first AI coding workspace demo by Mindful Designes. Editor, terminal, AI chat, files and live preview — in your browser.">
+<style>
+:root{
+  --bg:#120826; --bg2:#1b0f3a; --panel:#21124a; --panel2:#2a1760;
+  --ink:#f4efff; --muted:#b9a8e8; --gold:#f5c451; --gold2:#ffd97a;
+  --purple:#7c4dff; --purple2:#9d74ff; --green:#3ddc97; --red:#ff7a90;
+  --line:rgba(255,255,255,.12); --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#3a1c7a 0%,transparent 60%),radial-gradient(800px 500px at -10% 20%,#2a1460 0%,transparent 55%),var(--bg);color:var(--ink);min-height:100vh}
+a{color:var(--gold2)}
+header.top{display:flex;align-items:center;gap:14px;padding:16px 20px;max-width:1180px;margin:0 auto}
+.logo{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--purple),#4a1fa8);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-weight:800;font-size:19px;color:#fff;box-shadow:0 8px 24px rgba(124,77,255,.45);flex:none;overflow:hidden}
+.logo span{font-size:12px}
+.logo span{color:var(--gold)}
+.brand h1{font-size:20px;letter-spacing:.2px}
+.brand p{font-size:12.5px;color:var(--muted)}
+.badge{margin-left:auto;background:rgba(245,196,81,.14);border:1px solid rgba(245,196,81,.5);color:var(--gold2);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.hero{max-width:1180px;margin:0 auto;padding:10px 20px 6px;text-align:center}
+.hero h2{font-size:clamp(28px,5vw,46px);line-height:1.12}
+.hero h2 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--muted);max-width:680px;margin:12px auto 0;font-size:16px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 4px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ink)}
+.chip b{color:var(--gold2)}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 30px}
+.studio{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden}
+.studio-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.22);flex-wrap:wrap}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.studio-bar .title{font-weight:700;font-size:14px}
+.studio-bar .proj{color:var(--muted);font-size:13px}
+.run-btn{margin-left:auto;background:linear-gradient(135deg,var(--gold),#e8a81c);color:#2a1a00;border:0;border-radius:10px;padding:9px 20px;font-weight:800;font-size:14px;cursor:pointer}
+.run-btn:active{transform:scale(.97)}
+.tabs{display:flex;gap:6px;padding:10px 12px 0;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid var(--line);border-bottom:0;color:var(--muted);padding:9px 16px;border-radius:12px 12px 0 0;font-size:14px;font-weight:600;cursor:pointer}
+.tab.active{background:#150a33;color:var(--gold2);border-color:rgba(245,196,81,.45)}
+.panes{border-top:1px solid var(--line);background:#150a33;min-height:430px}
+.pane{display:none}
+.pane.active{display:block}
+/* editor */
+.editor-wrap{display:grid;grid-template-columns:190px 1fr;min-height:430px}
+.files{border-right:1px solid var(--line);padding:14px 10px;background:rgba(0,0,0,.18)}
+.files h3{font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;padding:2px 8px 10px}
+.file{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);padding:8px;border-radius:9px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.file:hover{background:rgba(255,255,255,.06)}
+.file.active{background:rgba(124,77,255,.28);color:#fff}
+.file .ic{flex:none}
+.new-file{margin-top:10px;width:100%;background:rgba(245,196,81,.12);border:1px dashed rgba(245,196,81,.55);color:var(--gold2);padding:8px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
+.code-area{display:flex;flex-direction:column;min-width:0}
+.code-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.code-head b{color:var(--ink)}
+.saved{color:var(--green);font-size:12px}
+textarea#code{flex:1;background:transparent;border:0;outline:0;resize:vertical;color:#e9e2ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.65;padding:16px;min-height:340px;tab-size:2}
+/* terminal */
+.term{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.7;padding:18px;min-height:430px}
+.term .out{white-space:pre-wrap;word-break:break-word}
+.term .ok{color:var(--green)} .term .gold{color:var(--gold2)} .term .dim{color:var(--muted)}
+.term-form{display:flex;gap:8px;align-items:center;margin-top:6px}
+.term-form .prompt{color:var(--green);font-weight:700}
+.term-form input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit;min-width:0}
+.term-hint{color:var(--muted);font-size:12.5px;margin-top:14px;font-family:inherit}
+/* chat */
+.chat{display:flex;flex-direction:column;min-height:430px}
+.chat-log{flex:1;padding:18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;max-height:520px}
+.msg{max-width:82%;padding:12px 15px;border-radius:16px;font-size:14.5px;line-height:1.55}
+.msg.ai{background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:linear-gradient(135deg,var(--purple),#5a2fd6);border-bottom-right-radius:4px;align-self:flex-end}
+.msg .who{display:block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gold2);margin-bottom:5px}
+.msg.me .who{color:#e6dcff}
+.msg code{background:rgba(0,0,0,.35);padding:1px 6px;border-radius:6px;font-size:13px}
+.suggest{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 10px}
+.suggest button{background:rgba(124,77,255,.18);border:1px solid rgba(157,116,255,.5);color:#e6dcff;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer}
+.chat-form{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;color:#fff;padding:12px 14px;font-size:14.5px;outline:0;min-width:0}
+.send-btn{background:linear-gradient(135deg,var(--gold),#e8a81c);color:#2a1a00;border:0;border-radius:12px;padding:0 20px;font-weight:800;cursor:pointer}
+/* preview */
+.preview-wrap{padding:18px}
+.phone{max-width:400px;margin:0 auto;background:#fff;border-radius:30px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.phone iframe{width:100%;height:520px;border:0;border-radius:22px;background:#fff;display:block}
+.preview-note{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+/* sections */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .ic{font-size:26px}
+.card h3{margin:10px 0 8px;font-size:17px}
+.card p{color:var(--muted);font-size:14.5px;line-height:1.6}
+.agents{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.agent{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:14px}
+.agent b{color:var(--gold2)}
+.disclaimer{margin-top:26px;background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.4);border-radius:var(--radius);padding:18px 20px;font-size:14px;line-height:1.65;color:#ffe9b8}
+footer{max-width:1180px;margin:0 auto;padding:8px 20px 34px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+@media(max-width:640px){
+  .editor-wrap{grid-template-columns:1fr}
+  .files{display:flex;flex-wrap:wrap;gap:4px;border-right:0;border-bottom:1px solid var(--line);align-items:center}
+  .files h3{width:100%}
+  .file{width:auto}
+  .new-file{width:auto;margin-top:0}
+  .msg{max-width:92%}
+  .badge{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="logo">M<span>&lt;/&gt;</span></div>
+  <div class="brand">
+    <h1>Mindful Code Studio</h1>
+    <p>by Mindful Designes · Dr. Saghir Ahmad</p>
+  </div>
+  <div class="badge">✦ Interactive demo</div>
+</header>
+
+<section class="hero">
+  <h2>Your AI coding workspace,<br><em>right in your pocket.</em></h2>
+  <p>Edit code, chat with an AI assistant, use a terminal and preview your app — all from your phone. No laptop needed to start building.</p>
+  <div class="chips">
+    <span class="chip">📝 <b>Code editor</b></span>
+    <span class="chip">🤖 <b>AI chat</b></span>
+    <span class="chip">⌨️ <b>Terminal</b></span>
+    <span class="chip">📁 <b>Files &amp; Git</b></span>
+    <span class="chip">📱 <b>Live preview</b></span>
+  </div>
+</section>
+
+<main>
+  <div class="studio" id="studio">
+    <div class="studio-bar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="title">Mindful Code Studio</span>
+      <span class="proj">— my-first-app</span>
+      <button class="run-btn" id="runBtn" type="button">▶ Run</button>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-pane="editor" type="button">📝 Editor</button>
+      <button class="tab" data-pane="chat" type="button">🤖 AI Chat</button>
+      <button class="tab" data-pane="terminal" type="button">⌨️ Terminal</button>
+      <button class="tab" data-pane="preview" type="button">📱 Preview</button>
+    </div>
+
+    <div class="panes">
+      <!-- EDITOR -->
+      <section class="pane active" id="pane-editor">
+        <div class="editor-wrap">
+          <aside class="files">
+            <h3>Files</h3>
+            <div id="fileList"></div>
+            <button class="new-file" id="newFileBtn" type="button">+ New file</button>
+          </aside>
+          <div class="code-area">
+            <div class="code-head">
+              <b id="currentFile">index.html</b>
+              <span id="fileMeta">HTML · editable</span>
+              <span class="saved" id="savedNote">● saved in browser</span>
+            </div>
+            <textarea id="code" spellcheck="false" aria-label="Code editor"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI CHAT -->
+      <section class="pane" id="pane-chat">
+        <div class="chat">
+          <div class="chat-log" id="chatLog"></div>
+          <div class="suggest">
+            <button type="button" data-q="Build me a landing page">Build me a landing page</button>
+            <button type="button" data-q="Explain this code">Explain this code</button>
+            <button type="button" data-q="Fix my bug">Fix my bug</button>
+            <button type="button" data-q="Add a contact form">Add a contact form</button>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <input id="chatInput" type="text" placeholder="Ask the AI assistant… (demo replies)" autocomplete="off">
+            <button class="send-btn" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TERMINAL -->
+      <section class="pane" id="pane-terminal">
+        <div class="term">
+          <div class="out" id="termOut"></div>
+          <form class="term-form" id="termForm">
+            <span class="prompt">mindful@studio:~$</span>
+            <input id="termInput" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal input">
+          </form>
+          <p class="term-hint">Try: <b>help</b> · <b>ls</b> · <b>run</b> · <b>git status</b> · <b>clear</b></p>
+        </div>
+      </section>
+
+      <!-- PREVIEW -->
+      <section class="pane" id="pane-preview">
+        <div class="preview-wrap">
+          <div class="phone"><iframe id="previewFrame" title="App preview" sandbox="allow-scripts"></iframe></div>
+          <p class="preview-note">Live preview of <b>index.html</b> — edit the code, press <b>▶ Run</b>, and see it here instantly.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="ic">📱</div>
+      <h3>Code anywhere</h3>
+      <p>A full workspace that fits your phone: editor, files, terminal and preview in one place — start an idea on the bus, finish it at home.</p>
+    </div>
+    <div class="card">
+      <div class="ic">🤖</div>
+      <h3>AI pair programmer</h3>
+      <p>Describe what you want in plain words. The assistant drafts code, explains errors and suggests the next step — you stay in control.</p>
+    </div>
+    <div class="card">
+      <div class="ic">🚀</div>
+      <h3>Run &amp; preview instantly</h3>
+      <p>One tap on Run renders your page in a phone frame, so you see exactly what your visitors will see.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>🤝 Works with your favourite AI agents</h3>
+    <p>In the full version, connect the coding agents you already use:</p>
+    <div class="agents">
+      <span class="agent"><b>Antigravity</b> agent</span>
+      <span class="agent"><b>Claude Code</b></span>
+      <span class="agent"><b>Codex</b></span>
+      <span class="agent"><b>OpenCode</b></span>
+      <span class="agent"><b>Git</b> built in</span>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <b>Honest demo note:</b> Mindful Code Studio above is an interactive <b>demo</b>. The editor, files, terminal replies, AI chat and preview all run locally in your browser — no real AI agents, servers, accounts or payments are connected, and nothing you type is sent anywhere. It shows the experience we are building, not a live coding service yet.
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 Mindful Designes · Dr. Saghir Ahmad</span>
+  <span>Demo build — original design, made with care 💜</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var DEFAULT_FILES = {
+    "index.html": [
+      "<!DOCTYPE html>",
+      "<html>",
+      "<head>",
+      "  <meta charset=\"utf-8\">",
+      "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "  <title>My First App</title>",
+      "  <link rel=\"stylesheet\" href=\"style.css\">",
+      "</head>",
+      "<body>",
+      "  <h1>Assalamu Alaikum! 👋</h1>",
+      "  <p>I built this page on my phone with",
+      "     <b>Mindful Code Studio</b>.</p>",
+      "  <button onclick=\"greet()\">Tap me</button>",
+      "  <p id=\"msg\"></p>",
+      "  <script src=\"app.js\"><\/script>",
+      "</body>",
+      "</html>"
+    ].join("\n"),
+    "style.css": [
+      "body {",
+      "  font-family: system-ui, sans-serif;",
+      "  background: linear-gradient(160deg, #2a1460, #120826);",
+      "  color: #f4efff;",
+      "  text-align: center;",
+      "  padding: 48px 22px;",
+      "}",
+      "h1 { color: #f5c451; }",
+      "button {",
+      "  background: #f5c451; color: #2a1a00;",
+      "  border: 0; border-radius: 12px;",
+      "  padding: 13px 28px; font-size: 16px;",
+      "  font-weight: 700; cursor: pointer;",
+      "}"
+    ].join("\n"),
+    "app.js": [
+      "function greet() {",
+      "  document.getElementById('msg').textContent =",
+      "    'MashaAllah — it works! 🎉';",
+      "}"
+    ].join("\n"),
+    "README.md": [
+      "# my-first-app",
+      "",
+      "Built with Mindful Code Studio (demo).",
+      "",
+      "- Edit index.html, style.css, app.js",
+      "- Press ▶ Run to preview",
+      "- Ask the AI chat for ideas"
+    ].join("\n")
+  };
+  var ICONS = {html:"🌐", css:"🎨", js:"⚡", md:"📄", txt:"📄", json:"🧩"};
+  function iconFor(name){ var ext = name.split(".").pop().toLowerCase(); return ICONS[ext] || "📄"; }
+  function langFor(name){
+    var ext = name.split(".").pop().toLowerCase();
+    return {html:"HTML",css:"CSS",js:"JavaScript",md:"Markdown",json:"JSON",txt:"Text"}[ext] || "Text";
+  }
+
+  var files = {};
+  try {
+    var saved = JSON.parse(localStorage.getItem("mcs-files") || "null");
+    files = (saved && typeof saved === "object" && Object.keys(saved).length) ? saved : Object.assign({}, DEFAULT_FILES);
+  } catch(e){ files = Object.assign({}, DEFAULT_FILES); }
+  var current = files["index.html"] !== undefined ? "index.html" : Object.keys(files)[0];
+
+  var fileList = document.getElementById("fileList");
+  var codeEl = document.getElementById("code");
+  var currentFileEl = document.getElementById("currentFile");
+  var fileMetaEl = document.getElementById("fileMeta");
+  var savedNote = document.getElementById("savedNote");
+
+  function persist(){
+    try { localStorage.setItem("mcs-files", JSON.stringify(files)); } catch(e){}
+    savedNote.textContent = "● saved in browser";
+  }
+  function renderFiles(){
+    fileList.innerHTML = "";
+    Object.keys(files).forEach(function(name){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "file" + (name === current ? " active" : "");
+      b.innerHTML = "<span class=\"ic\">" + iconFor(name) + "</span><span></span>";
+      b.lastChild.textContent = name;
+      b.addEventListener("click", function(){ openFile(name); });
+      fileList.appendChild(b);
+    });
+  }
+  function openFile(name){
+    files[current] = codeEl.value;
+    current = name;
+    codeEl.value = files[name] || "";
+    currentFileEl.textContent = name;
+    fileMetaEl.textContent = langFor(name) + " · editable";
+    renderFiles(); persist();
+  }
+  codeEl.value = files[current] || "";
+  currentFileEl.textContent = current;
+  fileMetaEl.textContent = langFor(current) + " · editable";
+  renderFiles();
+
+  var saveTimer = null;
+  codeEl.addEventListener("input", function(){
+    files[current] = codeEl.value;
+    savedNote.textContent = "● editing…";
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(persist, 500);
+  });
+  codeEl.addEventListener("keydown", function(e){
+    if (e.key === "Tab"){
+      e.preventDefault();
+      var s = codeEl.selectionStart;
+      codeEl.setRangeText("  ", s, codeEl.selectionEnd, "end");
+      codeEl.dispatchEvent(new Event("input"));
+    }
+  });
+
+  document.getElementById("newFileBtn").addEventListener("click", function(){
+    var name = prompt("New file name (e.g. about.html):", "page" + (Object.keys(files).length + 1) + ".html");
+    if (!name) return;
+    name = name.trim().replace(/[^\w.\-]/g, "-");
+    if (!name) return;
+    if (files[name] !== undefined){ openFile(name); return; }
+    files[name] = name.endsWith(".html")
+      ? "<!DOCTYPE html>\n<html>\n<body>\n  <h1>" + name + "</h1>\n</body>\n</html>"
+      : "// " + name + "\n";
+    openFile(name);
+    termPrint("created " + name, "ok");
+  });
+
+  /* tabs */
+  var tabs = document.querySelectorAll(".tab");
+  function showPane(id){
+    tabs.forEach(function(t){ t.classList.toggle("active", t.dataset.pane === id); });
+    document.querySelectorAll(".pane").forEach(function(p){
+      p.classList.toggle("active", p.id === "pane-" + id);
+    });
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ showPane(t.dataset.pane); }); });
+
+  /* run / preview */
+  var frame = document.getElementById("previewFrame");
+  function buildPreview(){
+    files[current] = codeEl.value; persist();
+    var html = files["index.html"] || "<p>No index.html file.</p>";
+    if (files["style.css"]){
+      html = html.replace(/<link[^>]*style\.css[^>]*>/i, "<style>" + files["style.css"] + "<\/style>");
+      if (html.indexOf("<style>") === -1) html = html.replace(/<\/head>/i, "<style>" + files["style.css"] + "<\/style></head>");
+    }
+    if (files["app.js"]){
+      html = html.replace(/<script[^>]*app\.js[^>]*><\/script>/i, "<script>" + files["app.js"] + "<\/script>");
+      if (html.indexOf(files["app.js"].slice(0, 20)) === -1) html = html.replace(/<\/body>/i, "<script>" + files["app.js"] + "<\/script></body>");
+    }
+    frame.srcdoc = html;
+  }
+  document.getElementById("runBtn").addEventListener("click", function(){
+    buildPreview();
+    showPane("preview");
+    termPrint("▶ preview updated — index.html rendered in phone frame", "ok");
+  });
+  buildPreview();
+
+  /* terminal */
+  var termOut = document.getElementById("termOut");
+  function termPrint(text, cls){
+    var div = document.createElement("div");
+    if (cls) div.className = cls;
+    div.textContent = text;
+    termOut.appendChild(div);
+  }
+  termPrint("Mindful Code Studio terminal (demo)", "gold");
+  termPrint("Type 'help' to see commands. Nothing here runs on a real server.", "dim");
+  function runCommand(raw){
+    var cmd = raw.trim();
+    termPrint("mindful@studio:~$ " + cmd);
+    if (!cmd) return;
+    var parts = cmd.split(/\s+/), base = parts[0].toLowerCase();
+    if (base === "help"){
+      termPrint("help · ls · cat <file> · run · git status · whoami · date · clear", "dim");
+    } else if (base === "ls"){
+      termPrint(Object.keys(files).join("   "));
+    } else if (base === "cat"){
+      var f = parts[1];
+      if (f && files[f] !== undefined) termPrint(files[f]);
+      else termPrint("cat: " + (f || "") + ": no such file (demo)", "dim");
+    } else if (base === "run" || cmd === "npm start"){
+      buildPreview(); showPane("preview");
+      termPrint("▶ preview updated", "ok");
+    } else if (base === "git"){
+      termPrint("On branch main (demo)\nChanges saved in your browser only.", "dim");
+    } else if (base === "whoami"){
+      termPrint("mindful-developer 💜");
+    } else if (base === "date"){
+      termPrint(new Date().toString());
+    } else if (base === "clear"){
+      termOut.innerHTML = "";
+    } else if (base === "echo"){
+      termPrint(parts.slice(1).join(" "));
+    } else {
+      termPrint(base + ": command not found in demo — try 'help'", "dim");
+    }
+    termOut.scrollIntoView({block:"end"});
+  }
+  document.getElementById("termForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var input = document.getElementById("termInput");
+    runCommand(input.value);
+    input.value = "";
+  });
+
+  /* AI chat (demo replies) */
+  var chatLog = document.getElementById("chatLog");
+  function addMsg(who, html, cls){
+    var div = document.createElement("div");
+    div.className = "msg " + cls;
+    var label = document.createElement("span");
+    label.className = "who";
+    label.textContent = who;
+    div.appendChild(label);
+    var body = document.createElement("span");
+    body.innerHTML = html;
+    div.appendChild(body);
+    chatLog.appendChild(div);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    return div;
+  }
+  function esc(s){ return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  addMsg("AI Assistant · demo",
+    "Assalamu Alaikum! 👋 I'm your demo coding assistant. Ask me to build a page, explain code, or fix a bug — I'll show you how the full studio will feel.", "ai");
+
+  function aiReply(q){
+    var s = q.toLowerCase();
+    if (s.indexOf("landing") > -1 || s.indexOf("build") > -1 || s.indexOf("page") > -1){
+      return "Great idea! Here's my plan:<br>1️⃣ Hero with your headline in <code>index.html</code><br>2️⃣ Purple/gold styling in <code>style.css</code><br>3️⃣ A tap interaction in <code>app.js</code><br>I've drafted it in your files — press <b>▶ Run</b> to preview. (Demo: edit the code yourself to make it yours!)";
+    }
+    if (s.indexOf("explain") > -1){
+      return "Of course! <code>index.html</code> is the structure (headings, button), <code>style.css</code> is the look (colours, spacing), and <code>app.js</code> is the behaviour — the <code>greet()</code> function runs when the button is tapped. Want me to explain any single line?";
+    }
+    if (s.indexOf("bug") > -1 || s.indexOf("fix") > -1 || s.indexOf("error") > -1){
+      return "Let's debug together 🔍 Common phone-coding bugs: a missing closing tag, a typo in an <code>id</code>, or an unclosed bracket. Tell me what you expected vs what happened, and check the Terminal tab — in the full studio I'd read the real error for you.";
+    }
+    if (s.indexOf("form") > -1 || s.indexOf("contact") > -1){
+      return "A contact form needs three parts: name + email inputs, a message box, and a send button. Try adding this to <code>index.html</code>:<br><code>&lt;input placeholder=\"Your name\"&gt;</code><br><code>&lt;button&gt;Send&lt;/button&gt;</code><br>Then press <b>▶ Run</b> to see it.";
+    }
+    if (s.indexOf("hello") > -1 || s.indexOf("salam") > -1 || s.indexOf("hi") === 0){
+      return "Wa Alaikum Assalam! 🌙 Ready to build something today? Try a suggestion below, or ask me anything about your code.";
+    }
+    return "Good question! In this demo I reply with prepared guidance, but in the full Mindful Code Studio a real AI agent would read your files and write the code with you. Meanwhile, try: <b>“Build me a landing page”</b> or <b>“Explain this code”</b>.";
+  }
+  function askAI(q){
+    if (!q.trim()) return;
+    addMsg("You", esc(q), "me");
+    var typing = addMsg("AI Assistant · demo", "Thinking… ✦", "ai");
+    setTimeout(function(){
+      typing.querySelector("span:last-child").innerHTML = aiReply(q);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }, 650);
+  }
+  document.getElementById("chatForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var input = document.getElementById("chatInput");
+    askAI(input.value);
+    input.value = "";
+  });
+  document.querySelectorAll(".suggest button").forEach(function(b){
+    b.addEventListener("click", function(){ askAI(b.dataset.q); });
+  });
+})();
+</script>
+</body>
+</html>
