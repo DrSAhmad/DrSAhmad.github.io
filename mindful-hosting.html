@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mindful Hosting — Free Server & VPS Demo</title>
+<meta name="description" content="Original Mindful Designes demo for free game servers and VPS hosting. Demo only — no real servers are created.">
+<style>
+:root{--bg:#0d0a1f;--panel:#171233;--panel2:#1e1845;--line:#342a6b;--text:#f5f2ff;--muted:#b9b0dd;--purple:#7c3aed;--violet:#a855f7;--gold:#f5c451;--green:#34d399;--red:#fb7185;--blue:#60a5fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#4c1d95 0,transparent 55%),radial-gradient(700px 420px at -10% 20%,#312e81 0,transparent 50%),var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(13,10,31,.82);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.2px}
+.logo{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--purple),var(--violet));color:#fff;font-size:20px;line-height:1;box-shadow:0 10px 30px rgba(124,58,237,.45)}
+.logo span{color:var(--gold);font-family:Georgia,serif;font-style:italic;font-size:17px;margin-left:1px}.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:2px}
+.links{display:flex;gap:22px;color:var(--muted);font-weight:650;font-size:14px}.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font-weight:850;cursor:pointer;background:linear-gradient(135deg,var(--purple),var(--violet));color:white;box-shadow:0 12px 28px rgba(124,58,237,.35)}
+.btn.gold{background:linear-gradient(135deg,#d97706,var(--gold));color:#231400}.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--text)}.btn.small{padding:8px 12px;border-radius:10px;font-size:13px}
+.hero{padding:72px 0 46px;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:7px 11px;border-radius:999px;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,72px);line-height:.98;margin:18px 0}h1 em{color:var(--gold);font-family:Georgia,serif}.lead{color:var(--muted);font-size:18px;line-height:1.65;max-width:620px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}.stat{border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:16px;padding:16px}.stat b{font-size:24px}.stat span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.console{background:#080617;border:1px solid #2b2160;border-radius:18px;padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.75;min-height:300px;color:#c4b5fd;overflow:auto}
+.console .ok{color:var(--green)}.console .gold{color:var(--gold)}.console .dim{color:#7c739f}
+section{padding:54px 0}.section-head{max-width:720px;margin-bottom:26px}.section-head h2{font-size:clamp(30px,4vw,44px);margin:0 0 10px}.section-head p{color:var(--muted);line-height:1.65}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature .icon{font-size:28px}.feature h3{margin:12px 0 8px}.feature p,.plan li{color:var(--muted);line-height:1.6}
+.plan{position:relative}.plan.pop{border-color:var(--gold);transform:translateY(-6px)}.badge{position:absolute;top:-13px;right:18px;background:var(--gold);color:#231400;font-weight:900;font-size:11px;padding:6px 10px;border-radius:999px}.price{font-size:42px;font-weight:950}.price small{font-size:14px;color:var(--muted)}.plan ul{padding-left:19px}.plan .btn{width:100%}
+.dashboard{display:grid;grid-template-columns:250px 1fr;gap:0;overflow:hidden;padding:0}.side{background:rgba(0,0,0,.22);border-right:1px solid var(--line);padding:22px}.side button{display:block;width:100%;text-align:left;background:transparent;color:var(--muted);border:0;padding:11px 12px;border-radius:10px;font-weight:750;cursor:pointer}.side button.active,.side button:hover{background:rgba(124,58,237,.22);color:#fff}
+.main{padding:24px}.main h3{margin-top:0}.server{display:flex;justify-content:space-between;gap:16px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:16px;padding:16px;margin:12px 0}.server small{color:var(--muted)}.pill{font-size:11px;font-weight:900;padding:5px 9px;border-radius:999px;background:rgba(52,211,153,.15);color:var(--green)}.pill.off{background:rgba(251,113,133,.14);color:var(--red)}
+.meter{height:8px;background:#241b52;border-radius:99px;overflow:hidden;margin-top:7px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:99px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:13px;font-weight:800;color:var(--muted)}input,select{width:100%;margin-top:7px;background:#0f0b2a;border:1px solid var(--line);color:#fff;border-radius:11px;padding:12px;font:inherit}
+.notice{border:1px solid rgba(245,196,81,.45);background:rgba(245,196,81,.09);color:#fde68a;border-radius:14px;padding:14px 16px;line-height:1.55}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;right:18px;bottom:18px;background:#1e1845;border:1px solid var(--gold);color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.4);opacity:0;transform:translateY(10px);transition:.25s;max-width:340px}.toast.show{opacity:1;transform:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:42px}.grid3{grid-template-columns:1fr}.dashboard{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line)}.links{display:none}.form{grid-template-columns:1fr}.plan.pop{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><div class="logo">D<span>m</span></div><div>Mindful Hosting<small>MINDFUL DESIGNES</small></div></a>
+<nav class="links"><a href="#features">Features</a><a href="#plans">Plans</a><a href="#dashboard">Dashboard</a><a href="#regions">Regions</a></nav>
+<a class="btn small" href="#dashboard">Open demo</a>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<div>
+<span class="eyebrow">● Free tier demo · No card</span>
+<h1>Calm hosting for <em>servers</em> that just work.</h1>
+<p class="lead">Launch a game server or small VPS from one clean dashboard. Pick a region, choose your resources, watch it boot — and keep full control from your phone.</p>
+<div class="cta"><a class="btn gold" href="#dashboard">Create free server →</a><a class="btn ghost" href="#plans">View plans</a></div>
+<div class="stats">
+<div class="stat"><b>60s</b><span>demo boot time</span></div>
+<div class="stat"><b>3</b><span>regions</span></div>
+<div class="stat"><b>$0</b><span>starter plan</span></div>
+</div>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><b>Live console</b><span class="pill">● ONLINE</span></div>
+<div class="console" id="console">
+<div><span class="dim">[mindful]</span> provisioning node eu-west-1…</div>
+<div><span class="ok">✓</span> image ready · container started</div>
+<div><span class="ok">✓</span> ports allocated · firewall on</div>
+<div><span class="gold">→</span> server address: play.mindful.host:25565</div>
+<div><span class="dim">[backup]</span> snapshot scheduled daily 03:00</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+<div><small style="color:var(--muted)">CPU</small><div class="meter"><i style="width:38%"></i></div></div>
+<div><small style="color:var(--muted)">RAM</small><div class="meter"><i style="width:56%"></i></div></div>
+</div>
+</div>
+</div>
+
+<section id="features">
+<div class="section-head"><h2>Everything in one quiet dashboard</h2><p>No clutter, no surprise panels. The essentials a small community, classroom or indie project actually needs.</p></div>
+<div class="grid3">
+<article class="card feature"><div class="icon">🎮</div><h3>Game servers</h3><p>One-click templates for popular games, easy player slots, mod/plugin folders and a friendly console.</p></article>
+<article class="card feature"><div class="icon">🖥️</div><h3>Small VPS</h3><p>Root access, SSH keys, snapshots and reinstall in minutes for bots, sites and learning projects.</p></article>
+<article class="card feature"><div class="icon">🛡️</div><h3>Backups & safety</h3><p>Daily snapshots, two-factor sign-in, activity log and clear abuse rules to keep nodes healthy.</p></article>
+</div>
+</section>
+
+<section id="plans">
+<div class="section-head"><h2>Simple plans</h2><p>Start free. Upgrade only when your community grows. Prices below are demo placeholders for this concept page.</p></div>
+<div class="grid3">
+<article class="card plan"><h3>Seed</h3><div class="price">$0<small>/month</small></div><ul><li>1 game server</li><li>1 GB RAM · 5 GB disk</li><li>Community support</li><li>Weekly backup</li></ul><button class="btn ghost" onclick="choosePlan('Seed')">Start free</button></article>
+<article class="card plan pop"><span class="badge">MOST POPULAR</span><h3>Grove</h3><div class="price">$4<small>/month</small></div><ul><li>3 servers or 1 VPS</li><li>4 GB RAM · 40 GB SSD</li><li>Daily backups</li><li>Priority queue</li></ul><button class="btn gold" onclick="choosePlan('Grove')">Choose Grove</button></article>
+<article class="card plan"><h3>Summit</h3><div class="price">$9<small>/month</small></div><ul><li>8 servers or 2 VPS</li><li>8 GB RAM · 100 GB SSD</li><li>Hourly snapshots</li><li>Private node seat</li></ul><button class="btn ghost" onclick="choosePlan('Summit')">Choose Summit</button></article>
+</div>
+</section>
+
+<section id="dashboard">
+<div class="section-head"><h2>Dashboard demo</h2><p>Try it: create a server, start/stop it, and watch the console. This is a front-end demo — nothing is provisioned and no data leaves your browser.</p></div>
+<div class="card dashboard">
+<aside class="side">
+<b>👋 Salam, Leader</b>
+<p style="color:var(--muted);font-size:13px">Plan: <b style="color:var(--gold)">Seed · Free</b><br>Credits: 120 pts</p>
+<button class="active">▦ My servers</button><button onclick="toast('Backups page is part of the full product concept.')">⛨ Backups</button><button onclick="toast('Billing is disabled in this demo.')">◈ Billing</button><button onclick="toast('Settings are disabled in this demo.')">⚙ Settings</button>
+</aside>
+<div class="main">
+<h3>My servers</h3>
+<div id="servers"></div>
+<h3 style="margin-top:28px">Create a server</h3>
+<form class="form" id="createForm">
+<label>Server name<input id="srvName" required maxlength="32" placeholder="e.g. Class Minecraft"></label>
+<label>Type<select id="srvType"><option>Game server</option><option>VPS</option><option>Bot hosting</option></select></label>
+<label>Region<select id="srvRegion"><option>Europe — Frankfurt</option><option>United Kingdom — London</option><option>United States — Virginia</option></select></label>
+<label>RAM<select id="srvRam"><option>1 GB</option><option>2 GB</option><option>4 GB</option></select></label>
+<button class="btn gold" type="submit">＋ Create free server</button>
+</form>
+<p class="notice" style="margin-top:18px"><b>Honest demo note:</b> Mindful Hosting here is an original concept/demo by Mindful Designes. It does not create real servers, take payments, or store accounts.</p>
+</div>
+</div>
+</section>
+
+<section id="regions">
+<div class="section-head"><h2>Regions</h2><p>Choose the closest region for lower ping.</p></div>
+<div class="grid3">
+<article class="card feature"><div class="icon">🇩🇪</div><h3>Frankfurt</h3><p>Best for Europe, Middle East and Pakistan routes.</p></article>
+<article class="card feature"><div class="icon">🇬🇧</div><h3>London</h3><p>Best for UK and Western Europe players.</p></article>
+<article class="card feature"><div class="icon">🇺🇸</div><h3>Virginia</h3><p>Best for North America communities.</p></article>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><div><b style="color:#fff">Mindful Hosting</b><br>An original Mindful Designes concept demo.</div><div>© 2026 Mindful Designes · Demo only</div></div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+let servers=[
+ {name:'Class Minecraft',type:'Game server',region:'Frankfurt',ram:'2 GB',on:true,cpu:38,mem:56},
+ {name:'Study Bot VPS',type:'VPS',region:'London',ram:'1 GB',on:false,cpu:0,mem:0}
+];
+const box=document.getElementById('servers');
+function render(){
+ box.innerHTML=servers.map((s,i)=>`
+ <div class="server">
+  <div style="flex:1;min-width:220px"><b>${escapeHtml(s.name)}</b> <span class="pill ${s.on?'':'off'}">${s.on?'● ONLINE':'○ STOPPED'}</span><br>
+  <small>${s.type} · ${s.region} · ${s.ram} RAM</small>
+  <div class="meter"><i style="width:${s.on?s.mem:0}%"></i></div></div>
+  <button class="btn small ${s.on?'ghost':''}" onclick="toggle(${i})">${s.on?'Stop':'Start'}</button>
+ </div>`).join('')||'<p style="color:var(--muted)">No servers yet. Create your first free server below.</p>';
+}
+function escapeHtml(x){return x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggle(i){servers[i].on=!servers[i].on;if(servers[i].on){servers[i].mem=35+Math.floor(Math.random()*35)}render();toast(servers[i].name+(servers[i].on?' started (demo).':' stopped (demo).'));logLine(servers[i].name+(servers[i].on?' started':' stopped'))}
+function choosePlan(p){toast(p+' plan selected. Demo only — no payment taken.');document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3400)}
+function logLine(msg){const c=document.getElementById('console');const d=document.createElement('div');d.innerHTML='<span class="gold">→</span> '+escapeHtml(msg);c.appendChild(d);c.scrollTop=c.scrollHeight}
+document.getElementById('createForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('srvName').value.trim();if(!name)return;
+ servers.unshift({name,type:document.getElementById('srvType').value,region:document.getElementById('srvRegion').value.split('—')[1].trim(),ram:document.getElementById('srvRam').value,on:true,cpu:20,mem:42});
+ render();logLine(name+' created and online (demo)');toast('Server created in demo: '+name);e.target.reset();
+});
+render();
+</script>
+</body>
+</html>
