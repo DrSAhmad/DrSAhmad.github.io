@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Whiteboard Pro SpeedPaint — Auto Writing Studio</title>
+<title>Whiteboard Pro v3 — Doodle Animation Studio</title>
 <style>
 body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#fff}
 main{max-width:920px;margin:auto;padding:20px}
@@ -11,7 +11,7 @@ button{background:#f5c542;border:0;padding:12px 16px;border-radius:10px;font-wei
 button.alt{background:#e2e8f0}.note{color:#cbd5e1;font-size:14px;line-height:1.5}
 label{font-size:14px;color:#e2e8f0}
 </style></head><body><main>
-<h1>✍️ Whiteboard Pro SpeedPaint</h1>
+<h1>✍️ Whiteboard Pro v3 — Doodle Studio</h1>
 <p class="note">Write a script, pick a scene, preview the hand-drawn animation, then record.
 For voice inside the exported video, upload a voice file or allow the microphone —
 browser text-to-speech alone cannot be captured into a recording.</p>
@@ -19,7 +19,7 @@ browser text-to-speech alone cannot be captured into a recording.</p>
 <label>Template</label>
 <select id="tpl">
 <option>Share Market</option><option>Islamic Reminder</option>
-<option>Maths Lesson</option><option>Business Pitch</option>
+<option>Maths Lesson</option><option>Business Pitch</option><option>Product Ad</option><option>Motivation</option><option>Health Tip</option><option>Study Tip</option>
 </select>
 <label>Title</label><input id="title" value="SHARE MARKET">
 <label>Script — one line per scene</label>
@@ -31,6 +31,35 @@ browser text-to-speech alone cannot be captured into a recording.</p>
 </select>
 <label>Image (for speed-paint scene)</label>
 <input type="file" id="img" accept="image/*">
+
+<label>Doodle element (drawn on every scene)</label>
+<select id="doodle">
+<option value="">None</option><option value="star">⭐ Star</option><option value="heart">❤️ Heart</option>
+<option value="bulb">💡 Idea bulb</option><option value="check">✔️ Check mark</option>
+<option value="target">🎯 Target</option><option value="chart">📈 Rising chart</option>
+<option value="book">📖 Open book</option><option value="clock">🕐 Clock</option>
+<option value="arrow">➡️ Big arrow</option><option value="money">💰 Money bag</option>
+<option value="crescent">🌙 Crescent</option><option value="trophy">🏆 Trophy</option>
+</select>
+<label>Hand style (8 hands)</label>
+<select id="hand">
+<option value="0">Hand 1 — Classic pen</option><option value="1">Hand 2 — Blue marker</option>
+<option value="2">Hand 3 — Red marker</option><option value="3">Hand 4 — Green marker</option>
+<option value="4">Hand 5 — Gold marker</option><option value="5">Hand 6 — Purple marker</option>
+<option value="6">Hand 7 — Black marker</option><option value="7">Hand 8 — Pink marker</option>
+</select>
+<label>Scene animation</label>
+<select id="anim">
+<option value="draw">Draw (hand draws it)</option><option value="wipe">Wipe reveal</option>
+<option value="fade">Fade in</option><option value="pop">Pop in</option>
+</select>
+<label>Background music (generated, included in recording)</label>
+<select id="music">
+<option value="">No music</option><option value="calm">Calm piano tones</option>
+<option value="upbeat">Upbeat tones</option><option value="focus">Focus tones</option>
+</select>
+<label>Music volume <input type="range" id="musvol" min="0" max="0.5" step="0.05" value="0.15"></label>
+<label><input type="checkbox" id="sketch" style="width:auto"> Image-to-sketch (turn uploaded image into pencil sketch)</label>
 <label>Voice file for export (optional, mp3/wav)</label>
 <input type="file" id="audio" accept="audio/*">
 <label>Seconds per line <input type="range" id="secs" min="2" max="7" step="0.5" value="3.5"></label>
@@ -49,7 +78,11 @@ const T={
 "Share Market":["Day 1: What is a share?","One company = one big cake","100 pieces = 100 shares","1 piece = 1 share","Learn first. Invest later."],
 "Islamic Reminder":["SABR","Allah is with the patient","Quran 2:153","One small step today"],
 "Maths Lesson":["MATHS","2 + 2 = 4","Practice daily","You can do it"],
-"Business Pitch":["YOUR BUSINESS","The problem","The solution","Call to action"]};
+"Business Pitch":["YOUR BUSINESS","The problem","The solution","Call to action"],
+"Product Ad":["NEW PRODUCT","The problem you face","Our simple solution","Order today"],
+"Motivation":["YOU CAN DO IT","Start small","Stay consistent","Never give up"],
+"Health Tip":["HEALTH TIP","Walk 20 minutes daily","Drink more water","Sleep on time"],
+"Study Tip":["STUDY TIP","25 minutes focus","5 minutes break","Revise before sleep"]};
 const $=id=>document.getElementById(id), cv=$("c"), x=cv.getContext("2d");
 let pic=null, raf=null;
 $("img").onchange=e=>{const im=new Image();im.onload=()=>{pic=im;draw(0)};im.src=URL.createObjectURL(e.target.files[0])};
@@ -58,10 +91,10 @@ $("tpl").onchange=load;
 const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>1-Math.pow(1-clamp(v),3);
 function pen(px,py){const a=-0.87,dx=Math.cos(a),dy=Math.sin(a),qx=-dy,qy=dx;
  x.beginPath();x.moveTo(px,py);x.lineTo(px+dx*30+qx*11,py+dy*30+qy*11);x.lineTo(px+dx*30-qx*11,py+dy*30-qy*11);x.closePath();
- x.fillStyle="#f9e0c4";x.fill();x.strokeStyle="#1e293b";x.stroke();
+ x.fillStyle=["#f9e0c4","#f1c27d","#e0ac69","#c68642","#8d5524","#f9e0c4","#e0ac69","#c68642"][+$("hand").value||0];x.fill();x.strokeStyle="#1e293b";x.stroke();
  x.beginPath();x.moveTo(px+dx*30+qx*14,py+dy*30+qy*14);x.lineTo(px+dx*30-qx*14,py+dy*30-qy*14);
  x.lineTo(px+dx*125-qx*14,py+dy*125-qy*14);x.lineTo(px+dx*125+qx*14,py+dy*125+qy*14);x.closePath();
- x.fillStyle=$("col").value;x.fill();x.stroke();
+ x.fillStyle=["#24508a","#2563eb","#d64541","#16a34a","#d97706","#7c3aed","#111827","#db2777"][+$("hand").value||0];x.fill();x.stroke();
  x.beginPath();x.arc(px,py,5,0,7);x.fillStyle="#d64541";x.fill();}
 function stroke(pts,prog,color,w){x.strokeStyle=color;x.lineWidth=w;x.lineJoin="round";x.lineCap="round";
  let segs=[],tot=0;for(let i=0;i<pts.length-1;i++){const s=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);segs.push(s);tot+=s}
@@ -79,14 +112,43 @@ function caption(txt){x.font="bold 34px system-ui,sans-serif";const words=txt.sp
  if(cur)lines.push(cur);const bh=34+lines.length*46;
  x.fillStyle="#0f172a";x.beginPath();x.roundRect(36,1280-bh-28,648,bh,26);x.fill();x.fillStyle="#fff";
  lines.forEach((l,i)=>x.fillText(l,(720-x.measureText(l).width)/2,1280-bh+22+i*46))}
+
+function doodle(prog){
+ const d=$("doodle").value; if(!d) return;
+ const cx=600,cy=300; let a=$("anim").value, p=ease(prog), scale=1, alpha=1;
+ if(a==="fade")alpha=p; if(a==="pop")scale=0.3+0.7*p; if(a==="wipe")p=p;
+ x.save(); x.globalAlpha=alpha; x.translate(cx,cy); x.scale(scale,scale); x.translate(-cx,-cy);
+ const col="#d97706";
+ if(d==="star"){let pts=[];for(let i=0;i<=10;i++){let r=i%2?26:62,ang=-Math.PI/2+i*Math.PI/5;pts.push([cx+r*Math.cos(ang),cy+r*Math.sin(ang)])}stroke(pts,p,col,7)}
+ else if(d==="heart"){let pts=[];for(let i=0;i<=40;i++){let t=i/40*2*Math.PI;pts.push([cx+3.4*16*Math.pow(Math.sin(t),3),cy-3.4*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))])}stroke(pts,p,"#d64541",7)}
+ else if(d==="check"){stroke([[cx-55,cy],[cx-15,cy+45],[cx+60,cy-55]],p,"#16a34a",13)}
+ else if(d==="target"){for(let r=58;r>10;r-=16)stroke(circ(cx,cy,r),p,r%32?"#d64541":"#24508a",6)}
+ else if(d==="chart"){stroke([[cx-60,cy+55],[cx-60,cy-55]],p,"#1e293b",6);stroke([[cx-60,cy+55],[cx+60,cy+55]],p,"#1e293b",6);stroke([[cx-45,cy+35],[cx-5,cy-5],[cx+15,cy+15],[cx+52,cy-42]],p,"#16a34a",9)}
+ else if(d==="bulb"){stroke(circ(cx,cy-10,42),p,col,7);stroke([[cx-18,cy+42],[cx+18,cy+42]],p,"#1e293b",8);stroke([[cx-14,cy+58],[cx+14,cy+58]],p,"#1e293b",8);for(let i=0;i<5;i++){let ang=-Math.PI*0.85+i*Math.PI*0.42;stroke([[cx+56*Math.cos(ang),cy-10+56*Math.sin(ang)],[cx+72*Math.cos(ang),cy-10+72*Math.sin(ang)]],p,col,6)}}
+ else if(d==="book"){stroke([[cx,cy-45],[cx-55,cy-60],[cx-55,cy+45],[cx,cy+32],[cx+55,cy+45],[cx+55,cy-60],[cx,cy-45]],p,"#24508a",7);stroke([[cx,cy-45],[cx,cy+32]],p,"#24508a",5)}
+ else if(d==="clock"){stroke(circ(cx,cy,58),p,"#24508a",7);stroke([[cx,cy],[cx,cy-38]],p,"#d64541",8);stroke([[cx,cy],[cx+30,cy+14]],p,"#d64541",8)}
+ else if(d==="arrow"){stroke([[cx-62,cy],[cx+35,cy]],p,"#16a34a",16);stroke([[cx+62,cy],[cx+18,cy-34]],p,"#16a34a",13);stroke([[cx+62,cy],[cx+18,cy+34]],p,"#16a34a",13)}
+ else if(d==="money"){stroke(circ(cx,cy+12,50),p,"#16a34a",7);stroke([[cx-22,cy-42],[cx+22,cy-42],[cx+10,cy-24],[cx-10,cy-24],[cx-22,cy-42]],p,"#16a34a",6);x.font="bold 52px system-ui";x.fillStyle="#16a34a";x.globalAlpha=alpha*p;x.fillText("$",cx-16,cy+32)}
+ else if(d==="crescent"){let pts=[];for(let i=0;i<=40;i++){let t=i/40*2*Math.PI;pts.push([cx+55*Math.cos(t),cy+55*Math.sin(t)])}stroke(pts,p,col,7);x.globalCompositeOperation="destination-out";x.beginPath();x.arc(cx+26,cy-14,46,0,7);x.fill();x.globalCompositeOperation="source-over"}
+ else if(d==="trophy"){stroke([[cx-38,cy-52],[cx+38,cy-52],[cx+30,cy+8],[cx-30,cy+8],[cx-38,cy-52]],p,col,7);stroke([[cx,cy+8],[cx,cy+38]],p,col,8);stroke([[cx-30,cy+52],[cx+30,cy+52]],p,col,9);stroke([[cx-38,cy-40],[cx-62,cy-28],[cx-34,cy-8]],p,col,6);stroke([[cx+38,cy-40],[cx+62,cy-28],[cx+34,cy-8]],p,col,6)}
+ x.restore();
+}
+function sketchify(){
+ if(!pic||!$("sketch").checked) return pic;
+ const oc=document.createElement("canvas");oc.width=pic.width;oc.height=pic.height;
+ const ox=oc.getContext("2d");ox.drawImage(pic,0,0);
+ const im=ox.getImageData(0,0,oc.width,oc.height),d=im.data;
+ for(let i=0;i<d.length;i+=4){const g=0.3*d[i]+0.59*d[i+1]+0.11*d[i+2];const v=g>170?252:g>110?200:g>60?120:40;d[i]=d[i+1]=d[i+2]=v}
+ ox.putImageData(im,0,0);return oc;
+}
 function drawScene(prog,lineIdx){
  const kind=$("shape").value,col=$("col").value;let tip=null;
  if(kind==="Uploaded image speed-paint"&&pic){
-   const rows=24,dw=560,dh=560*pic.height/pic.width,dx0=80,dy0=380;
+   const src=sketchify(),rows=24,dw=560,dh=560*src.height/src.width,dx0=80,dy0=380;
    const done=Math.floor(rows*ease(prog));
-   for(let r=0;r<done;r++)x.drawImage(pic,0,pic.height*r/rows,pic.width,pic.height/rows,dx0,dy0+dh*r/rows,dw,dh/rows);
+   for(let r=0;r<done;r++)x.drawImage(src,0,src.height*r/rows,src.width,src.height/rows,dx0,dy0+dh*r/rows,dw,dh/rows);
    if(done<rows){const f=(rows*ease(prog))-done;
-     x.drawImage(pic,0,pic.height*done/rows,pic.width*f,pic.height/rows,dx0,dy0+dh*done/rows,dw*f,dh/rows);
+     x.drawImage(src,0,src.height*done/rows,src.width*f,src.height/rows,dx0,dy0+dh*done/rows,dw*f,dh/rows);
      tip=[dx0+dw*f,dy0+dh*(done+0.5)/rows]}
  }else if(kind==="Chart up and down"){
    stroke([[110,850],[110,400]],ease(prog*3),"#1e293b",7);
@@ -127,7 +189,7 @@ function draw(t){
  if(t>1.2&&L.length){
    tip=textReveal(L[idx],360,225,44,ease(local*2.2),"#d64541");
    if(local<0.45)pen(tip[0],tip[1]);
-   drawScene(clamp(local*1.25-0.12),idx);
+   drawScene(clamp(local*1.25-0.12),idx);doodle(clamp(local*1.6-0.3));
    caption(L[idx]);
  }
 }
@@ -137,7 +199,10 @@ function play(onDone){cancelAnimationFrame(raf);const start=performance.now(),du
  raf=requestAnimationFrame(step)}
 function preview(){$("status").textContent="Previewing…";play(()=>$("status").textContent="Preview done.")}
 function speak(){speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(lines().join(". "));u.rate=0.95;(()=>{let u=new SpeechSynthesisUtterance(document.querySelector("textarea")?.value||"");u.pitch=document.getElementById("gender")?.value.includes("Female")?1.4:0.8;speechSynthesis.speak(u)})//(u)}
+ const female=($("gender")?.value||"").includes("Female");
+ const vs=speechSynthesis.getVoices();
+ const pick=vs.find(v=>female?/female|zira|samantha|aria|jenny|sonia/i.test(v.name):/male|david|daniel|christopher|guy|ryan/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang));
+ const u=new SpeechSynthesisUtterance(lines().join(". "));u.rate=0.95;u.pitch=female?1.25:0.85;if(pick)u.voice=pick;speechSynthesis.speak(u)}
 async function record(useMic){
  const stream=cv.captureStream(30);let audioCtx=null,voiceEl=null;
  try{
@@ -148,10 +213,25 @@ async function record(useMic){
      const src=audioCtx.createMediaElementSource(voiceEl),dest=audioCtx.createMediaStreamDestination();
      src.connect(dest);dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));}
  }catch(e){$("status").textContent="Microphone/audio not available — recording video only."}
- const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")?"video/webm;codecs=vp9,opus":"video/webm";
+ 
+ let musicTimer=null;
+ if($("music").value){try{
+   audioCtx=audioCtx||new AudioContext();
+   const dest=audioCtx.createMediaStreamDestination();
+   const gain=audioCtx.createGain();gain.gain.value=parseFloat($("musvol").value);
+   gain.connect(dest);gain.connect(audioCtx.destination);
+   dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
+   const notes={calm:[261.6,329.6,392,329.6],upbeat:[392,523.3,659.3,783.99],focus:[220,261.6,220,196]}[$("music").value];
+   let ni=0;const tone=()=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+     o.type="sine";o.frequency.value=notes[ni++%notes.length];
+     g.gain.setValueAtTime(0.6,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+0.9);
+     o.connect(g);g.connect(gain);o.start();o.stop(audioCtx.currentTime+0.95)};
+   tone();musicTimer=setInterval(tone,950);
+ }catch(e){}}
+const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")?"video/webm;codecs=vp9,opus":"video/webm";
  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000}),chunks=[];
  rec.ondataavailable=e=>chunks.push(e.data);
- rec.onstop=()=>{const a=document.createElement("a");
+ rec.onstop=()=>{if(musicTimer)clearInterval(musicTimer);const a=document.createElement("a");
    a.href=URL.createObjectURL(new Blob(chunks,{type:"video/webm"}));
    a.download="whiteboard-pro-video.webm";a.click();
    $("status").textContent="Video downloaded ✅ Voice is included when you used mic or a voice file."};
