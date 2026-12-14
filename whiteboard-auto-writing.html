@@ -1,1 +1,163 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Whiteboard Pro SpeedPaint — Auto Writing Studio</title><style>body{font-family:system-ui;margin:0;background:#0f172a;color:#fff}main{max-width:900px;margin:auto;padding:20px}textarea,input,select{width:100%;padding:10px;margin:6px 0;border-radius:8px}canvas{background:#fff;width:100%;border-radius:12px}button{background:#f5c542;border:0;padding:12px;border-radius:10px;font-weight:700;margin:4px}</style></head><body><main><h1>✍️ Whiteboard Pro SpeedPaint</h1><p>Hand, pen, voice, templates, export — professional whiteboard videos.</p><select id=tpl onchange="load()"><option>Share Market</option><option>Islamic Reminder</option><option>Maths Lesson</option><option>Business Pitch</option></select><textarea id=t rows=5></textarea><label>Speed <input type=range id=sp min=20 max=150 value=60></label><label>Colour <input type=color id=col value="#24508a"></label><button onclick="play()">▶ Auto write</button><button onclick="speak()">🔊 Voice</button><button onclick="rec()">🎥 Record</button><select id=shape><option>Company boxes</option><option>Chart up</option><option>Circle diagram</option><option>Arrow flow</option></select><input type=file id=img accept=image/*><canvas id=c width=720 height=1280></canvas><script>const T={'Share Market':'SHARE MARKET\nDay 1: What is a share?\nCompany = 100 pieces\n1 piece = 1 share','Islamic Reminder':'SABR\nAllah is with the patient\nQuran 2:153','Maths Lesson':'MATHS\n2 + 2 = 4\nPractice daily','Business Pitch':'YOUR BUSINESS\nProblem\nSolution\nCall to action'};function load(){t.value=T[tpl.value]}load();let L=[],i=0,ch=0;let pic=null;img.onchange=e=>{let im=new Image();im.onload=()=>pic=im;im.src=URL.createObjectURL(e.target.files[0])};function play(){L=t.value.split('\n');i=0;ch=0;step()}function drawShape(x){x.strokeStyle=col.value;x.lineWidth=5;if(shape.value=='Company boxes'){for(let a=0;a<3;a++)for(let b=0;b<2;b++)x.strokeRect(80+a*180,650+b*140,130,90)}else if(shape.value=='Chart up'){x.beginPath();x.moveTo(80,950);x.lineTo(250,800);x.lineTo(400,860);x.lineTo(620,650);x.stroke()}else if(shape.value=='Circle diagram'){x.beginPath();x.arc(360,820,160,0,7);x.stroke()}else{x.beginPath();x.moveTo(80,820);x.lineTo(600,820);x.lineTo(560,780);x.moveTo(600,820);x.lineTo(560,860);x.stroke()}} function step(){let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,720,1280);x.fillStyle=col.value;x.font='bold 42px cursive,sans-serif';if(pic){let pr=Math.min(1,(i*20+ch)/120);x.drawImage(pic,0,0,pic.width*pr,pic.height,50,600,620*pr,420)}drawShape(x);L.slice(0,i).forEach((l,j)=>x.fillText(l,50,170+j*85));if(i<L.length){let s=L[i].slice(0,ch);x.fillText(s,50,170+i*85);x.font='54px sans-serif';x.fillText('✍️',55+x.measureText(s).width,165+i*85);ch++;if(ch>L[i].length){i++;ch=0}setTimeout(step,+sp.value)}}function speak(){speechSynthesis.speak(new SpeechSynthesisUtterance(t.value))}function rec(){let r=new MediaRecorder(c.captureStream(30)),a=[];r.ondataavailable=e=>a.push(e.data);r.onstop=()=>{let l=document.createElement('a');l.href=URL.createObjectURL(new Blob(a));l.download='whiteboard-pro.webm';l.click()};r.start();play();speak();setTimeout(()=>r.stop(),20000)}</script></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whiteboard Pro SpeedPaint — Auto Writing Studio</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#fff}
+main{max-width:920px;margin:auto;padding:20px}
+textarea,input,select{width:100%;padding:11px;margin:6px 0;border-radius:9px;border:1px solid #334155;box-sizing:border-box}
+canvas{background:#fcfcf8;width:100%;max-width:480px;display:block;margin:14px auto;border-radius:14px}
+button{background:#f5c542;border:0;padding:12px 16px;border-radius:10px;font-weight:700;margin:4px;cursor:pointer}
+button.alt{background:#e2e8f0}.note{color:#cbd5e1;font-size:14px;line-height:1.5}
+label{font-size:14px;color:#e2e8f0}
+</style></head><body><main>
+<h1>✍️ Whiteboard Pro SpeedPaint</h1>
+<p class="note">Write a script, pick a scene, preview the hand-drawn animation, then record.
+For voice inside the exported video, upload a voice file or allow the microphone —
+browser text-to-speech alone cannot be captured into a recording.</p>
+
+<label>Template</label>
+<select id="tpl">
+<option>Share Market</option><option>Islamic Reminder</option>
+<option>Maths Lesson</option><option>Business Pitch</option>
+</select>
+<label>Title</label><input id="title" value="SHARE MARKET">
+<label>Script — one line per scene</label>
+<textarea id="script" rows="6"></textarea>
+<label>Scene drawing</label>
+<select id="shape">
+<option>Company + pie pieces</option><option>Chart up and down</option>
+<option>Circle diagram</option><option>Arrow flow</option><option>Uploaded image speed-paint</option>
+</select>
+<label>Image (for speed-paint scene)</label>
+<input type="file" id="img" accept="image/*">
+<label>Voice file for export (optional, mp3/wav)</label>
+<input type="file" id="audio" accept="audio/*">
+<label>Seconds per line <input type="range" id="secs" min="2" max="7" step="0.5" value="3.5"></label>
+<label>Marker colour <input type="color" id="col" value="#24508a"></label>
+<div>
+<button onclick="preview()">▶ Preview</button>
+<select id=gender><option>Male voice</option><option>Female voice</option></select><button onclick="speak()">🔊 Voice preview</button>
+<button onclick="record(false)">🎥 Record video</button>
+<button class="alt" onclick="record(true)">🎙️ Record with my voice (mic)</button>
+</div>
+<p class="note" id="status">Ready.</p>
+<canvas id="c" width="720" height="1280"></canvas>
+</main>
+<script>
+const T={
+"Share Market":["Day 1: What is a share?","One company = one big cake","100 pieces = 100 shares","1 piece = 1 share","Learn first. Invest later."],
+"Islamic Reminder":["SABR","Allah is with the patient","Quran 2:153","One small step today"],
+"Maths Lesson":["MATHS","2 + 2 = 4","Practice daily","You can do it"],
+"Business Pitch":["YOUR BUSINESS","The problem","The solution","Call to action"]};
+const $=id=>document.getElementById(id), cv=$("c"), x=cv.getContext("2d");
+let pic=null, raf=null;
+$("img").onchange=e=>{const im=new Image();im.onload=()=>{pic=im;draw(0)};im.src=URL.createObjectURL(e.target.files[0])};
+function load(){$("script").value=T[$("tpl").value].join("\n");$("title").value=$("tpl").value.toUpperCase();draw(0)}
+$("tpl").onchange=load;
+const clamp=v=>Math.max(0,Math.min(1,v)), ease=v=>1-Math.pow(1-clamp(v),3);
+function pen(px,py){const a=-0.87,dx=Math.cos(a),dy=Math.sin(a),qx=-dy,qy=dx;
+ x.beginPath();x.moveTo(px,py);x.lineTo(px+dx*30+qx*11,py+dy*30+qy*11);x.lineTo(px+dx*30-qx*11,py+dy*30-qy*11);x.closePath();
+ x.fillStyle="#f9e0c4";x.fill();x.strokeStyle="#1e293b";x.stroke();
+ x.beginPath();x.moveTo(px+dx*30+qx*14,py+dy*30+qy*14);x.lineTo(px+dx*30-qx*14,py+dy*30-qy*14);
+ x.lineTo(px+dx*125-qx*14,py+dy*125-qy*14);x.lineTo(px+dx*125+qx*14,py+dy*125+qy*14);x.closePath();
+ x.fillStyle=$("col").value;x.fill();x.stroke();
+ x.beginPath();x.arc(px,py,5,0,7);x.fillStyle="#d64541";x.fill();}
+function stroke(pts,prog,color,w){x.strokeStyle=color;x.lineWidth=w;x.lineJoin="round";x.lineCap="round";
+ let segs=[],tot=0;for(let i=0;i<pts.length-1;i++){const s=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);segs.push(s);tot+=s}
+ let target=tot*clamp(prog),acc=0,tip=pts[0];
+ for(let i=0;i<segs.length;i++){if(acc+segs[i]<=target){x.beginPath();x.moveTo(...pts[i]);x.lineTo(...pts[i+1]);x.stroke();tip=pts[i+1];acc+=segs[i]}
+ else{const f=segs[i]?(target-acc)/segs[i]:0;tip=[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f];
+ x.beginPath();x.moveTo(...pts[i]);x.lineTo(...tip);x.stroke();break}}return tip}
+const rect=(a,b,w,h)=>[[a,b],[a+w,b],[a+w,b+h],[a,b+h],[a,b]];
+const circ=(cx,cy,r)=>Array.from({length:73},(_,i)=>[cx+r*Math.cos(2*Math.PI*i/72),cy+r*Math.sin(2*Math.PI*i/72)]);
+function textReveal(txt,cx,y,size,prog,color){x.font="bold "+size+"px system-ui,sans-serif";x.fillStyle=color;
+ const s=txt.slice(0,Math.floor(txt.length*clamp(prog))),tw=x.measureText(txt).width;
+ x.fillText(s,cx-tw/2,y);return[cx-tw/2+x.measureText(s).width,y+size*0.1]}
+function caption(txt){x.font="bold 34px system-ui,sans-serif";const words=txt.split(" ");let lines=[],cur="";
+ for(const w of words){if(x.measureText(cur+" "+w).width>620&&cur){lines.push(cur);cur=w}else cur=(cur+" "+w).trim()}
+ if(cur)lines.push(cur);const bh=34+lines.length*46;
+ x.fillStyle="#0f172a";x.beginPath();x.roundRect(36,1280-bh-28,648,bh,26);x.fill();x.fillStyle="#fff";
+ lines.forEach((l,i)=>x.fillText(l,(720-x.measureText(l).width)/2,1280-bh+22+i*46))}
+function drawScene(prog,lineIdx){
+ const kind=$("shape").value,col=$("col").value;let tip=null;
+ if(kind==="Uploaded image speed-paint"&&pic){
+   const rows=24,dw=560,dh=560*pic.height/pic.width,dx0=80,dy0=380;
+   const done=Math.floor(rows*ease(prog));
+   for(let r=0;r<done;r++)x.drawImage(pic,0,pic.height*r/rows,pic.width,pic.height/rows,dx0,dy0+dh*r/rows,dw,dh/rows);
+   if(done<rows){const f=(rows*ease(prog))-done;
+     x.drawImage(pic,0,pic.height*done/rows,pic.width*f,pic.height/rows,dx0,dy0+dh*done/rows,dw*f,dh/rows);
+     tip=[dx0+dw*f,dy0+dh*(done+0.5)/rows]}
+ }else if(kind==="Chart up and down"){
+   stroke([[110,850],[110,400]],ease(prog*3),"#1e293b",7);
+   stroke([[110,850],[620,850]],ease(prog*3-0.3),"#1e293b",7);
+   tip=stroke([[140,790],[250,620],[340,700],[450,490],[540,580],[615,420]],ease(prog*1.4-0.25),"#16a34a",10);
+ }else if(kind==="Circle diagram"){
+   tip=stroke(circ(360,620,215),ease(prog*1.5),col,8);
+   for(let i=0;i<4;i++){const a=Math.PI*i/2+0.4;
+     stroke([[360,620],[360+215*Math.cos(a),620+215*Math.sin(a)]],clamp(prog*3-1-i*0.2),"#d64541",5)}
+ }else if(kind==="Arrow flow"){
+   stroke(rect(80,520,170,170),ease(prog*2.2),col,8);
+   tip=stroke([[270,605],[450,605]],ease(prog*2.2-0.7),"#16a34a",10);
+   stroke([[450,605],[408,568]],clamp(prog*4-2.4),"#16a34a",10);
+   stroke([[450,605],[408,642]],clamp(prog*4-2.4),"#16a34a",10);
+   stroke(rect(470,520,170,170),ease(prog*2.2-1.1),"#d64541",8);
+ }else{ // company + pie: building on early lines, pie after
+   if(lineIdx<2){tip=stroke(rect(230,380,260,380),ease(prog*1.5),col,8);
+     if(prog>0.45)for(let r=0;r<3;r++)for(let c=0;c<3;c++)
+       stroke(rect(268+c*72,430+r*96,44,56),clamp(prog*3-1.2),"#f5c542",5);
+   }else{tip=stroke(circ(360,620,215),ease(prog*1.6),col,8);
+     for(let i=0;i<8;i++){const a=2*Math.PI*i/8;
+       stroke([[360,620],[360+215*Math.cos(a),620+215*Math.sin(a)]],clamp(prog*3-1.2-i*0.15),"#d64541",5)}
+     if(lineIdx>=3){x.beginPath();x.moveTo(410,545);x.arc(410,545,215,-Math.PI/2,-Math.PI/4);x.closePath();
+       x.fillStyle="#f5c542";x.fill();x.strokeStyle="#d64541";x.lineWidth=6;x.stroke()}}
+ }
+ if(tip&&prog<0.98)pen(tip[0],tip[1]);
+}
+function lines(){return $("script").value.split("\n").map(s=>s.trim()).filter(Boolean)}
+function totalSecs(){return Math.max(4,lines().length*parseFloat($("secs").value))}
+function draw(t){
+ x.fillStyle="#fcfcf8";x.fillRect(0,0,720,1280);
+ x.strokeStyle="#cbd5e1";x.lineWidth=4;x.beginPath();x.roundRect(18,18,684,1244,28);x.stroke();
+ x.fillStyle="#e2e8f0";for(let gx=70;gx<720;gx+=70)for(let gy=70;gy<1280;gy+=70){x.beginPath();x.arc(gx,gy,2,0,7);x.fill()}
+ let tip=textReveal($("title").value||"WHITEBOARD",360,110,60,ease(t/0.9),$("col").value);
+ if(t<1)pen(tip[0],tip[1]);
+ stroke([[120,142],[600,142]],ease((t-0.8)/0.5),"#f5c542",10);
+ const L=lines(),per=parseFloat($("secs").value),idx=Math.min(L.length-1,Math.floor(t/per)),local=clamp((t-idx*per)/per);
+ if(t>1.2&&L.length){
+   tip=textReveal(L[idx],360,225,44,ease(local*2.2),"#d64541");
+   if(local<0.45)pen(tip[0],tip[1]);
+   drawScene(clamp(local*1.25-0.12),idx);
+   caption(L[idx]);
+ }
+}
+function play(onDone){cancelAnimationFrame(raf);const start=performance.now(),dur=totalSecs()*1000;
+ const step=now=>{const t=(now-start)/1000;draw(Math.min(t,totalSecs()));
+   if(t<totalSecs())raf=requestAnimationFrame(step);else if(onDone)onDone()};
+ raf=requestAnimationFrame(step)}
+function preview(){$("status").textContent="Previewing…";play(()=>$("status").textContent="Preview done.")}
+function speak(){speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(lines().join(". "));u.rate=0.95;(()=>{let u=new SpeechSynthesisUtterance(document.querySelector("textarea")?.value||"");u.pitch=document.getElementById("gender")?.value.includes("Female")?1.4:0.8;speechSynthesis.speak(u)})//(u)}
+async function record(useMic){
+ const stream=cv.captureStream(30);let audioCtx=null,voiceEl=null;
+ try{
+   if(useMic){const mic=await navigator.mediaDevices.getUserMedia({audio:true});
+     mic.getAudioTracks().forEach(tr=>stream.addTrack(tr));}
+   else if($("audio").files[0]){audioCtx=new AudioContext();
+     voiceEl=new Audio(URL.createObjectURL($("audio").files[0]));
+     const src=audioCtx.createMediaElementSource(voiceEl),dest=audioCtx.createMediaStreamDestination();
+     src.connect(dest);dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));}
+ }catch(e){$("status").textContent="Microphone/audio not available — recording video only."}
+ const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")?"video/webm;codecs=vp9,opus":"video/webm";
+ const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000}),chunks=[];
+ rec.ondataavailable=e=>chunks.push(e.data);
+ rec.onstop=()=>{const a=document.createElement("a");
+   a.href=URL.createObjectURL(new Blob(chunks,{type:"video/webm"}));
+   a.download="whiteboard-pro-video.webm";a.click();
+   $("status").textContent="Video downloaded ✅ Voice is included when you used mic or a voice file."};
+ $("status").textContent="Recording… speak now if using mic.";
+ rec.start();if(voiceEl)voiceEl.play();
+ play(()=>setTimeout(()=>rec.stop(),400));
+}
+load();
+</script></body></html>
