@@ -1,0 +1,7 @@
+<!doctype html><html lang="ur" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mindful Urdu Designer</title>
+<style>body{font-family:system-ui;background:#111;color:#fff;margin:0;padding:20px}canvas{width:100%;max-width:540px;background:#064;border-radius:16px}input,textarea,select,button{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:0}button{background:#f5c542;font-weight:700}</style>
+<h1>Mindful Urdu Designer</h1><p>اصل اردو پوسٹر بنائیں — مفت</p>
+<textarea id="t">صبر اور شکر</textarea><input id="s" value="Dr. Saghir Ahmad 0332-9239355">
+<select id="c"><option value="#064">Emerald</option><option value="#003366">Blue</option><option value="#4b0082">Purple</option><option value="#8b0000">Red</option></select>
+<button onclick="draw()">Design</button><button onclick="dl()">Download PNG</button><canvas id="cv" width="1080" height="1350"></canvas>
+<script>function draw(){let x=cv.getContext('2d');x.fillStyle=c.value;x.fillRect(0,0,1080,1350);x.fillStyle='#f5c542';x.fillRect(0,0,1080,120);x.fillStyle='#fff';x.textAlign='center';x.font='bold 110px serif';x.fillText(t.value,540,600);x.font='48px sans-serif';x.fillText(s.value,540,1200)}function dl(){let a=document.createElement('a');a.download='urdu-poster.png';a.href=cv.toDataURL();a.click()}draw()</script>
