@@ -4,16 +4,16 @@
 <h1>✨ Mindful Urdu Designer Pro</h1><section style="background:rgba(255,255,255,.1);padding:16px;border-radius:16px"><h2>Powerful Urdu Tools</h2><p>🎤 Voice Typing • 🔊 Text to Speech • Roman→Urdu • Kashida • InPage Unicode Converter • OCR-ready • Nastaliq Fonts • Templates • Image & Video Creator</p></section><p>Professional • Futuristic • No Ads • No Coins</p>
 <div id="auth"><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><button onclick="signin()">Sign In / Create Account</button></div>
 <div class="grid">
-<div class="tpl" style="background:#064e3b" onclick="setTpl('Islamic','#064e3b')">🕌 Islamic</div>
-<div class="tpl" style="background:#7f1d1d" onclick="setTpl('Eid','#7f1d1d')">🌙 Eid</div>
-<div class="tpl" style="background:#581c87" onclick="setTpl('Ramadan','#581c87')">⭐ Ramadan</div>
-<div class="tpl" style="background:#1e3a8a" onclick="setTpl('Business','#1e3a8a')">💼 Business</div>
-<div class="tpl" style="background:#0f766e" onclick="setTpl('Education','#0f766e')">🎓 Education</div>
-<div class="tpl" style="background:#9a3412" onclick="setTpl('Poetry','#9a3412')">✍️ Poetry</div>
-<div class="tpl" style="background:#be123c" onclick="setTpl('Sale','#be123c')">🛍 Sale</div>
-<div class="tpl" style="background:#0369a1" onclick="setTpl('Insurance','#0369a1')">🛡 Insurance</div>
-<div class="tpl" style="background:#111827" onclick="setTpl('Premium','#111827')">💎 Premium</div></div>
-<textarea id="t">صبر اور شکر</textarea>
+<div class="tpl" style="background:#064e3b" onclick="setTpl('Islamic','#064e3b');showGallery('Islamic')">🕌 Islamic</div>
+<div class="tpl" style="background:#7f1d1d" onclick="showGallery('Eid');setTpl('Eid','#7f1d1d')">🌙 Eid</div>
+<div class="tpl" style="background:#581c87" onclick="showGallery('Ramadan');setTpl('Ramadan','#581c87')">⭐ Ramadan</div>
+<div class="tpl" style="background:#1e3a8a" onclick="showGallery('Business');setTpl('Business','#1e3a8a')">💼 Business</div>
+<div class="tpl" style="background:#0f766e" onclick="showGallery('Education');setTpl('Education','#0f766e')">🎓 Education</div>
+<div class="tpl" style="background:#9a3412" onclick="showGallery('Poetry');setTpl('Poetry','#9a3412')">✍️ Poetry</div>
+<div class="tpl" style="background:#be123c" onclick="showGallery('Sale');setTpl('Sale','#be123c')">🛍 Sale</div>
+<div class="tpl" style="background:#0369a1" onclick="showGallery('Insurance');setTpl('Insurance','#0369a1')">🛡 Insurance</div>
+<div class="tpl" style="background:#111827" onclick="showGallery('Premium');setTpl('Premium','#111827')">💎 Premium</div></div>
+<div id="gallery"></div><script>function showGallery(cat){let h="<h3>"+cat+" — 100+ Templates</h3><div class=grid>";for(let i=1;i<=108;i++){let hue=(i*37)%360;h+=`<div class=tpl style="background:hsl(${hue},70%,35%)" onclick="col=\'hsl(${hue},70%,35%)\';tpl=\'${cat} ${i}\';draw();window.scrollTo(0,document.body.scrollHeight)">${cat} ${i}</div>`}gallery.innerHTML=h+"</div>"}</script><textarea id="t">صبر اور شکر</textarea>
 <select id="font"><option value="'Noto Nastaliq Urdu',serif">Nastaliq</option><option value="Amiri,serif">Amiri / Naskh</option><option value="'Scheherazade New',serif">Scheherazade</option><option value="serif">Classic Serif</option><option value="sans-serif">Modern Sans</option></select>
 <button onclick="draw()">🎨 Create Design</button><button onclick="dl()">⬇ Download PNG HD</button>
 <div><button onclick="lang='ur';renderKb()">اردو Keyboard</button><button onclick="lang='en';renderKb()">English Keyboard</button><div id="kb" class="grid"></div></div><script>let lang="ur";function renderKb(){let keys=lang=="ur"?"ق و ع ر ت ی ا س د ف گ ہ ج ک ل ز ش چ ط ب ن م".split(" "):"Q W E R T Y A S D F G H J K L Z X C V B N M".split(" ");kb.innerHTML=keys.map(k=>`<button onclick="t.value+=\'${k}\';draw()">${k}</button>`).join("")+"<button onclick=\"t.value=t.value.slice(0,-1);draw()\">⌫</button><button onclick=\"t.value+=\' \';draw()\">Space</button>"}renderKb()</script><input type="file" accept="image/*" onchange="loadImg(event)"><button onclick="recordVideo()">🎬 Create Video (WebM)</button><script>let bg=null;function loadImg(e){let i=new Image();i.onload=()=>{bg=i;draw()};i.src=URL.createObjectURL(e.target.files[0])}function recordVideo(){let stream=cv.captureStream(30),r=new MediaRecorder(stream),ch=[];r.ondataavailable=e=>ch.push(e.data);r.onstop=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(ch,{type:"video/webm"}));a.download="urdu-video.webm";a.click()};r.start();let n=0,iv=setInterval(()=>{draw();if(++n>90){clearInterval(iv);r.stop()}},33)}</script><div class="grid"><button onclick="voice()">🎤 Voice Typing</button><button onclick="speak()">🔊 Text to Speech</button><button onclick="roman()">Roman → Urdu</button><button onclick="kashida()">Kashida ـــ</button><button onclick="clean()">Clean Text</button><button onclick="copyT()">Copy Text</button><button onclick="alert('InPage: paste Unicode text, copy, use in InPage')">InPage Converter</button></div>
