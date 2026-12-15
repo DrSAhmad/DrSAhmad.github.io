@@ -1,9 +1,22 @@
-<!doctype html><html lang="ur" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mindful Urdu Designer Pro</title>
-<style>body{font-family:system-ui;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;margin:0;padding:20px}canvas{width:100%;max-width:540px;border-radius:20px;box-shadow:0 20px 60px #000}input,textarea,select,button{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:0;font-size:16px}button{background:linear-gradient(90deg,#f5c542,#ff8c00);font-weight:800}.card{background:rgba(255,255,255,.08);padding:20px;border-radius:20px;backdrop-filter:blur(10px)}</style>
-<div class="card"><nav style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center"><button onclick="draw()">➕ New Design</button><button>🖼 Templates</button><button>📁 My Designs</button><button>✨ AI Studio</button><button>🎬 Tutorials</button><button>💎 Premium Free</button></nav><h1>✨ Mindful Urdu Designer Pro</h1><p>Professional • Advanced • Futuristic — اصل اردو پوسٹر اسٹوڈیو</p>
-<textarea id="t">صبر اور شکر</textarea><input id="s" value="Dr. Saghir Ahmad 0332-9239355">
-<select id="c"><option value="#064e3b">Emerald Gold</option><option value="#1e3a8a">Royal Blue</option><option value="#581c87">Purple Neon</option><option value="#7f1d1d">Crimson</option><option value="#111827">Midnight</option></select>
-<select id="tpl"><option>Islamic</option><option>Business</option><option>Education</option><option>Insurance</option><option>Eid</option><option>Ramadan</option><option>Poetry</option><option>Sale</option></select>
-<select id="font"><option>Nastaliq</option><option>Naskh</option><option>Kufi</option><option>Thuluth</option><option>Bold</option><option>Elegant</option></select><button onclick="draw()">🎨 AI Design</button><button onclick="dl()">⬇ Download PNG HD</button></div>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mindful Urdu Designer Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>body{font-family:system-ui;background:linear-gradient(135deg,#0f0c29,#302b63);color:#fff;margin:0;padding:18px}button,input,textarea,select{width:100%;padding:14px;margin:7px 0;border-radius:14px;border:0;font-size:16px}button{background:linear-gradient(90deg,#f5c542,#ff8c00);font-weight:800;cursor:pointer}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.tpl{padding:22px 8px;text-align:center;border-radius:16px;cursor:pointer;font-weight:700}canvas{width:100%;max-width:540px;border-radius:20px;margin-top:14px}</style>
+<h1>✨ Mindful Urdu Designer Pro</h1><p>Professional • Futuristic • No Ads • No Coins</p>
+<div id="auth"><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><button onclick="signin()">Sign In / Create Account</button></div>
+<div class="grid">
+<div class="tpl" style="background:#064e3b" onclick="setTpl('Islamic','#064e3b')">🕌 Islamic</div>
+<div class="tpl" style="background:#7f1d1d" onclick="setTpl('Eid','#7f1d1d')">🌙 Eid</div>
+<div class="tpl" style="background:#581c87" onclick="setTpl('Ramadan','#581c87')">⭐ Ramadan</div>
+<div class="tpl" style="background:#1e3a8a" onclick="setTpl('Business','#1e3a8a')">💼 Business</div>
+<div class="tpl" style="background:#0f766e" onclick="setTpl('Education','#0f766e')">🎓 Education</div>
+<div class="tpl" style="background:#9a3412" onclick="setTpl('Poetry','#9a3412')">✍️ Poetry</div>
+<div class="tpl" style="background:#be123c" onclick="setTpl('Sale','#be123c')">🛍 Sale</div>
+<div class="tpl" style="background:#0369a1" onclick="setTpl('Insurance','#0369a1')">🛡 Insurance</div>
+<div class="tpl" style="background:#111827" onclick="setTpl('Premium','#111827')">💎 Premium</div></div>
+<textarea id="t">صبر اور شکر</textarea>
+<select id="font"><option value="'Noto Nastaliq Urdu',serif">Nastaliq</option><option value="Amiri,serif">Amiri / Naskh</option><option value="'Scheherazade New',serif">Scheherazade</option><option value="serif">Classic Serif</option><option value="sans-serif">Modern Sans</option></select>
+<button onclick="draw()">🎨 Create Design</button><button onclick="dl()">⬇ Download PNG HD</button>
 <canvas id="cv" width="1080" height="1350"></canvas>
-<script>function draw(){let x=cv.getContext('2d'),g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,c.value);g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,1080,1350);x.strokeStyle='#f5c542';x.lineWidth=12;x.strokeRect(40,40,1000,1270);x.fillStyle='#f5c542';x.textAlign='center';x.font='bold 52px sans-serif';x.fillText(tpl.value+' • Mindful Designes',540,140);x.fillStyle='#fff';x.font='bold 130px serif';x.fillText(t.value,540,620);x.font='54px sans-serif';x.fillText(s.value,540,1200)}function dl(){let a=document.createElement('a');a.download='urdu-pro.png';a.href=cv.toDataURL();a.click()}draw()</script>
+<script>let tpl='Islamic',col='#064e3b';function setTpl(a,b){tpl=a;col=b;draw()}function signin(){if(email.value&&pass.value){auth.innerHTML='<b>✅ Signed in as '+email.value+'</b>';localStorage.user=email.value}else alert('Enter email + password')}if(localStorage.user)auth.innerHTML='<b>✅ Signed in as '+localStorage.user+'</b>';
+function draw(){let x=cv.getContext('2d'),g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,col);g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,1080,1350);x.strokeStyle='#f5c542';x.lineWidth=12;x.strokeRect(40,40,1000,1270);x.fillStyle='#f5c542';x.textAlign='center';x.font='bold 54px sans-serif';x.fillText(tpl+' Template',540,150);x.fillStyle='#fff';x.font='bold 120px '+font.value;x.fillText(t.value,540,650);x.font='42px sans-serif';x.fillText('Mindful Urdu Designer Pro',540,1220)}
+function dl(){let a=document.createElement('a');a.download='urdu-design.png';a.href=cv.toDataURL();a.click()}draw()</script>
