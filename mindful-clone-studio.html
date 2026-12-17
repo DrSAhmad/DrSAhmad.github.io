@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindful Clone Studio — Create Videos With Your Own Clone</title>
+<meta name="description" content="Mindful Clone Studio by Mindful Designes: write a script, preview it with your own clone video, device voice and live captions, then download the script and captions. No watermark.">
+<style>
+:root{--emerald:#065f46;--emerald2:#047857;--gold:#d4af37;--gold2:#f5d76e;--ink:#10231c;--muted:#5b6f66;--bg:#f4f7f5;--card:#fff;--line:#dbe7df}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--emerald),#04392a);color:#fff;padding:22px 18px;text-align:center;border-bottom:4px solid var(--gold)}
+header h1{font-size:clamp(24px,5vw,38px);letter-spacing:.3px}
+header h1 span{color:var(--gold2)}
+header p{opacity:.92;margin-top:6px;font-size:15px}
+.badge{display:inline-block;margin-top:10px;background:rgba(212,175,55,.18);border:1px solid var(--gold);color:var(--gold2);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:18px;display:grid;grid-template-columns:1fr 380px;gap:18px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(6,95,70,.06);margin-bottom:18px}
+.card h2{font-size:18px;color:var(--emerald);margin-bottom:12px}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin:12px 0 5px}
+textarea,select,input[type=text]{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fbfdfc}
+textarea{min-height:150px;resize:vertical;line-height:1.55}
+textarea:focus,select:focus,input:focus{outline:2px solid var(--emerald2);border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+input[type=range]{width:100%;accent-color:var(--emerald2)}
+.btn{display:inline-block;border:none;cursor:pointer;font-weight:700;font-size:15px;padding:12px 18px;border-radius:12px;transition:.15s}
+.btn-main{background:var(--emerald);color:#fff;width:100%;font-size:17px;padding:15px}
+.btn-main:hover{background:var(--emerald2)}
+.btn-gold{background:var(--gold);color:#3a2c00}
+.btn-ghost{background:#eef4f0;color:var(--emerald);border:1.5px solid var(--line)}
+.btn:active{transform:scale(.98)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btns .btn{flex:1;min-width:140px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fbfdfc;padding:8px 13px;border-radius:999px;cursor:pointer;font-size:13.5px;font-weight:600}
+.chip.on{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-top:10px}
+.stats b{color:var(--emerald)}
+/* Preview */
+.stage-wrap{position:sticky;top:14px}
+.stage{position:relative;margin:0 auto;background:linear-gradient(180deg,#04392a,#065f46 55%,#0a2e22);border-radius:20px;overflow:hidden;border:3px solid var(--gold);transition:.25s}
+.stage.r916{width:min(320px,100%);aspect-ratio:9/16}
+.stage.r169{width:100%;aspect-ratio:16/9}
+.stage.r11{width:min(360px,100%);aspect-ratio:1/1}
+.stage .who{position:absolute;top:0;left:0;right:0;text-align:center;color:#fff;padding:12px 8px 4px;font-weight:700;font-size:14.5px;text-shadow:0 1px 4px rgba(0,0,0,.5);z-index:3}
+.stage .who small{display:block;font-weight:500;color:var(--gold2);font-size:11.5px;margin-top:2px}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .noclip{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#dff3e8;text-align:center;padding:20px;gap:8px}
+.stage .noclip .ava{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold));display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#04392a;border:3px solid #fff}
+.captions{position:absolute;left:10px;right:10px;bottom:44px;z-index:4;text-align:center}
+.captions span{display:inline-block;background:rgba(0,0,0,.68);color:#fff;font-size:clamp(15px,4.4vw,19px);font-weight:700;line-height:1.4;padding:7px 13px;border-radius:10px}
+.stage .brand{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:var(--gold2);font-weight:700;font-size:13px;letter-spacing:1px;z-index:3;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.upload{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;font-size:14px;color:var(--muted);cursor:pointer}
+.upload:hover{border-color:var(--emerald2);color:var(--emerald)}
+.note{font-size:13px;color:var(--muted);line-height:1.55}
+.note b{color:var(--emerald)}
+.saved{list-style:none}
+.saved li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.saved button{border:none;background:#eef4f0;color:var(--emerald);font-weight:700;padding:6px 11px;border-radius:8px;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 18px 34px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 Mindful <span>Clone Studio</span></h1>
+  <p>Create more videos with your own clone — script, voice and captions in one place.</p>
+  <div class="badge">No watermark • Free • Works on your phone</div>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <h2>1️⃣ Write your script</h2>
+      <div class="chips" id="templates">
+        <button class="chip" data-t="intro">👋 Intro</button>
+        <button class="chip" data-t="teaching">📐 Teaching tip</button>
+        <button class="chip" data-t="journal">📓 Journal promo</button>
+        <button class="chip" data-t="islamic">🌙 Islamic reminder</button>
+        <button class="chip" data-t="product">🛍️ Product promo</button>
+        <button class="chip" data-t="urdu">اردو اسکرپٹ</button>
+      </div>
+      <label for="title">Video title</label>
+      <input type="text" id="title" value="Welcome to Mindful Designes">
+      <label for="script">Script (what your clone will say)</label>
+      <textarea id="script">Assalamualaikum, I am Dr. Saghir Ahmad. Welcome to Mindful Designes. I help students learn mathematics with confidence, and professionals build calm, focused habits. Follow Mindful Designes for daily learning, journals and useful software.</textarea>
+      <div class="stats">
+        <span>Words: <b id="words">0</b></span>
+        <span>Speaking time: <b id="dur">0s</b></span>
+        <span>Sentences: <b id="sents">0</b></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2️⃣ Choose voice &amp; captions</h2>
+      <div class="row">
+        <div>
+          <label for="lang">Language</label>
+          <select id="lang">
+            <option value="en">English</option>
+            <option value="ur">Urdu (اردو)</option>
+          </select>
+        </div>
+        <div>
+          <label for="voice">Voice (from your device)</label>
+          <select id="voice"></select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Speed: <span id="rateVal">1.0×</span></label>
+          <input type="range" id="rate" min="0.6" max="1.4" step="0.05" value="1">
+        </div>
+        <div>
+          <label>Pitch: <span id="pitchVal">1.0</span></label>
+          <input type="range" id="pitch" min="0.6" max="1.4" step="0.05" value="1">
+        </div>
+      </div>
+      <label>Video size</label>
+      <div class="chips" id="sizes">
+        <button class="chip on" data-s="r916">📱 Reel 9:16</button>
+        <button class="chip" data-s="r11">⬛ Square 1:1</button>
+        <button class="chip" data-s="r169">🖥️ Wide 16:9</button>
+      </div>
+      <label style="margin-top:16px">Captions</label>
+      <div class="chips" id="capToggle">
+        <button class="chip on" data-c="1">Captions ON</button>
+        <button class="chip" data-c="0">Captions OFF</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3️⃣ Play, save &amp; download</h2>
+      <button class="btn btn-main" id="play">▶ Play My Clone</button>
+      <div class="btns">
+        <button class="btn btn-ghost" id="stop">⏹ Stop</button>
+        <button class="btn btn-gold" id="dlScript">⬇ Download Script</button>
+        <button class="btn btn-gold" id="dlSrt">⬇ Download Captions (.srt)</button>
+        <button class="btn btn-ghost" id="save">💾 Save Project</button>
+      </div>
+      <p class="note" style="margin-top:14px">Tip: while the clone plays, use your phone's <b>screen recorder</b> to capture the video with voice and captions — then post it anywhere. <b>No watermark</b> is added.</p>
+    </div>
+
+    <div class="card">
+      <h2>💾 My saved projects</h2>
+      <ul class="saved" id="savedList"><li class="note">No saved projects yet.</li></ul>
+    </div>
+  </section>
+
+  <aside>
+    <div class="stage-wrap">
+      <div class="card">
+        <h2>🎥 Clone preview</h2>
+        <div class="stage r916" id="stage">
+          <div class="who">Dr. Saghir Ahmad<small>Psychologist • Educationist • Author</small></div>
+          <video id="cloneVideo" src="clone-intro.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="noclip" id="noclip" style="display:none">
+            <div class="ava">SA</div>
+            <div><b>Your clone video</b><br>Upload your clone clip below<br>to see it here.</div>
+          </div>
+          <div class="captions" id="captions"><span>Press ▶ Play My Clone</span></div>
+          <div class="brand">MINDFUL DESIGNES</div>
+        </div>
+        <label>Use a different clone clip (stays on your device)</label>
+        <div class="upload" id="uploadBox">📁 Tap to upload your clone video<br><small>MP4 from your phone — never uploaded anywhere</small></div>
+        <input type="file" id="fileInput" accept="video/*" hidden>
+      </div>
+      <div class="card">
+        <h2>ℹ️ Honest note</h2>
+        <p class="note">This is a <b>browser studio, not an AI generator</b>: there is no AI backend. The preview loops <b>your own clone clip</b>, the voice is your <b>device's built-in voice</b>, and captions follow your script. It does not create new lip-sync or a new face. Your script, projects and uploaded clip never leave your device.</p>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>Mindful Clone Studio by <b>Mindful Designes</b> • Dr. Saghir Ahmad<br>Write it. Play it. Record it. Post it — with no watermark.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const scriptEl=$('script'),titleEl=$('title'),video=$('cloneVideo'),caps=$('captions');
+let capOn=true,capTimers=[],playing=false;
+
+const TEMPLATES={
+intro:"Assalamualaikum, I am Dr. Saghir Ahmad. Welcome to Mindful Designes. I help students learn mathematics with confidence, and professionals build calm, focused habits. Follow Mindful Designes for daily learning, journals and useful software.",
+teaching:"Assalamualaikum students. Today's maths tip: to multiply any two-digit number by eleven, add the two digits and place the sum in the middle. Thirty four times eleven is three, seven, four. Try fifty two times eleven in the comments. Follow Mindful Designes for a daily maths tip.",
+journal:"Assalamualaikum. Your mind is busy, but your day can still be calm. The 2027 Mindfulness Journal gives you one gentle page every day: gratitude, focus and one small win. Start your calm year today with Mindful Designes.",
+islamic:"Assalamualaikum. Remember, small deeds done every day are beloved. One page of Qur'an, one kind word, one sincere dua. Keep it small, keep it daily, and let consistency change your life.",
+product:"Assalamualaikum. I built this tool for busy teachers and small businesses, so your follow-ups never get lost again. Simple to use, honest price, and made by Mindful Designes. Link is in the description.",
+urdu:"السلام علیکم، میں ڈاکٹر صغیر احمد ہوں۔ مائنڈفل ڈیزائنز میں خوش آمدید۔ میں طلبہ کو ریاضی اعتماد کے ساتھ سکھاتا ہوں۔ روزانہ سیکھنے کے لیے ہمیں فالو کریں۔"
+};
+document.querySelectorAll('#templates .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#templates .chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');scriptEl.value=TEMPLATES[c.dataset.t];
+  if(c.dataset.t==='urdu'){$('lang').value='ur';loadVoices();}
+  updateStats();
+});
+
+function sentences(t){return t.replace(/\s+/g,' ').trim().split(/(?<=[.!؟?])\s+/).filter(s=>s.trim().length)}
+function updateStats(){
+  const t=scriptEl.value.trim(),w=t?t.split(/\s+/).length:0;
+  $('words').textContent=w;
+  $('sents').textContent=sentences(t).length;
+  const secs=Math.round(w/2.4/parseFloat($('rate').value));
+  $('dur').textContent=secs>=60?Math.floor(secs/60)+'m '+(secs%60)+'s':secs+'s';
+}
+scriptEl.oninput=updateStats;
+$('rate').oninput=e=>{$('rateVal').textContent=parseFloat(e.target.value).toFixed(2).replace(/0$/,'')+'×';updateStats()};
+$('pitch').oninput=e=>{$('pitchVal').textContent=parseFloat(e.target.value).toFixed(2).replace(/0$/,'')};
+
+/* Voices */
+function loadVoices(){
+  const lang=$('lang').value,all=speechSynthesis.getVoices();
+  let list=all.filter(v=>v.lang.toLowerCase().startsWith(lang));
+  if(!list.length)list=all;
+  $('voice').innerHTML=list.length?list.map((v,i)=>`<option value="${all.indexOf(v)}">${v.name} (${v.lang})</option>`).join(''):'<option value="">Default device voice</option>';
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+$('lang').onchange=loadVoices;
+
+/* Size + captions toggles */
+document.querySelectorAll('#sizes .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#sizes .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  $('stage').className='stage '+c.dataset.s;
+});
+document.querySelectorAll('#capToggle .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#capToggle .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  capOn=c.dataset.c==='1';caps.style.display=capOn?'block':'none';
+});
+
+/* Upload own clip */
+$('uploadBox').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  video.src=URL.createObjectURL(f);$('noclip').style.display='none';video.style.display='block';
+  video.play().catch(()=>{});
+};
+video.onerror=()=>{video.style.display='none';$('noclip').style.display='flex'};
+
+/* Play clone: loop video + device voice + timed captions */
+function stopAll(){
+  playing=false;speechSynthesis.cancel();capTimers.forEach(clearTimeout);capTimers=[];
+  video.pause();$('play').textContent='▶ Play My Clone';
+}
+$('stop').onclick=()=>{stopAll();caps.innerHTML='<span>Stopped</span>'};
+$('play').onclick=()=>{
+  if(playing){stopAll();return}
+  const parts=sentences(scriptEl.value);if(!parts.length){alert('Please write a script first.');return}
+  playing=true;$('play').textContent='⏸ Playing… tap to stop';
+  video.currentTime=0;video.play().catch(()=>{});
+  const rate=parseFloat($('rate').value);let t=0;
+  parts.forEach(p=>{
+    const dur=Math.max(1400,p.split(/\s+/).length/2.4/rate*1000);
+    capTimers.push(setTimeout(()=>{if(capOn)caps.innerHTML='<span></span>',caps.firstChild.textContent=p},t));
+    t+=dur;
+  });
+  const u=new SpeechSynthesisUtterance(scriptEl.value);
+  const vi=$('voice').value,all=speechSynthesis.getVoices();
+  if(vi!==''&&all[vi])u.voice=all[vi];
+  u.lang=$('lang').value==='ur'?'ur-PK':'en-US';u.rate=rate;u.pitch=parseFloat($('pitch').value);
+  u.onend=()=>{if(playing){stopAll();caps.innerHTML='<span>✅ Done — record &amp; post it!</span>'}};
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+};
+
+/* Downloads */
+function download(name,text){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+const slug=()=> (titleEl.value||'clone-video').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'clone-video';
+$('dlScript').onclick=()=>download(slug()+'-script.txt',
+  titleEl.value+'\n'+'='.repeat(titleEl.value.length)+'\n\n'+scriptEl.value.trim()+
+  '\n\n— Mindful Clone Studio by Mindful Designes (no watermark)\n');
+function srtTime(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+','+String(ms%1000).padStart(3,'0')}
+$('dlSrt').onclick=()=>{
+  const rate=parseFloat($('rate').value);let t=0,out='';
+  sentences(scriptEl.value).forEach((p,i)=>{
+    const dur=Math.max(1400,Math.round(p.split(/\s+/).length/2.4/rate*1000));
+    out+=(i+1)+'\n'+srtTime(t)+' --> '+srtTime(t+dur)+'\n'+p+'\n\n';t+=dur;
+  });
+  download(slug()+'-captions.srt',out);
+};
+
+/* Save projects (localStorage) */
+const KEY='mindful-clone-projects';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+function renderSaved(){
+  const list=load(),ul=$('savedList');
+  ul.innerHTML=list.length?'':'<li class="note">No saved projects yet.</li>';
+  list.forEach((p,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML='<span></span><span><button data-a="open">Open</button> <button data-a="del">Delete</button></span>';
+    li.firstChild.textContent=p.title+' • '+p.date;
+    li.querySelector('[data-a=open]').onclick=()=>{titleEl.value=p.title;scriptEl.value=p.script;updateStats();window.scrollTo({top:0,behavior:'smooth'})};
+    li.querySelector('[data-a=del]').onclick=()=>{const l=load();l.splice(i,1);localStorage.setItem(KEY,JSON.stringify(l));renderSaved()};
+    ul.appendChild(li);
+  });
+}
+$('save').onclick=()=>{
+  const l=load();
+  l.unshift({title:titleEl.value||'Untitled',script:scriptEl.value,date:new Date().toLocaleDateString()});
+  localStorage.setItem(KEY,JSON.stringify(l.slice(0,30)));renderSaved();
+  $('save').textContent='✅ Saved';setTimeout(()=>$('save').textContent='💾 Save Project',1500);
+};
+renderSaved();updateStats();
+</script>
+</body>
+</html>
