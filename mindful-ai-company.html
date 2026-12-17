@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mindful AI Company Studio — Plan Your AI Team</title>
+<meta name="description" content="Original demo planner: design an AI team org chart, assign tasks, set budgets and approvals. No real AI backend.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0f1226;color:#eef0ff}
+header{padding:28px 18px;text-align:center;background:linear-gradient(135deg,#3b2d8f,#7c3aed 55%,#b8860b)}
+h1{margin:0;font-size:clamp(28px,6vw,48px)} .sub{opacity:.92;max-width:760px;margin:10px auto}
+.badge{display:inline-block;background:#fff;color:#3b2d8f;padding:6px 12px;border-radius:20px;font-weight:700}
+main{max-width:1100px;margin:auto;padding:18px}
+.card{background:#1a1e3d;border:1px solid #343a6b;border-radius:16px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.role{background:#232857;border-radius:14px;padding:16px;text-align:center}
+.role b{font-size:18px}.avatar{font-size:38px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #4a5090;background:#11142e;color:#fff;margin:6px 0}
+button{background:#f2c14e;color:#221a00;border:0;padding:11px 18px;border-radius:10px;font-weight:800;cursor:pointer}
+button.alt{background:#7c3aed;color:#fff}
+.task{display:flex;justify-content:space-between;gap:10px;background:#232857;padding:12px;border-radius:10px;margin:8px 0;flex-wrap:wrap}
+small{opacity:.85} .warn{background:#3a2b00;border-color:#b8860b}
+footer{text-align:center;padding:24px;opacity:.85}
+</style></head><body>
+<header><span class="badge">ORIGINAL DEMO PLANNER</span><h1>🏢 Mindful AI Company Studio</h1>
+<p class="sub">Design your own AI team like a company: a CEO, specialists, clear tasks, monthly budgets and human approvals — you stay the owner.</p>
+<p><b>Honest note:</b> this is an interactive planning demo in your browser. It does not run real AI agents, hire anyone, or spend money.</p></header>
+<main>
+<section class="card"><h2>1) Company mission</h2>
+<input id="mission" value="Grow Mindful Designes: sell journals, books and software tools">
+<button onclick="saveMission()">Save mission</button> <span id="missionOut"></span></section>
+
+<section class="card"><h2>2) Org chart — your AI team</h2><div class="grid" id="team"></div>
+<h3>Add a team member</h3><div class="grid">
+<input id="rname" placeholder="Name e.g. Sara"><input id="rrole" placeholder="Role e.g. Pinterest Marketer">
+<input id="rbudget" type="number" placeholder="Monthly budget $"></div>
+<button onclick="addRole()">➕ Add to team</button></section>
+
+<section class="card"><h2>3) Tasks board</h2>
+<div class="grid"><input id="ttitle" placeholder="Task e.g. Create 4 Pinterest pins">
+<select id="towner"></select>
+<select id="tstatus"><option>To do</option><option>Doing</option><option>Needs approval</option><option>Done</option></select></div>
+<button class="alt" onclick="addTask()">Add task</button><div id="tasks"></div></section>
+
+<section class="card"><h2>4) Budget control</h2><p id="budgetOut"></p>
+<input id="limit" type="number" value="50"><button onclick="checkBudget()">Check against my limit $</button>
+<p><small>Rule from the demo: when a member reaches budget, work pauses until the owner approves more.</small></p></section>
+
+<section class="card"><h2>5) Owner approvals</h2><div id="approvals"></div>
+<button onclick="approveAll()">✅ Approve all pending</button></section>
+
+<section class="card warn"><h2>What this demo does / does not do</h2>
+<p>✅ Org chart, roles, tasks, budgets, approvals — saved in this browser only.<br>
+❌ No real AI backend, no automatic posting, no payments, no guaranteed sales or income.<br>
+Use it to plan a team before paying for any AI tools or credits.</p></section>
+</main><footer>Mindful Designes • Dr. Saghir Ahmad • Demo planner</footer>
+<script>
+let team=JSON.parse(localStorage.getItem('mac_team')||'null')||[
+ {n:'You',r:'Owner / Board',b:0,e:'👑'},{n:'Amina',r:'AI CEO',b:10,e:'🧭'},
+ {n:'Bilal',r:'Content Writer',b:8,e:'✍️'},{n:'Sara',r:'Pinterest Marketer',b:8,e:'📌'},
+ {n:'Omar',r:'Software Builder',b:12,e:'💻'},{n:'Zainab',r:'Customer Support',b:6,e:'💬'}];
+let tasks=JSON.parse(localStorage.getItem('mac_tasks')||'null')||[
+ {t:'Create 4 Pinterest pins for 2027 Journal',o:'Sara',s:'Doing'},
+ {t:'Write Blogger SEO post',o:'Bilal',s:'Needs approval'},
+ {t:'Check Gumroad sales honestly',o:'Amina',s:'To do'}];
+function save(){localStorage.setItem('mac_team',JSON.stringify(team));localStorage.setItem('mac_tasks',JSON.stringify(tasks));render()}
+function render(){
+ document.getElementById('team').innerHTML=team.map(x=>`<div class="role"><div class="avatar">${x.e}</div><b>${x.n}</b><br>${x.r}<br><small>Budget $${x.b}/month</small></div>`).join('');
+ document.getElementById('towner').innerHTML=team.map(x=>`<option>${x.n}</option>`).join('');
+ document.getElementById('tasks').innerHTML=tasks.map((x,i)=>`<div class="task"><span><b>${x.t}</b><br><small>${x.o} • ${x.s}</small></span><button onclick="cycle(${i})">Next status</button></div>`).join('')||'No tasks';
+ let total=team.reduce((a,x)=>a+ +x.b,0);
+ document.getElementById('budgetOut').innerHTML=`Planned team budget: <b>$${total}/month</b> across ${team.length} members.`;
+ let pend=tasks.filter(x=>x.s==='Needs approval');
+ document.getElementById('approvals').innerHTML=pend.length?pend.map(x=>`<div class="task"><span>⏳ ${x.t} (${x.o})</span></div>`).join(''):'No pending approvals ✅';
+}
+function saveMission(){document.getElementById('missionOut').textContent='Saved: '+document.getElementById('mission').value}
+function addRole(){let n=rname.value.trim(),r=rrole.value.trim();if(!n||!r)return alert('Name and role required');team.push({n,r,b:+rbudget.value||0,e:'🤖'});save()}
+function addTask(){let t=ttitle.value.trim();if(!t)return alert('Task required');tasks.push({t,o:towner.value,s:tstatus.value});save()}
+function cycle(i){let order=['To do','Doing','Needs approval','Done'];tasks[i].s=order[(order.indexOf(tasks[i].s)+1)%4];save()}
+function approveAll(){tasks.forEach(x=>{if(x.s==='Needs approval')x.s='Done'});save()}
+function checkBudget(){let total=team.reduce((a,x)=>a+ +x.b,0),lim=+limit.value||0;alert(total<=lim?`✅ $${total} is within your $${lim} limit.`:`⚠️ $${total} is over your $${lim} limit by $${total-lim}.`)}
+render();
+</script></body></html>
