@@ -198,6 +198,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 18px 44p
         <button class="chip on" data-sec="30">30s Reel</button>
         <button class="chip" data-sec="60">60s Video</button>
         <button class="chip" data-sec="90">90s Lesson</button>
+        <button class="chip" data-sec="180">3m Lesson</button>
+        <button class="chip" data-sec="300">5m Lesson</button>
+        <button class="chip" data-sec="600">10m Lesson</button>
       </div>
       <div class="meter"><i id="meterFill"></i></div>
       <div class="statsline">
@@ -205,6 +208,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 18px 44p
         <span>Speaking time <b id="dur">0s</b></span>
         <span>Sentences <b id="sents">0</b></span>
         <span id="fitNote"></span>
+        <span>Export size <b id="expSize">—</b></span>
       </div>
       <div class="btns">
         <button class="btn btn-ghost" id="prompterBtn">📜 Teleprompter</button>
@@ -326,7 +330,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 18px 44p
 <script>
 const $=id=>document.getElementById(id);
 const scriptEl=$('script'),titleEl=$('title'),video=$('cloneVideo'),caps=$('captions'),stage=$('stage');
-let capStyle='cap-classic',theme='emerald',targetSec=30,playing=false,exporting=false;
+let capStyle='cap-classic',theme='emerald',targetSec=30,playing=false,exporting=false,exportCancel=false;
 let capTimers=[],voiceBlob=null,voiceURL=null,recorder=null,recChunks=[];
 const THEMES={
  emerald:{shade:'linear-gradient(180deg,rgba(4,57,42,.55),transparent 30%,transparent 62%,rgba(4,57,42,.72))',border:'#d4af37',brand:'#f5d76e'},
@@ -373,10 +377,12 @@ function updateStats(){
   $('words').textContent=w;$('sents').textContent=sentences(t).length;
   $('dur').textContent=secs>=60?Math.floor(secs/60)+'m '+Math.round(secs%60)+'s':Math.round(secs)+'s';
   $('meterFill').style.width=Math.min(100,secs/targetSec*100)+'%';
-  const fit=$('fitNote');
+  const fit=$('fitNote'),tLabel=targetSec>=60?(targetSec/60)+'m':targetSec+'s';
+  const bps=secs<=95?6000000:secs<=185?3500000:secs<=305?2500000:1800000;
+  $('expSize').textContent=w?'≈'+Math.max(1,Math.round(secs*bps/8/1048576))+' MB':'—';
   if(!w)fit.textContent='';
-  else if(secs<=targetSec*1.1){fit.innerHTML='✅ Fits '+targetSec+'s target';fit.style.color='#6ee7b7'}
-  else{fit.innerHTML='⚠️ Long for '+targetSec+'s — trim about '+Math.ceil((secs-targetSec)*2.4)+' words';fit.style.color='#fca5a5'}
+  else if(secs<=targetSec*1.1){fit.innerHTML='✅ Fits '+tLabel+' target';fit.style.color='#6ee7b7'}
+  else{fit.innerHTML='⚠️ Long for '+tLabel+' — trim about '+Math.ceil((secs-targetSec)*2.4)+' words';fit.style.color='#fca5a5'}
 }
 scriptEl.oninput=updateStats;
 document.querySelectorAll('#targets .chip').forEach(c=>c.onclick=()=>{
@@ -410,14 +416,27 @@ $('pitch').oninput=e=>{$('pitchVal').textContent=parseFloat(e.target.value).toFi
 function speak(text,onend){
   if(!('speechSynthesis' in window)){onend&&onend();return}
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
+  /* Chunk long scripts: browsers cut off one very long utterance.
+     Queue sentence-sized pieces (max ~180 chars) so 3-10 minute
+     lessons speak to the end in the same male voice. */
+  const parts=[];
+  sentences(text).forEach(sent=>{
+    let rest=sent.trim();
+    while(rest.length>180){let cut=rest.lastIndexOf(' ',180);if(cut<60)cut=180;
+      parts.push(rest.slice(0,cut));rest=rest.slice(cut).trim()}
+    if(rest)parts.push(rest)});
+  if(!parts.length)parts.push(text);
   const all=speechSynthesis.getVoices(),vi=$('voice').value;
-  if(vi!==''&&all[vi]&&!isFemaleVoice(all[vi]))u.voice=all[vi];
-  u.lang=$('lang').value==='ur'?'ur-PK':'en-US';
-  u.rate=parseFloat($('rate').value);
-  u.pitch=Math.min(parseFloat($('pitch').value),0.95); /* always deep male range */
-  u.onend=()=>onend&&onend();u.onerror=()=>onend&&onend();
-  speechSynthesis.speak(u);
+  let left=parts.length;
+  parts.forEach(part=>{
+    const u=new SpeechSynthesisUtterance(part);
+    if(vi!==''&&all[vi]&&!isFemaleVoice(all[vi]))u.voice=all[vi];
+    u.lang=$('lang').value==='ur'?'ur-PK':'en-US';
+    u.rate=parseFloat($('rate').value);
+    u.pitch=Math.min(parseFloat($('pitch').value),0.95); /* always deep male range */
+    u.onend=u.onerror=()=>{if(--left<=0&&onend)onend()};
+    speechSynthesis.speak(u);
+  });
 }
 $('testVoice').onclick=()=>speak($('lang').value==='ur'
   ?'السلام علیکم، میں ڈاکٹر صغیر احمد ہوں۔':'Assalamualaikum, I am Dr. Saghir Ahmad. Welcome to Mindful Designes.');
@@ -473,10 +492,17 @@ $('heroPlay').onclick=()=>{if(heroVideo.muted)toggleHeroSound();heroVideo.scroll
 
 /* ---------- Caption playback engine ---------- */
 function captionPlan(){
-  const rate=parseFloat($('rate').value);let t=0;
-  return sentences(scriptEl.value).map(p=>{
-    const dur=Math.max(1500,p.split(/\s+/).length/2.4/rate*1000);
-    const item={text:p,start:t,dur};t+=dur;return item});
+  const rate=parseFloat($('rate').value);let t=0;const out=[];
+  /* Chunk long sentences into <=14-word captions so a long lesson
+     never shows a wall of text; 900ms floor keeps short lines honest. */
+  sentences(scriptEl.value).forEach(p=>{
+    const words=p.split(/\s+/);
+    for(let i=0;i<words.length;i+=14){
+      const text=words.slice(i,i+14).join(' ');
+      const dur=Math.max(900,text.split(/\s+/).length/2.4/rate*1000);
+      out.push({text,start:t,dur});t+=dur;
+    }});
+  return out;
 }
 function showCaption(item,elapsedInItem){
   if(capStyle==='off')return;
@@ -488,9 +514,14 @@ function showCaption(item,elapsedInItem){
 }
 function runCaptions(plan,onDone){
   capTimers.forEach(clearTimeout);capTimers=[];
+  const totalWords=plan.reduce((n,p)=>n+p.text.split(/\s+/).length,0);
   plan.forEach(item=>{
     const words=item.text.split(/\s+/),step=item.dur/words.length;
-    words.forEach((_,i)=>capTimers.push(setTimeout(()=>showCaption(item,i*step),item.start+i*step)));
+    if(totalWords>600){ /* long lesson: one timer per caption, not per word */
+      capTimers.push(setTimeout(()=>showCaption(item,item.dur*0.5),item.start));
+    }else{
+      words.forEach((_,i)=>capTimers.push(setTimeout(()=>showCaption(item,i*step),item.start+i*step)));
+    }
   });
   const total=plan.length?plan[plan.length-1].start+plan[plan.length-1].dur:0;
   capTimers.push(setTimeout(()=>onDone&&onDone(),total+250));
@@ -502,7 +533,8 @@ function stopAll(){
   video.pause();const va=$('voiceAudio');va.pause();va.currentTime=0;
   $('play').textContent='▶ Play My Clone';
 }
-$('stop').onclick=()=>{if(!exporting){stopAll();caps.innerHTML='<span class="cap '+capStyle+'">Stopped</span>'}};
+$('stop').onclick=()=>{if(exporting){exportCancel=true;toast('⏹ Cancelling export…')}
+  else{stopAll();caps.innerHTML='<span class="cap '+capStyle+'">Stopped</span>'}};
 $('play').onclick=()=>{
   if(playing){stopAll();return}
   const plan=captionPlan();if(!plan.length){toast('✍️ Write a script first');return}
@@ -597,7 +629,7 @@ $('exportBtn').onclick=async()=>{
   const plan=captionPlan();if(!plan.length){toast('✍️ Write a script first');return}
   if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
     toast('⚠️ This browser cannot export video — use Chrome, or screen-record the preview');return}
-  exporting=true;stopAll();
+  exporting=true;exportCancel=false;stopAll();
   const{w:W,h:H}=stageSize();
   const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
   const ctx=canvas.getContext('2d');
@@ -605,12 +637,14 @@ $('exportBtn').onclick=async()=>{
   /* Audio: recorded real voice first, else optional clip audio.
      Note: device TTS (male voice) plays aloud during preview but browsers
      cannot capture speechSynthesis into a file — record your voice for export audio. */
-  let audioCtx=null,voiceSource=null;
+  let audioCtx=null,voiceSource=null,voiceDurMs=0,wakeLock=null;
+  try{if(navigator.wakeLock)wakeLock=await navigator.wakeLock.request('screen')}catch(e){}
   try{
     if(voiceBlob){
       audioCtx=new(window.AudioContext||window.webkitAudioContext)();
       const dest=audioCtx.createMediaStreamDestination();
       const buf=await audioCtx.decodeAudioData(await voiceBlob.arrayBuffer());
+      voiceDurMs=buf.duration*1000;
       voiceSource=audioCtx.createBufferSource();voiceSource.buffer=buf;
       voiceSource.connect(dest);dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
     }else if($('includeAudio').checked&&video.captureStream){
@@ -620,16 +654,21 @@ $('exportBtn').onclick=async()=>{
   }catch(e){/* export continues silent */}
   const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4']
     .find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
-  const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);
+  const planMs=plan[plan.length-1].start+plan[plan.length-1].dur;
+  /* Never cut off a longer recorded voice; adaptive bitrate keeps a
+     10-minute lesson near 135 MB instead of ~450 MB in phone memory. */
+  const total=Math.max(planMs,voiceDurMs)+400;
+  const bps=total<=95000?6000000:total<=185000?3500000:total<=305000?2500000:1800000;
+  const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:bps,audioBitsPerSecond:96000}:undefined);
   const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  const total=plan[plan.length-1].start+plan[plan.length-1].dur+400;
+  if(total>95000)toast('🎬 Long video: export runs in real time ('+Math.round(total/60000)+' min). Keep this tab open and screen on.');
   $('expProgress').style.display='block';$('expLabel').style.display='block';
   $('recTag').style.display='block';$('exportBtn').disabled=true;
   video.currentTime=0;await video.play().catch(()=>{});
   runCaptions(plan);
   if(voiceSource)voiceSource.start();
   else if(!voiceBlob&&!$('includeAudio').checked)speak(scriptEl.value); /* male TTS aloud while rendering */
-  rec.start(250);
+  rec.start(total>95000?1000:250);
   const t0=performance.now();
   await new Promise(resolve=>{
     (function frame(){
@@ -637,12 +676,19 @@ $('exportBtn').onclick=async()=>{
       drawFrame(ctx,W,H,plan,el);
       const pct=Math.min(100,el/total*100);
       $('expProgress').firstElementChild.style.width=pct+'%';
-      $('expLabel').textContent='🎬 Rendering your video… '+Math.round(pct)+'% ('+Math.round(el/1000)+'s / '+Math.round(total/1000)+'s)';
-      if(el<total)requestAnimationFrame(frame);else resolve();
+      $('expLabel').textContent='🎬 Rendering your video… '+Math.round(pct)+'% ('+Math.round(el/1000)+'s / '+Math.round(total/1000)+'s)'+(document.hidden?' ⚠️ Tab hidden — return to this tab':' — keep this tab open');
+      if(exportCancel||el>=total)resolve();else requestAnimationFrame(frame);
     })();
   });
   rec.stop();await new Promise(r=>rec.onstop=r);
+  if(wakeLock)wakeLock.release().catch(()=>{});
   if(audioCtx)audioCtx.close().catch(()=>{});
+  if(exportCancel){
+    video.pause();video.muted=true;capTimers.forEach(clearTimeout);
+    if('speechSynthesis' in window)speechSynthesis.cancel();
+    $('expLabel').textContent='⏹ Export cancelled — no file saved.';
+    $('recTag').style.display='none';$('exportBtn').disabled=false;exporting=false;return;
+  }
   video.pause();video.muted=true;
   capTimers.forEach(clearTimeout);
   const ext=(mime&&mime.includes('mp4'))?'mp4':'webm';
