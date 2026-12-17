@@ -3,119 +3,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mindful Clone Studio — Create Videos With Your Own Clone</title>
-<meta name="description" content="Mindful Clone Studio by Mindful Designes: write a script, preview it with your own clone video, device voice and live captions, then download the script and captions. No watermark.">
+<title>Mindful Clone Studio Pro — Create Videos With Your Own Clone</title>
+<meta name="description" content="Mindful Clone Studio Pro by Mindful Designes: professional clone video studio. Script templates, voice, styled captions, teleprompter and real video export. Private, no watermark.">
+<meta property="og:title" content="Mindful Clone Studio Pro">
+<meta property="og:description" content="Create professional videos with your own clone. Private. No watermark.">
+<meta property="og:image" content="clone-poster.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23065f46'/><text x='50' y='64' font-size='42' font-family='Georgia' font-weight='bold' fill='%23f5d76e' text-anchor='middle'>SA</text></svg>">
 <style>
-:root{--emerald:#065f46;--emerald2:#047857;--gold:#d4af37;--gold2:#f5d76e;--ink:#10231c;--muted:#5b6f66;--bg:#f4f7f5;--card:#fff;--line:#dbe7df}
+:root{
+--bg:#07120e;--bg2:#0a1d15;--panel:#0e241a;--panel2:#123024;--line:rgba(212,175,55,.22);
+--emerald:#10b981;--emerald-d:#065f46;--gold:#d4af37;--gold2:#f5d76e;--ink:#f2f7f4;--muted:#a7bdb2;--red:#f87171;
+--radius:18px;--shadow:0 18px 50px rgba(0,0,0,.45)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(135deg,var(--emerald),#04392a);color:#fff;padding:22px 18px;text-align:center;border-bottom:4px solid var(--gold)}
-header h1{font-size:clamp(24px,5vw,38px);letter-spacing:.3px}
-header h1 span{color:var(--gold2)}
-header p{opacity:.92;margin-top:6px;font-size:15px}
-.badge{display:inline-block;margin-top:10px;background:rgba(212,175,55,.18);border:1px solid var(--gold);color:var(--gold2);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
-main{max-width:1100px;margin:0 auto;padding:18px;display:grid;grid-template-columns:1fr 380px;gap:18px}
-@media(max-width:860px){main{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(6,95,70,.06);margin-bottom:18px}
-.card h2{font-size:18px;color:var(--emerald);margin-bottom:12px}
-label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin:12px 0 5px}
-textarea,select,input[type=text]{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;background:#fbfdfc}
-textarea{min-height:150px;resize:vertical;line-height:1.55}
-textarea:focus,select:focus,input:focus{outline:2px solid var(--emerald2);border-color:transparent}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:520px){.row{grid-template-columns:1fr}}
-input[type=range]{width:100%;accent-color:var(--emerald2)}
-.btn{display:inline-block;border:none;cursor:pointer;font-weight:700;font-size:15px;padding:12px 18px;border-radius:12px;transition:.15s}
-.btn-main{background:var(--emerald);color:#fff;width:100%;font-size:17px;padding:15px}
-.btn-main:hover{background:var(--emerald2)}
-.btn-gold{background:var(--gold);color:#3a2c00}
-.btn-ghost{background:#eef4f0;color:var(--emerald);border:1.5px solid var(--line)}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:
+radial-gradient(900px 500px at 85% -5%,rgba(16,185,129,.22),transparent 60%),
+radial-gradient(700px 420px at -10% 20%,rgba(212,175,55,.14),transparent 55%),var(--bg);color:var(--ink)}
+a{color:var(--gold2)}
+button{font-family:inherit}
+::selection{background:var(--gold);color:#231a00}
+/* ---------- Nav ---------- */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,18,14,.82);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1220px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 20px}
+.logo{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#0f7a58,var(--emerald-d));border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:800;color:var(--gold2);font-size:17px;flex:none}
+.brand b{font-size:17px;letter-spacing:.2px}.brand b span{color:var(--gold2)}
+.brand small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase}
+.nav-links{margin-left:auto;display:flex;gap:6px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.pill{border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;white-space:nowrap}
+@media(max-width:760px){.nav-links a{display:none}}
+/* ---------- Hero ---------- */
+.hero{max-width:1220px;margin:auto;padding:44px 20px 10px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:28px}}
+.eyebrow{color:var(--gold2);font-weight:800;letter-spacing:2.4px;font-size:12px;text-transform:uppercase}
+.hero h1{font-family:Georgia,serif;font-size:clamp(34px,5.4vw,58px);line-height:1.08;margin:12px 0}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p.lead{color:var(--muted);font-size:17px;line-height:1.65;max-width:560px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 18px}
+.btn{border:none;cursor:pointer;font-weight:800;font-size:15px;padding:14px 22px;border-radius:14px;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 .btn:active{transform:scale(.98)}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.btns .btn{flex:1;min-width:140px}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2b2000;box-shadow:0 10px 26px rgba(212,175,55,.3)}
+.btn-gold:hover{filter:brightness(1.07)}
+.btn-green{background:linear-gradient(135deg,#0f9d6e,var(--emerald-d));color:#fff}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--gold)}
+.btn-danger{background:rgba(248,113,113,.12);color:var(--red);border:1.5px solid rgba(248,113,113,.4)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:14px;padding:10px 16px}
+.stat b{display:block;font-size:18px;color:var(--gold2)}.stat span{font-size:12px;color:var(--muted)}
+/* Phone sample */
+.phone-wrap{display:flex;justify-content:center}
+.phone{width:min(330px,88vw);aspect-ratio:9/19;background:#000;border-radius:42px;padding:11px;border:2px solid rgba(212,175,55,.55);box-shadow:var(--shadow),0 0 0 6px rgba(255,255,255,.03);position:relative}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:32px;display:block;background:#000}
+.phone .notch{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:96px;height:22px;background:#000;border-radius:999px;z-index:3}
+.sample-tag{position:absolute;top:52px;left:22px;z-index:3;background:rgba(0,0,0,.62);border:1px solid var(--gold);color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:1.4px;padding:5px 10px;border-radius:999px}
+.sound-btn{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(0,0,0,.68);color:#fff;border:1.5px solid var(--gold);border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;font-size:14px;white-space:nowrap}
+.sound-btn:hover{background:rgba(6,95,70,.85)}
+/* ---------- Studio layout ---------- */
+.studio{max-width:1220px;margin:auto;padding:34px 20px 10px;display:grid;grid-template-columns:1fr 400px;gap:22px;align-items:start}
+@media(max-width:980px){.studio{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:20px;box-shadow:0 10px 34px rgba(0,0,0,.3)}
+.card h2{font-size:18px;display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.step{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2b2000;font-weight:900;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.card .sub{color:var(--muted);font-size:13.5px;margin-bottom:16px;line-height:1.55}
+label{font-size:12.5px;font-weight:700;color:var(--muted);display:block;margin:16px 0 7px;letter-spacing:.4px;text-transform:uppercase}
+textarea,select,input[type=text]{width:100%;padding:13px 14px;border:1.5px solid rgba(255,255,255,.13);border-radius:12px;font-size:15.5px;font-family:inherit;background:rgba(0,0,0,.28);color:var(--ink)}
+textarea{min-height:150px;resize:vertical;line-height:1.65}
+textarea:focus,select:focus,input:focus{outline:2px solid var(--emerald);border-color:transparent}
+select option{background:#0e241a}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+input[type=range]{width:100%;accent-color:var(--gold)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1.5px solid var(--line);background:#fbfdfc;padding:8px 13px;border-radius:999px;cursor:pointer;font-size:13.5px;font-weight:600}
-.chip.on{background:var(--emerald);color:#fff;border-color:var(--emerald)}
-.stats{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-top:10px}
-.stats b{color:var(--emerald)}
-/* Preview */
-.stage-wrap{position:sticky;top:14px}
-.stage{position:relative;margin:0 auto;background:linear-gradient(180deg,#04392a,#065f46 55%,#0a2e22);border-radius:20px;overflow:hidden;border:3px solid var(--gold);transition:.25s}
-.stage.r916{width:min(320px,100%);aspect-ratio:9/16}
-.stage.r169{width:100%;aspect-ratio:16/9}
-.stage.r11{width:min(360px,100%);aspect-ratio:1/1}
-.stage .who{position:absolute;top:0;left:0;right:0;text-align:center;color:#fff;padding:12px 8px 4px;font-weight:700;font-size:14.5px;text-shadow:0 1px 4px rgba(0,0,0,.5);z-index:3}
-.stage .who small{display:block;font-weight:500;color:var(--gold2);font-size:11.5px;margin-top:2px}
-.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stage .noclip{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#dff3e8;text-align:center;padding:20px;gap:8px}
-.stage .noclip .ava{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold));display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#04392a;border:3px solid #fff}
-.captions{position:absolute;left:10px;right:10px;bottom:44px;z-index:4;text-align:center}
-.captions span{display:inline-block;background:rgba(0,0,0,.68);color:#fff;font-size:clamp(15px,4.4vw,19px);font-weight:700;line-height:1.4;padding:7px 13px;border-radius:10px}
-.stage .brand{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:var(--gold2);font-weight:700;font-size:13px;letter-spacing:1px;z-index:3;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.upload{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;font-size:14px;color:var(--muted);cursor:pointer}
-.upload:hover{border-color:var(--emerald2);color:var(--emerald)}
-.note{font-size:13px;color:var(--muted);line-height:1.55}
-.note b{color:var(--emerald)}
+.chip{border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer;font-size:13.5px;font-weight:700;transition:.13s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:linear-gradient(135deg,#0f9d6e,var(--emerald-d));border-color:var(--emerald);color:#fff}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.tpl{text-align:left;border:1.5px solid rgba(255,255,255,.13);background:rgba(0,0,0,.25);color:var(--ink);border-radius:14px;padding:13px;cursor:pointer;transition:.13s}
+.tpl:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tpl.on{border-color:var(--gold);background:rgba(212,175,55,.1)}
+.tpl .ic{font-size:21px}.tpl b{display:block;font-size:14px;margin:6px 0 3px}
+.tpl span{font-size:12px;color:var(--muted);line-height:1.45;display:block}
+.meter{height:9px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--emerald),var(--gold2));border-radius:999px;transition:.3s}
+.statsline{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin-top:12px}
+.statsline b{color:var(--gold2)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btns .btn{flex:1;min-width:150px;padding:13px 14px;font-size:14px}
+.note{font-size:13px;color:var(--muted);line-height:1.65}
+.note b{color:var(--gold2)}
+.progress{height:12px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden;display:none;margin-top:14px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--emerald),var(--gold2))}
+.progress-label{font-size:13px;color:var(--gold2);font-weight:700;margin-top:8px;display:none}
 .saved{list-style:none}
-.saved li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:14px}
-.saved button{border:none;background:#eef4f0;color:var(--emerald);font-weight:700;padding:6px 11px;border-radius:8px;cursor:pointer}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 18px 34px;line-height:1.6}
+.saved li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+.saved .acts{display:flex;gap:6px;flex:none}
+.saved button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--gold2);font-weight:700;padding:6px 11px;border-radius:9px;cursor:pointer;font-size:12.5px}
+.upload{border:2px dashed rgba(212,175,55,.45);border-radius:14px;padding:16px;text-align:center;font-size:14px;color:var(--muted);cursor:pointer;line-height:1.6}
+.upload:hover{border-color:var(--gold);color:var(--ink)}
+/* ---------- Preview stage ---------- */
+.stage-wrap{position:sticky;top:84px}
+@media(max-width:980px){.stage-wrap{position:static}}
+.stage{position:relative;margin:0 auto;border-radius:22px;overflow:hidden;border:3px solid var(--gold);box-shadow:var(--shadow);transition:.25s;background:#000}
+.stage.r916{width:min(340px,100%);aspect-ratio:9/16}
+.stage.r169{width:100%;aspect-ratio:16/9}
+.stage.r11{width:min(380px,100%);aspect-ratio:1/1}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .shade{position:absolute;inset:0;pointer-events:none;z-index:2}
+.stage .who{position:absolute;top:0;left:0;right:0;text-align:center;color:#fff;padding:15px 10px 6px;font-weight:800;font-size:16px;text-shadow:0 2px 8px rgba(0,0,0,.65);z-index:3}
+.stage .who small{display:block;font-weight:600;color:var(--gold2);font-size:11.5px;margin-top:3px;letter-spacing:.6px}
+.captions{position:absolute;left:12px;right:12px;bottom:52px;z-index:4;text-align:center;pointer-events:none}
+.captions .cap{display:inline-block;line-height:1.42;padding:8px 14px;border-radius:12px;font-weight:800}
+.cap-classic{background:rgba(0,0,0,.72);color:#fff;font-size:19px}
+.cap-bold{background:#facc15;color:#111;font-size:21px;text-transform:uppercase;letter-spacing:.3px}
+.cap-minimal{background:transparent;color:#fff;font-size:19px;text-shadow:0 2px 10px #000,0 0 3px #000}
+.cap-emerald{background:rgba(6,95,70,.88);color:#fff;font-size:19px;border:1.5px solid var(--gold)}
+.captions .w{opacity:.45;transition:opacity .12s}
+.captions .w.said{opacity:1}
+.captions .w.now{color:var(--gold2)}
+.cap-bold .w.now{color:#b45309}
+.stage .brand{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--gold2);font-weight:900;font-size:13px;letter-spacing:2.6px;z-index:3;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.stage .rec{position:absolute;top:14px;right:14px;z-index:5;background:rgba(0,0,0,.65);color:#fff;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;display:none}
+.stage .rec i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ef4444;margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+/* Teleprompter */
+#prompter{position:fixed;inset:0;background:#000;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:34px;text-align:center}
+#prompter.open{display:flex}
+#prompter .ptext{font-size:clamp(28px,6vw,52px);font-weight:800;line-height:1.45;max-width:900px}
+#prompter .ptext .w{opacity:.35}#prompter .ptext .w.said{opacity:1}#prompter .ptext .w.now{color:var(--gold2)}
+#prompter .pbtns{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#0e241a;border:1.5px solid var(--gold);color:var(--ink);font-weight:700;padding:13px 22px;border-radius:14px;z-index:120;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 18px 44px;line-height:1.7}
+.kbd{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-size:12px;font-family:inherit}
 </style>
 </head>
 <body>
-<header>
-  <h1>🎬 Mindful <span>Clone Studio</span></h1>
-  <p>Create more videos with your own clone — script, voice and captions in one place.</p>
-  <div class="badge">No watermark • Free • Works on your phone</div>
+
+<nav><div class="nav-in">
+  <div class="logo">SA</div>
+  <div class="brand"><b>Mindful <span>Clone Studio</span> Pro</b><small>By Mindful Designes</small></div>
+  <div class="nav-links">
+    <a href="#templates-card">Templates</a><a href="#studio">Studio</a><a href="#export-card">Export</a>
+    <span class="pill">🔒 Private • No watermark</span>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Your personal clone • Your studio</div>
+    <h1>One clone video.<br><em>Unlimited new videos.</em></h1>
+    <p class="lead">This is Dr. Saghir Ahmad's own clone studio. Pick a professional template, write the script, choose voice and captions, preview it on your clone — then export a real video file, ready to post. Everything stays private on your device.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#studio">🎬 Start Creating</a>
+      <button class="btn btn-ghost" id="heroPlay">▶ Play Sample With Sound</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>12</b><span>Pro templates</span></div>
+      <div class="stat"><b>4</b><span>Caption styles</span></div>
+      <div class="stat"><b>3</b><span>Video sizes</span></div>
+      <div class="stat"><b>0</b><span>Watermark</span></div>
+    </div>
+  </div>
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="sample-tag">★ SAMPLE CLONE</div>
+      <video id="heroVideo" src="clone-intro.mp4" poster="clone-poster.jpg" autoplay muted loop playsinline></video>
+      <button class="sound-btn" id="soundBtn">🔊 Tap for sound</button>
+    </div>
+  </div>
 </header>
 
-<main>
+<main class="studio" id="studio">
   <section>
+    <div class="card" id="templates-card">
+      <h2><span class="step">1</span> Choose a template</h2>
+      <p class="sub">Professional scripts for teaching, promotion and reminders. Tap one — then make it yours.</p>
+      <div class="tpl-grid" id="tplGrid"></div>
+    </div>
+
     <div class="card">
-      <h2>1️⃣ Write your script</h2>
-      <div class="chips" id="templates">
-        <button class="chip" data-t="intro">👋 Intro</button>
-        <button class="chip" data-t="teaching">📐 Teaching tip</button>
-        <button class="chip" data-t="journal">📓 Journal promo</button>
-        <button class="chip" data-t="islamic">🌙 Islamic reminder</button>
-        <button class="chip" data-t="product">🛍️ Product promo</button>
-        <button class="chip" data-t="urdu">اردو اسکرپٹ</button>
-      </div>
+      <h2><span class="step">2</span> Write your script</h2>
+      <p class="sub">Strong hook in the first line. One idea per sentence. End with one clear action.</p>
       <label for="title">Video title</label>
       <input type="text" id="title" value="Welcome to Mindful Designes">
-      <label for="script">Script (what your clone will say)</label>
+      <label for="script">Script — what your clone will say</label>
       <textarea id="script">Assalamualaikum, I am Dr. Saghir Ahmad. Welcome to Mindful Designes. I help students learn mathematics with confidence, and professionals build calm, focused habits. Follow Mindful Designes for daily learning, journals and useful software.</textarea>
-      <div class="stats">
-        <span>Words: <b id="words">0</b></span>
-        <span>Speaking time: <b id="dur">0s</b></span>
-        <span>Sentences: <b id="sents">0</b></span>
+      <label>Target length</label>
+      <div class="chips" id="targets">
+        <button class="chip" data-sec="15">15s Reel</button>
+        <button class="chip on" data-sec="30">30s Reel</button>
+        <button class="chip" data-sec="60">60s Video</button>
+        <button class="chip" data-sec="90">90s Lesson</button>
+      </div>
+      <div class="meter"><i id="meterFill"></i></div>
+      <div class="statsline">
+        <span>Words <b id="words">0</b></span>
+        <span>Speaking time <b id="dur">0s</b></span>
+        <span>Sentences <b id="sents">0</b></span>
+        <span id="fitNote"></span>
+      </div>
+      <div class="btns">
+        <button class="btn btn-ghost" id="prompterBtn">📜 Teleprompter</button>
+        <button class="btn btn-ghost" id="copyScript">📋 Copy Script</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>2️⃣ Choose voice &amp; captions</h2>
+      <h2><span class="step">3</span> Voice &amp; captions</h2>
+      <p class="sub">Use your device voice, or record your own real voice for the export.</p>
       <div class="row">
-        <div>
-          <label for="lang">Language</label>
-          <select id="lang">
-            <option value="en">English</option>
-            <option value="ur">Urdu (اردو)</option>
-          </select>
-        </div>
-        <div>
-          <label for="voice">Voice (from your device)</label>
-          <select id="voice"></select>
-        </div>
+        <div><label for="lang">Language</label>
+          <select id="lang"><option value="en">English</option><option value="ur">Urdu (اردو)</option></select></div>
+        <div><label for="voice">Device voice</label><select id="voice"></select></div>
       </div>
       <div class="row">
-        <div>
-          <label>Speed: <span id="rateVal">1.0×</span></label>
-          <input type="range" id="rate" min="0.6" max="1.4" step="0.05" value="1">
-        </div>
-        <div>
-          <label>Pitch: <span id="pitchVal">1.0</span></label>
-          <input type="range" id="pitch" min="0.6" max="1.4" step="0.05" value="1">
-        </div>
+        <div><label>Speed <span id="rateVal">1.0×</span></label>
+          <input type="range" id="rate" min="0.6" max="1.4" step="0.05" value="1"></div>
+        <div><label>Pitch <span id="pitchVal">1.0</span></label>
+          <input type="range" id="pitch" min="0.6" max="1.4" step="0.05" value="1"></div>
+      </div>
+      <div class="btns">
+        <button class="btn btn-ghost" id="testVoice">🔊 Test Voice</button>
+        <button class="btn btn-ghost" id="recVoice">🎙️ Record My Voice</button>
+      </div>
+      <p class="note" id="voiceNote" style="margin-top:10px">No voice recording yet — export will be silent unless you include clip audio. Your recording never leaves this device.</p>
+      <label>Caption style</label>
+      <div class="chips" id="capStyles">
+        <button class="chip on" data-cs="cap-classic">Classic</button>
+        <button class="chip" data-cs="cap-bold">Bold Yellow</button>
+        <button class="chip" data-cs="cap-emerald">Emerald Gold</button>
+        <button class="chip" data-cs="cap-minimal">Minimal</button>
+        <button class="chip" data-cs="off">Off</button>
+      </div>
+      <label>Frame theme</label>
+      <div class="chips" id="themes">
+        <button class="chip on" data-th="emerald">🌿 Emerald</button>
+        <button class="chip" data-th="midnight">🌌 Midnight</button>
+        <button class="chip" data-th="royal">👑 Royal Gold</button>
+        <button class="chip" data-th="clean">🤍 Clean</button>
       </div>
       <label>Video size</label>
       <div class="chips" id="sizes">
@@ -123,187 +252,480 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 18px 34px
         <button class="chip" data-s="r11">⬛ Square 1:1</button>
         <button class="chip" data-s="r169">🖥️ Wide 16:9</button>
       </div>
-      <label style="margin-top:16px">Captions</label>
-      <div class="chips" id="capToggle">
-        <button class="chip on" data-c="1">Captions ON</button>
-        <button class="chip" data-c="0">Captions OFF</button>
-      </div>
     </div>
 
-    <div class="card">
-      <h2>3️⃣ Play, save &amp; download</h2>
-      <button class="btn btn-main" id="play">▶ Play My Clone</button>
+    <div class="card" id="export-card">
+      <h2><span class="step">4</span> Play &amp; export</h2>
+      <p class="sub">Export renders a real video file in your browser — clone, captions and branding together. No watermark, ever.</p>
+      <button class="btn btn-gold" id="play" style="width:100%;font-size:17px;padding:16px">▶ Play My Clone</button>
       <div class="btns">
+        <button class="btn btn-green" id="exportBtn">⬇ Export Video</button>
         <button class="btn btn-ghost" id="stop">⏹ Stop</button>
-        <button class="btn btn-gold" id="dlScript">⬇ Download Script</button>
-        <button class="btn btn-gold" id="dlSrt">⬇ Download Captions (.srt)</button>
-        <button class="btn btn-ghost" id="save">💾 Save Project</button>
       </div>
-      <p class="note" style="margin-top:14px">Tip: while the clone plays, use your phone's <b>screen recorder</b> to capture the video with voice and captions — then post it anywhere. <b>No watermark</b> is added.</p>
+      <label style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)">
+        <input type="checkbox" id="includeAudio" style="width:auto;accent-color:var(--gold)"> Include original clip audio in export (only if it matches your script)
+      </label>
+      <div class="progress" id="expProgress"><i></i></div>
+      <div class="progress-label" id="expLabel"></div>
+      <div class="btns">
+        <button class="btn btn-ghost" id="dlPoster">🖼️ Poster PNG</button>
+        <button class="btn btn-ghost" id="dlScript">📄 Script</button>
+        <button class="btn btn-ghost" id="dlSrt">💬 Captions .srt</button>
+      </div>
+      <div class="btns">
+        <button class="btn btn-ghost" id="save">💾 Save Project</button>
+        <button class="btn btn-ghost" id="exportJson">⬇ Project File</button>
+        <button class="btn btn-ghost" id="importJson">⬆ Open Project</button>
+        <input type="file" id="jsonInput" accept=".json,application/json" hidden>
+      </div>
+      <p class="note" style="margin-top:14px">Shortcuts: <span class="kbd">Space</span> play/stop (outside text boxes) • <span class="kbd">E</span> export • <span class="kbd">S</span> save. Exported video is WebM — it plays everywhere and uploads to Facebook, YouTube and TikTok.</p>
     </div>
 
     <div class="card">
-      <h2>💾 My saved projects</h2>
+      <h2>💾 My projects</h2>
+      <p class="sub">Saved privately in this browser.</p>
       <ul class="saved" id="savedList"><li class="note">No saved projects yet.</li></ul>
     </div>
   </section>
 
-  <aside>
-    <div class="stage-wrap">
-      <div class="card">
-        <h2>🎥 Clone preview</h2>
-        <div class="stage r916" id="stage">
-          <div class="who">Dr. Saghir Ahmad<small>Psychologist • Educationist • Author</small></div>
-          <video id="cloneVideo" src="clone-intro.mp4" loop muted playsinline preload="metadata"></video>
-          <div class="noclip" id="noclip" style="display:none">
-            <div class="ava">SA</div>
-            <div><b>Your clone video</b><br>Upload your clone clip below<br>to see it here.</div>
-          </div>
-          <div class="captions" id="captions"><span>Press ▶ Play My Clone</span></div>
-          <div class="brand">MINDFUL DESIGNES</div>
-        </div>
-        <label>Use a different clone clip (stays on your device)</label>
-        <div class="upload" id="uploadBox">📁 Tap to upload your clone video<br><small>MP4 from your phone — never uploaded anywhere</small></div>
-        <input type="file" id="fileInput" accept="video/*" hidden>
+  <aside><div class="stage-wrap">
+    <div class="card">
+      <h2>🎥 Live preview</h2>
+      <p class="sub">Exactly what your export will look like.</p>
+      <div class="stage r916" id="stage">
+        <video id="cloneVideo" src="clone-intro.mp4" poster="clone-poster.jpg" loop muted playsinline preload="auto"></video>
+        <div class="shade" id="shade"></div>
+        <div class="who">Dr. Saghir Ahmad<small>PSYCHOLOGIST • EDUCATIONIST • AUTHOR</small></div>
+        <div class="rec" id="recTag"><i></i>EXPORTING</div>
+        <div class="captions" id="captions"><span class="cap cap-classic">Press ▶ Play My Clone</span></div>
+        <div class="brand">MINDFUL DESIGNES</div>
       </div>
-      <div class="card">
-        <h2>ℹ️ Honest note</h2>
-        <p class="note">This is a <b>browser studio, not an AI generator</b>: there is no AI backend. The preview loops <b>your own clone clip</b>, the voice is your <b>device's built-in voice</b>, and captions follow your script. It does not create new lip-sync or a new face. Your script, projects and uploaded clip never leave your device.</p>
-      </div>
+      <label>Clone clip</label>
+      <div class="upload" id="uploadBox">📁 Tap to use a different clone clip<br><small>Stays on your device — never uploaded</small></div>
+      <input type="file" id="fileInput" accept="video/*" hidden>
+      <div class="btns"><button class="btn btn-ghost" id="resetClip">↩ Restore Sample Clone</button></div>
     </div>
-  </aside>
+    <div class="card">
+      <h2>ℹ️ Honest note</h2>
+      <p class="note">This studio runs <b>100% in your browser</b> — no AI server, no uploads, no watermark. It loops <b>your own clone clip</b> with your script, styled captions and your recorded or device voice. It does not generate new lip-sync or a new face. For a brand-new clone performance, record a fresh clip and load it above.</p>
+    </div>
+  </div></aside>
 </main>
 
-<footer>Mindful Clone Studio by <b>Mindful Designes</b> • Dr. Saghir Ahmad<br>Write it. Play it. Record it. Post it — with no watermark.</footer>
+<footer><b>Mindful Clone Studio Pro</b> by Mindful Designes • Dr. Saghir Ahmad<br>Write it. Preview it. Export it. Post it — privately, with no watermark.</footer>
 
+<div id="prompter">
+  <div class="ptext" id="prompterText"></div>
+  <div class="pbtns">
+    <button class="btn btn-gold" id="prompterPlay">▶ Start</button>
+    <button class="btn btn-ghost" id="prompterClose">✕ Close</button>
+  </div>
+</div>
+<div id="toast"></div>
+<audio id="voiceAudio" hidden></audio>
 <script>
 const $=id=>document.getElementById(id);
-const scriptEl=$('script'),titleEl=$('title'),video=$('cloneVideo'),caps=$('captions');
-let capOn=true,capTimers=[],playing=false;
+const scriptEl=$('script'),titleEl=$('title'),video=$('cloneVideo'),caps=$('captions'),stage=$('stage');
+let capStyle='cap-classic',theme='emerald',targetSec=30,playing=false,exporting=false;
+let capTimers=[],voiceBlob=null,voiceURL=null,recorder=null,recChunks=[];
+const THEMES={
+ emerald:{shade:'linear-gradient(180deg,rgba(4,57,42,.55),transparent 30%,transparent 62%,rgba(4,57,42,.72))',border:'#d4af37',brand:'#f5d76e'},
+ midnight:{shade:'linear-gradient(180deg,rgba(2,6,23,.62),transparent 30%,transparent 62%,rgba(2,6,23,.78))',border:'#38bdf8',brand:'#bae6fd'},
+ royal:{shade:'linear-gradient(180deg,rgba(59,42,0,.55),transparent 30%,transparent 62%,rgba(59,42,0,.75))',border:'#f5d76e',brand:'#f5d76e'},
+ clean:{shade:'linear-gradient(180deg,rgba(255,255,255,.28),transparent 30%,transparent 65%,rgba(0,0,0,.55))',border:'#ffffff',brand:'#ffffff'}};
+function applyTheme(){const t=THEMES[theme];$('shade').style.background=t.shade;stage.style.borderColor=t.border;stage.querySelector('.brand').style.color=t.brand}
+applyTheme();
 
-const TEMPLATES={
-intro:"Assalamualaikum, I am Dr. Saghir Ahmad. Welcome to Mindful Designes. I help students learn mathematics with confidence, and professionals build calm, focused habits. Follow Mindful Designes for daily learning, journals and useful software.",
-teaching:"Assalamualaikum students. Today's maths tip: to multiply any two-digit number by eleven, add the two digits and place the sum in the middle. Thirty four times eleven is three, seven, four. Try fifty two times eleven in the comments. Follow Mindful Designes for a daily maths tip.",
-journal:"Assalamualaikum. Your mind is busy, but your day can still be calm. The 2027 Mindfulness Journal gives you one gentle page every day: gratitude, focus and one small win. Start your calm year today with Mindful Designes.",
-islamic:"Assalamualaikum. Remember, small deeds done every day are beloved. One page of Qur'an, one kind word, one sincere dua. Keep it small, keep it daily, and let consistency change your life.",
-product:"Assalamualaikum. I built this tool for busy teachers and small businesses, so your follow-ups never get lost again. Simple to use, honest price, and made by Mindful Designes. Link is in the description.",
-urdu:"السلام علیکم، میں ڈاکٹر صغیر احمد ہوں۔ مائنڈفل ڈیزائنز میں خوش آمدید۔ میں طلبہ کو ریاضی اعتماد کے ساتھ سکھاتا ہوں۔ روزانہ سیکھنے کے لیے ہمیں فالو کریں۔"
-};
-document.querySelectorAll('#templates .chip').forEach(c=>c.onclick=()=>{
-  document.querySelectorAll('#templates .chip').forEach(x=>x.classList.remove('on'));
-  c.classList.add('on');scriptEl.value=TEMPLATES[c.dataset.t];
-  if(c.dataset.t==='urdu'){$('lang').value='ur';loadVoices();}
-  updateStats();
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3400)}
+
+/* ---------- Templates ---------- */
+const TEMPLATES=[
+{ic:'👋',name:'Personal Intro',desc:'Who you are, in 20 seconds',title:'Welcome to Mindful Designes',script:"Assalamualaikum, I am Dr. Saghir Ahmad. Welcome to Mindful Designes. I help students learn mathematics with confidence, and professionals build calm, focused habits. Follow Mindful Designes for daily learning, journals and useful software."},
+{ic:'📐',name:'Maths Tip',desc:'One trick, one question',title:'Multiply by 11 in Seconds',script:"Assalamualaikum students. Today's maths tip: to multiply any two-digit number by eleven, add the two digits and place the sum in the middle. Thirty four times eleven is three, seven, four. Now you try: fifty two times eleven. Write your answer in the comments."},
+{ic:'📚',name:'Study Motivation',desc:'For exam students',title:'Small Steps Every Day',script:"Assalamualaikum students. Success in exams is not magic. It is small steps, every single day. One chapter today, ten questions tomorrow. Do not wait for motivation. Start for five minutes, and motivation will follow you."},
+{ic:'📓',name:'Journal Promo',desc:'Sell the calm year',title:'2027 Mindfulness Journal',script:"Assalamualaikum. Your mind is busy, but your day can still be calm. The 2027 Mindfulness Journal gives you one gentle page every day: gratitude, focus, and one small win. Start your calm year today. Link is in the description."},
+{ic:'🌙',name:'Islamic Reminder',desc:'Gentle daily deed',title:'Small Deeds, Every Day',script:"Assalamualaikum. Remember, small deeds done every day are beloved. One page of Qur'an, one kind word, one sincere dua. Keep it small, keep it daily, and let consistency quietly change your life."},
+{ic:'🧠',name:'Mindset Minute',desc:'Psychology insight',title:'Name the Feeling',script:"Assalamualaikum. When anxiety rises, do one simple thing: name the feeling. Say, I feel worried. Naming it calms the mind and gives you back control. Try it today, and share this with someone who needs it."},
+{ic:'🏠',name:'Real Estate',desc:'Property announcement',title:'New Property Available',script:"Assalamualaikum. A beautiful property is now available in DHA Phase Two, Islamabad. Prime location, peaceful street, and ready for a decent family. For complete details and a visit, contact Albadar Associates today."},
+{ic:'🛡️',name:'Insurance',desc:'Family protection',title:'Protect Your Family Future',script:"Assalamualaikum. Your family depends on you today. A good protection plan supports them tomorrow. With State Life Platinum Plus, you pay premiums for three years and stay covered for ten years. Message me for honest details. Terms apply."},
+{ic:'💻',name:'Software Promo',desc:'Launch your tool',title:'New Tool by Mindful Designes',script:"Assalamualaikum. I built this tool for busy teachers and small businesses, so your follow-ups never get lost again. Simple to use, honest price, and made by Mindful Designes. Try it today, link is in the description."},
+{ic:'🎓',name:'Teaching Offer',desc:'Book a class',title:'Learn Maths With Confidence',script:"Assalamualaikum. I have taught mathematics and statistics for almost thirty years. If you are serious about your exam, I will teach you step by step, with patience and clear concepts. Book your class today. Seats are limited."},
+{ic:'📢',name:'Announcement',desc:'News for followers',title:'Important Announcement',script:"Assalamualaikum everyone. I have an important announcement for you today. Something new is coming from Mindful Designes, made specially for my students and followers. Stay connected, and turn on notifications so you do not miss it."},
+{ic:'اردو',name:'Urdu Script',desc:'اردو میں تعارف',title:'مائنڈفل ڈیزائنز میں خوش آمدید',lang:'ur',script:"السلام علیکم، میں ڈاکٹر صغیر احمد ہوں۔ مائنڈفل ڈیزائنز میں خوش آمدید۔ میں طلبہ کو ریاضی اعتماد کے ساتھ سکھاتا ہوں، اور پیشہ ور افراد کو پرسکون عادات بنانے میں مدد کرتا ہوں۔ روزانہ سیکھنے کے لیے ہمیں فالو کریں۔"}];
+const tplGrid=$('tplGrid');
+TEMPLATES.forEach((t,i)=>{
+  const b=document.createElement('button');b.className='tpl'+(i===0?' on':'');
+  b.innerHTML='<span class="ic"></span><b></b><span class="d"></span>';
+  b.querySelector('.ic').textContent=t.ic;b.querySelector('b').textContent=t.name;b.querySelector('.d').textContent=t.desc;
+  b.onclick=()=>{document.querySelectorAll('.tpl').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    titleEl.value=t.title;scriptEl.value=t.script;
+    $('lang').value=t.lang||'en';loadVoices();updateStats();toast('Template loaded: '+t.name)};
+  tplGrid.appendChild(b);
 });
 
+/* ---------- Script stats ---------- */
 function sentences(t){return t.replace(/\s+/g,' ').trim().split(/(?<=[.!؟?])\s+/).filter(s=>s.trim().length)}
+function estSeconds(){const w=scriptEl.value.trim()?scriptEl.value.trim().split(/\s+/).length:0;
+  return w/2.4/parseFloat($('rate').value)}
 function updateStats(){
-  const t=scriptEl.value.trim(),w=t?t.split(/\s+/).length:0;
-  $('words').textContent=w;
-  $('sents').textContent=sentences(t).length;
-  const secs=Math.round(w/2.4/parseFloat($('rate').value));
-  $('dur').textContent=secs>=60?Math.floor(secs/60)+'m '+(secs%60)+'s':secs+'s';
+  const t=scriptEl.value.trim(),w=t?t.split(/\s+/).length:0,secs=estSeconds();
+  $('words').textContent=w;$('sents').textContent=sentences(t).length;
+  $('dur').textContent=secs>=60?Math.floor(secs/60)+'m '+Math.round(secs%60)+'s':Math.round(secs)+'s';
+  $('meterFill').style.width=Math.min(100,secs/targetSec*100)+'%';
+  const fit=$('fitNote');
+  if(!w)fit.textContent='';
+  else if(secs<=targetSec*1.1){fit.innerHTML='✅ Fits '+targetSec+'s target';fit.style.color='#6ee7b7'}
+  else{fit.innerHTML='⚠️ Long for '+targetSec+'s — trim about '+Math.ceil((secs-targetSec)*2.4)+' words';fit.style.color='#fca5a5'}
 }
 scriptEl.oninput=updateStats;
+document.querySelectorAll('#targets .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#targets .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  targetSec=+c.dataset.sec;updateStats()});
+$('copyScript').onclick=async()=>{try{await navigator.clipboard.writeText(titleEl.value+'\n\n'+scriptEl.value);toast('📋 Script copied')}catch(e){toast('Copy blocked by browser')}};
+
+/* ---------- Male voice only ---------- */
+const FEMALE=/female|woman|zira|aria|jenny|samantha|victoria|karen|moira|fiona|veena|priya|heera|kalpana|swara|neerja|asha|kajal|zira|hazel|susan|catherine|joanna|salli|kendra|kimberly|amy|emma|nicole|tessa|allison|ava|serena|kate|stephanie|google uk english female/i;
+const MALE=/male|man|david|daniel|george|ryan|brian|matthew|justin|joey|christopher|eric|guy|davis|tony|jason|andrew|thomas|arthur|fred|alex|bruce|ravi|hemant|prabhat|madhur|salman|asif|usman|ahmed|bilal|hamza|google uk english male|microsoft david|microsoft mark|mark/i;
+function isMaleVoice(v){return MALE.test(v.name)&&!FEMALE.test(v.name)}
+function isFemaleVoice(v){return FEMALE.test(v.name)}
+function loadVoices(){
+  if(!('speechSynthesis' in window)){$('voice').innerHTML='<option value="">No device voice</option>';return}
+  const lang=$('lang').value,all=speechSynthesis.getVoices();
+  let pool=all.filter(v=>v.lang.toLowerCase().startsWith(lang));
+  if(!pool.length)pool=all;
+  const males=pool.filter(isMaleVoice);
+  const neutral=pool.filter(v=>!isMaleVoice(v)&&!isFemaleVoice(v));
+  const list=males.length?males:neutral;   /* female voices are never offered */
+  $('voice').innerHTML=list.length
+    ?list.map(v=>`<option value="${all.indexOf(v)}">♂ ${v.name} (${v.lang})${isMaleVoice(v)?' — Male':' — Male pitch'}</option>`).join('')
+    :'<option value="">♂ Default voice (male pitch)</option>';
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+$('lang').onchange=loadVoices;
+/* Low male pitch by default */
+$('pitch').value=0.8;$('pitchVal').textContent='0.8';
 $('rate').oninput=e=>{$('rateVal').textContent=parseFloat(e.target.value).toFixed(2).replace(/0$/,'')+'×';updateStats()};
 $('pitch').oninput=e=>{$('pitchVal').textContent=parseFloat(e.target.value).toFixed(2).replace(/0$/,'')};
-
-/* Voices */
-function loadVoices(){
-  const lang=$('lang').value,all=speechSynthesis.getVoices();
-  let list=all.filter(v=>v.lang.toLowerCase().startsWith(lang));
-  if(!list.length)list=all;
-  $('voice').innerHTML=list.length?list.map((v,i)=>`<option value="${all.indexOf(v)}">${v.name} (${v.lang})</option>`).join(''):'<option value="">Default device voice</option>';
+function speak(text,onend){
+  if(!('speechSynthesis' in window)){onend&&onend();return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  const all=speechSynthesis.getVoices(),vi=$('voice').value;
+  if(vi!==''&&all[vi]&&!isFemaleVoice(all[vi]))u.voice=all[vi];
+  u.lang=$('lang').value==='ur'?'ur-PK':'en-US';
+  u.rate=parseFloat($('rate').value);
+  u.pitch=Math.min(parseFloat($('pitch').value),0.95); /* always deep male range */
+  u.onend=()=>onend&&onend();u.onerror=()=>onend&&onend();
+  speechSynthesis.speak(u);
 }
-if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
-$('lang').onchange=loadVoices;
+$('testVoice').onclick=()=>speak($('lang').value==='ur'
+  ?'السلام علیکم، میں ڈاکٹر صغیر احمد ہوں۔':'Assalamualaikum, I am Dr. Saghir Ahmad. Welcome to Mindful Designes.');
 
-/* Size + captions toggles */
+/* ---------- Record own voice ---------- */
+$('recVoice').onclick=async()=>{
+  if(recorder&&recorder.state==='recording'){recorder.stop();return}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recChunks=[];recorder=new MediaRecorder(stream);
+    recorder.ondataavailable=e=>recChunks.push(e.data);
+    recorder.onstop=()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      voiceBlob=new Blob(recChunks,{type:recorder.mimeType||'audio/webm'});
+      if(voiceURL)URL.revokeObjectURL(voiceURL);
+      voiceURL=URL.createObjectURL(voiceBlob);$('voiceAudio').src=voiceURL;
+      $('recVoice').textContent='🎙️ Re-record My Voice';
+      $('voiceNote').innerHTML='✅ <b>Your real voice is recorded</b> and will be included in the export. It never leaves this device.';
+      toast('🎙️ Voice recorded — included in export');
+    };
+    recorder.start();$('recVoice').textContent='⏹ Stop Recording';
+    toast('🎙️ Recording… read your script, then tap Stop');
+  }catch(e){toast('Microphone blocked — allow mic permission to record')}
+};
+
+/* ---------- Style controls ---------- */
+document.querySelectorAll('#capStyles .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#capStyles .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  capStyle=c.dataset.cs;caps.style.display=capStyle==='off'?'none':'block';
+  const cur=caps.querySelector('.cap');if(cur&&capStyle!=='off')cur.className='cap '+capStyle});
+document.querySelectorAll('#themes .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#themes .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  theme=c.dataset.th;applyTheme()});
 document.querySelectorAll('#sizes .chip').forEach(c=>c.onclick=()=>{
   document.querySelectorAll('#sizes .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
-  $('stage').className='stage '+c.dataset.s;
-});
-document.querySelectorAll('#capToggle .chip').forEach(c=>c.onclick=()=>{
-  document.querySelectorAll('#capToggle .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
-  capOn=c.dataset.c==='1';caps.style.display=capOn?'block':'none';
-});
+  stage.className='stage '+c.dataset.s});
 
-/* Upload own clip */
+/* ---------- Clip upload / reset ---------- */
 $('uploadBox').onclick=()=>$('fileInput').click();
-$('fileInput').onchange=e=>{
-  const f=e.target.files[0];if(!f)return;
-  video.src=URL.createObjectURL(f);$('noclip').style.display='none';video.style.display='block';
-  video.play().catch(()=>{});
-};
-video.onerror=()=>{video.style.display='none';$('noclip').style.display='flex'};
+$('fileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;
+  video.src=URL.createObjectURL(f);video.removeAttribute('poster');video.play().catch(()=>{});
+  toast('🎥 Your clone clip loaded (private, on-device)')};
+$('resetClip').onclick=()=>{video.src='clone-intro.mp4';video.poster='clone-poster.jpg';video.play().catch(()=>{});toast('↩ Sample clone restored')};
 
-/* Play clone: loop video + device voice + timed captions */
-function stopAll(){
-  playing=false;speechSynthesis.cancel();capTimers.forEach(clearTimeout);capTimers=[];
-  video.pause();$('play').textContent='▶ Play My Clone';
+/* ---------- Hero sample ---------- */
+const heroVideo=$('heroVideo');
+function toggleHeroSound(){
+  heroVideo.muted=!heroVideo.muted;heroVideo.play().catch(()=>{});
+  $('soundBtn').textContent=heroVideo.muted?'🔊 Tap for sound':'🔇 Mute';
 }
-$('stop').onclick=()=>{stopAll();caps.innerHTML='<span>Stopped</span>'};
+$('soundBtn').onclick=toggleHeroSound;
+$('heroPlay').onclick=()=>{if(heroVideo.muted)toggleHeroSound();heroVideo.scrollIntoView({behavior:'smooth',block:'center'})};
+
+/* ---------- Caption playback engine ---------- */
+function captionPlan(){
+  const rate=parseFloat($('rate').value);let t=0;
+  return sentences(scriptEl.value).map(p=>{
+    const dur=Math.max(1500,p.split(/\s+/).length/2.4/rate*1000);
+    const item={text:p,start:t,dur};t+=dur;return item});
+}
+function showCaption(item,elapsedInItem){
+  if(capStyle==='off')return;
+  const words=item.text.split(/\s+/);
+  const idx=Math.min(words.length-1,Math.floor(elapsedInItem/item.dur*words.length));
+  caps.innerHTML='<span class="cap '+capStyle+'">'+words.map((w,i)=>
+    '<span class="w'+(i<idx?' said':i===idx?' said now':'')+'"></span>').join(' ')+'</span>';
+  [...caps.querySelectorAll('.w')].forEach((el,i)=>el.textContent=words[i]);
+}
+function runCaptions(plan,onDone){
+  capTimers.forEach(clearTimeout);capTimers=[];
+  plan.forEach(item=>{
+    const words=item.text.split(/\s+/),step=item.dur/words.length;
+    words.forEach((_,i)=>capTimers.push(setTimeout(()=>showCaption(item,i*step),item.start+i*step)));
+  });
+  const total=plan.length?plan[plan.length-1].start+plan[plan.length-1].dur:0;
+  capTimers.push(setTimeout(()=>onDone&&onDone(),total+250));
+  return total;
+}
+function stopAll(){
+  playing=false;if('speechSynthesis' in window)speechSynthesis.cancel();
+  capTimers.forEach(clearTimeout);capTimers=[];
+  video.pause();const va=$('voiceAudio');va.pause();va.currentTime=0;
+  $('play').textContent='▶ Play My Clone';
+}
+$('stop').onclick=()=>{if(!exporting){stopAll();caps.innerHTML='<span class="cap '+capStyle+'">Stopped</span>'}};
 $('play').onclick=()=>{
   if(playing){stopAll();return}
-  const parts=sentences(scriptEl.value);if(!parts.length){alert('Please write a script first.');return}
+  const plan=captionPlan();if(!plan.length){toast('✍️ Write a script first');return}
   playing=true;$('play').textContent='⏸ Playing… tap to stop';
-  video.currentTime=0;video.play().catch(()=>{});
-  const rate=parseFloat($('rate').value);let t=0;
-  parts.forEach(p=>{
-    const dur=Math.max(1400,p.split(/\s+/).length/2.4/rate*1000);
-    capTimers.push(setTimeout(()=>{if(capOn)caps.innerHTML='<span></span>',caps.firstChild.textContent=p},t));
-    t+=dur;
-  });
-  const u=new SpeechSynthesisUtterance(scriptEl.value);
-  const vi=$('voice').value,all=speechSynthesis.getVoices();
-  if(vi!==''&&all[vi])u.voice=all[vi];
-  u.lang=$('lang').value==='ur'?'ur-PK':'en-US';u.rate=rate;u.pitch=parseFloat($('pitch').value);
-  u.onend=()=>{if(playing){stopAll();caps.innerHTML='<span>✅ Done — record &amp; post it!</span>'}};
-  speechSynthesis.cancel();speechSynthesis.speak(u);
+  video.currentTime=0;video.muted=true;video.play().catch(()=>{});
+  runCaptions(plan,()=>{if(playing){stopAll();caps.innerHTML='<span class="cap '+capStyle+'">✅ Done — now Export Video</span>'}});
+  if(voiceBlob){const va=$('voiceAudio');va.currentTime=0;va.play().catch(()=>{})}
+  else speak(scriptEl.value);
 };
 
-/* Downloads */
-function download(name,text){
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
-  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+/* ---------- Teleprompter ---------- */
+let prompterTimers=[];
+$('prompterBtn').onclick=()=>{
+  const plan=captionPlan();if(!plan.length){toast('✍️ Write a script first');return}
+  $('prompterText').innerHTML=plan.map(p=>p.text.split(/\s+/).map(()=>'<span class="w"></span>').join(' ')).join(' ');
+  const words=plan.flatMap(p=>p.text.split(/\s+/));
+  [...$('prompterText').querySelectorAll('.w')].forEach((el,i)=>el.textContent=words[i]);
+  $('prompter').classList.add('open');
+};
+$('prompterPlay').onclick=()=>{
+  prompterTimers.forEach(clearTimeout);prompterTimers=[];
+  const els=[...$('prompterText').querySelectorAll('.w')];
+  const total=estSeconds()*1000,step=total/Math.max(1,els.length);
+  els.forEach((el,i)=>prompterTimers.push(setTimeout(()=>{
+    els.forEach((e,j)=>e.className='w'+(j<i?' said':j===i?' said now':''))},i*step)));
+  if(voiceBlob){const va=$('voiceAudio');va.currentTime=0;va.play().catch(()=>{})}
+  else speak(scriptEl.value);
+};
+$('prompterClose').onclick=()=>{$('prompter').classList.remove('open');
+  prompterTimers.forEach(clearTimeout);if('speechSynthesis' in window)speechSynthesis.cancel()};
+
+/* ---------- Canvas render (shared by export + poster) ---------- */
+function stageSize(){
+  if(stage.classList.contains('r169'))return{w:1280,h:720};
+  if(stage.classList.contains('r11'))return{w:1080,h:1080};
+  return{w:720,h:1280};
 }
-const slug=()=> (titleEl.value||'clone-video').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'clone-video';
-$('dlScript').onclick=()=>download(slug()+'-script.txt',
-  titleEl.value+'\n'+'='.repeat(titleEl.value.length)+'\n\n'+scriptEl.value.trim()+
-  '\n\n— Mindful Clone Studio by Mindful Designes (no watermark)\n');
-function srtTime(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+','+String(ms%1000).padStart(3,'0')}
-$('dlSrt').onclick=()=>{
-  const rate=parseFloat($('rate').value);let t=0,out='';
-  sentences(scriptEl.value).forEach((p,i)=>{
-    const dur=Math.max(1400,Math.round(p.split(/\s+/).length/2.4/rate*1000));
-    out+=(i+1)+'\n'+srtTime(t)+' --> '+srtTime(t+dur)+'\n'+p+'\n\n';t+=dur;
+function drawFrame(ctx,W,H,plan,elapsed){
+  const t=THEMES[theme];
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  if(video.readyState>=2&&video.videoWidth){
+    const s=Math.max(W/video.videoWidth,H/video.videoHeight);
+    const dw=video.videoWidth*s,dh=video.videoHeight*s;
+    ctx.drawImage(video,(W-dw)/2,(H-dh)/2,dw,dh);
+  }
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.28,'rgba(0,0,0,0)');
+  g.addColorStop(.62,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.68)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=t.border;ctx.lineWidth=Math.max(4,W*0.008);ctx.strokeRect(ctx.lineWidth/2,ctx.lineWidth/2,W-ctx.lineWidth,H-ctx.lineWidth);
+  ctx.textAlign='center';
+  ctx.fillStyle='#fff';ctx.font='800 '+Math.round(W*0.052)+'px Inter,system-ui,sans-serif';
+  ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=10;
+  ctx.fillText('Dr. Saghir Ahmad',W/2,H*0.062);
+  ctx.fillStyle=t.brand;ctx.font='600 '+Math.round(W*0.03)+'px Inter,system-ui,sans-serif';
+  ctx.fillText('PSYCHOLOGIST • EDUCATIONIST • AUTHOR',W/2,H*0.062+W*0.052);
+  ctx.font='900 '+Math.round(W*0.04)+'px Inter,system-ui,sans-serif';
+  ctx.fillText('M I N D F U L   D E S I G N E S',W/2,H-26);
+  ctx.shadowBlur=0;
+  if(capStyle!=='off'&&plan&&plan.length){
+    const item=plan.find(p=>elapsed>=p.start&&elapsed<p.start+p.dur)||plan[plan.length-1];
+    if(item&&elapsed<=item.start+item.dur){
+      const fs=Math.round(W*0.058);ctx.font='800 '+fs+'px Inter,system-ui,sans-serif';
+      const maxW=W*0.86,words=item.text.split(/\s+/),lines=[];let line='';
+      words.forEach(w=>{const test=line?line+' '+w:w;
+        if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test});
+      if(line)lines.push(line);
+      const lh=fs*1.32,boxH=lines.length*lh+fs*0.7,boxY=H-70-boxH;
+      const boxW=Math.min(W*0.92,Math.max(...lines.map(l=>ctx.measureText(l).width))+fs*1.1);
+      const styles={'cap-classic':['rgba(0,0,0,.75)','#fff'],'cap-bold':['#facc15','#111'],
+        'cap-emerald':['rgba(6,95,70,.92)','#fff'],'cap-minimal':['rgba(0,0,0,0)','#fff']};
+      const[bg,fg]=styles[capStyle]||styles['cap-classic'];
+      ctx.fillStyle=bg;ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect((W-boxW)/2,boxY,boxW,boxH,16);else ctx.rect((W-boxW)/2,boxY,boxW,boxH);
+      ctx.fill();
+      if(capStyle==='cap-emerald'){ctx.strokeStyle='#d4af37';ctx.lineWidth=3;ctx.stroke()}
+      ctx.fillStyle=fg;ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=capStyle==='cap-minimal'?12:0;
+      lines.forEach((l,i)=>ctx.fillText(capStyle==='cap-bold'?l.toUpperCase():l,W/2,boxY+fs*0.95+i*lh));
+      ctx.shadowBlur=0;
+    }
+  }
+}
+
+/* ---------- Real video export: canvas.captureStream + MediaRecorder ---------- */
+const slug=()=>(titleEl.value||'clone-video').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'clone-video';
+function downloadBlob(name,blob){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+$('exportBtn').onclick=async()=>{
+  if(exporting)return;
+  const plan=captionPlan();if(!plan.length){toast('✍️ Write a script first');return}
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
+    toast('⚠️ This browser cannot export video — use Chrome, or screen-record the preview');return}
+  exporting=true;stopAll();
+  const{w:W,h:H}=stageSize();
+  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  const stream=canvas.captureStream(30);
+  /* Audio: recorded real voice first, else optional clip audio.
+     Note: device TTS (male voice) plays aloud during preview but browsers
+     cannot capture speechSynthesis into a file — record your voice for export audio. */
+  let audioCtx=null,voiceSource=null;
+  try{
+    if(voiceBlob){
+      audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+      const dest=audioCtx.createMediaStreamDestination();
+      const buf=await audioCtx.decodeAudioData(await voiceBlob.arrayBuffer());
+      voiceSource=audioCtx.createBufferSource();voiceSource.buffer=buf;
+      voiceSource.connect(dest);dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
+    }else if($('includeAudio').checked&&video.captureStream){
+      video.muted=false;video.volume=0.001;
+      video.captureStream().getAudioTracks().forEach(tr=>stream.addTrack(tr));
+    }
+  }catch(e){/* export continues silent */}
+  const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4']
+    .find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
+  const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);
+  const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  const total=plan[plan.length-1].start+plan[plan.length-1].dur+400;
+  $('expProgress').style.display='block';$('expLabel').style.display='block';
+  $('recTag').style.display='block';$('exportBtn').disabled=true;
+  video.currentTime=0;await video.play().catch(()=>{});
+  runCaptions(plan);
+  if(voiceSource)voiceSource.start();
+  else if(!voiceBlob&&!$('includeAudio').checked)speak(scriptEl.value); /* male TTS aloud while rendering */
+  rec.start(250);
+  const t0=performance.now();
+  await new Promise(resolve=>{
+    (function frame(){
+      const el=performance.now()-t0;
+      drawFrame(ctx,W,H,plan,el);
+      const pct=Math.min(100,el/total*100);
+      $('expProgress').firstElementChild.style.width=pct+'%';
+      $('expLabel').textContent='🎬 Rendering your video… '+Math.round(pct)+'% ('+Math.round(el/1000)+'s / '+Math.round(total/1000)+'s)';
+      if(el<total)requestAnimationFrame(frame);else resolve();
+    })();
   });
-  download(slug()+'-captions.srt',out);
+  rec.stop();await new Promise(r=>rec.onstop=r);
+  if(audioCtx)audioCtx.close().catch(()=>{});
+  video.pause();video.muted=true;
+  capTimers.forEach(clearTimeout);
+  const ext=(mime&&mime.includes('mp4'))?'mp4':'webm';
+  downloadBlob(slug()+'-clone-video.'+ext,new Blob(chunks,{type:mime||'video/webm'}));
+  $('expLabel').textContent='✅ Video exported — check your downloads. No watermark.';
+  $('recTag').style.display='none';$('exportBtn').disabled=false;exporting=false;
+  caps.innerHTML='<span class="cap '+capStyle+'">✅ Exported — ready to post!</span>';
+  toast('✅ Video exported, no watermark');
 };
 
-/* Save projects (localStorage) */
-const KEY='mindful-clone-projects';
-const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+/* ---------- Poster / script / SRT downloads ---------- */
+$('dlPoster').onclick=()=>{
+  const{w:W,h:H}=stageSize(),c=document.createElement('canvas');c.width=W;c.height=H;
+  drawFrame(c.getContext('2d'),W,H,captionPlan(),600);
+  c.toBlob(b=>{downloadBlob(slug()+'-poster.png',b);toast('🖼️ Poster downloaded')},'image/png');
+};
+function downloadText(name,text){downloadBlob(name,new Blob([text],{type:'text/plain;charset=utf-8'}))}
+$('dlScript').onclick=()=>downloadText(slug()+'-script.txt',
+  titleEl.value+'\n'+'='.repeat(Math.max(3,titleEl.value.length))+'\n\n'+scriptEl.value.trim()+
+  '\n\n— Mindful Clone Studio Pro by Mindful Designes (private, no watermark)\n');
+function srtTime(ms){const s=Math.floor(ms/1000);
+  return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+
+  String(s%60).padStart(2,'0')+','+String(Math.floor(ms%1000)).padStart(3,'0')}
+$('dlSrt').onclick=()=>{
+  const out=captionPlan().map((p,i)=>(i+1)+'\n'+srtTime(p.start)+' --> '+srtTime(p.start+p.dur)+'\n'+p.text+'\n').join('\n');
+  downloadText(slug()+'-captions.srt',out);toast('💬 Captions downloaded')};
+
+/* ---------- Projects ---------- */
+const KEY='mindful-clone-projects-pro';
+const loadProjects=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+function projectData(){return{title:titleEl.value,script:scriptEl.value,lang:$('lang').value,
+  rate:$('rate').value,pitch:$('pitch').value,capStyle,theme,
+  size:[...stage.classList].find(c=>c.startsWith('r')),date:new Date().toLocaleDateString()}}
+function applyProject(p){
+  titleEl.value=p.title||'';scriptEl.value=p.script||'';
+  if(p.lang){$('lang').value=p.lang;loadVoices()}
+  if(p.rate){$('rate').value=p.rate;$('rateVal').textContent=parseFloat(p.rate).toFixed(2).replace(/0$/,'')+'×'}
+  if(p.pitch){$('pitch').value=Math.min(+p.pitch,0.95);$('pitchVal').textContent=$('pitch').value}
+  if(p.capStyle){capStyle=p.capStyle;caps.style.display=capStyle==='off'?'none':'block';
+    document.querySelectorAll('#capStyles .chip').forEach(x=>x.classList.toggle('on',x.dataset.cs===capStyle))}
+  if(p.theme&&THEMES[p.theme]){theme=p.theme;applyTheme();
+    document.querySelectorAll('#themes .chip').forEach(x=>x.classList.toggle('on',x.dataset.th===theme))}
+  if(p.size){stage.className='stage '+p.size;
+    document.querySelectorAll('#sizes .chip').forEach(x=>x.classList.toggle('on',x.dataset.s===p.size))}
+  updateStats();
+}
 function renderSaved(){
-  const list=load(),ul=$('savedList');
+  const list=loadProjects(),ul=$('savedList');
   ul.innerHTML=list.length?'':'<li class="note">No saved projects yet.</li>';
   list.forEach((p,i)=>{
     const li=document.createElement('li');
-    li.innerHTML='<span></span><span><button data-a="open">Open</button> <button data-a="del">Delete</button></span>';
+    li.innerHTML='<span></span><span class="acts"><button data-a="open">Open</button><button data-a="dup">Duplicate</button><button data-a="del">Delete</button></span>';
     li.firstChild.textContent=p.title+' • '+p.date;
-    li.querySelector('[data-a=open]').onclick=()=>{titleEl.value=p.title;scriptEl.value=p.script;updateStats();window.scrollTo({top:0,behavior:'smooth'})};
-    li.querySelector('[data-a=del]').onclick=()=>{const l=load();l.splice(i,1);localStorage.setItem(KEY,JSON.stringify(l));renderSaved()};
+    li.querySelector('[data-a=open]').onclick=()=>{applyProject(p);toast('📂 Project opened: '+p.title);
+      document.getElementById('studio').scrollIntoView({behavior:'smooth'})};
+    li.querySelector('[data-a=dup]').onclick=()=>{const l=loadProjects();
+      l.splice(i,0,{...p,title:p.title+' (copy)'});localStorage.setItem(KEY,JSON.stringify(l));renderSaved()};
+    li.querySelector('[data-a=del]').onclick=()=>{const l=loadProjects();l.splice(i,1);
+      localStorage.setItem(KEY,JSON.stringify(l));renderSaved();toast('🗑️ Project deleted')};
     ul.appendChild(li);
   });
 }
 $('save').onclick=()=>{
-  const l=load();
-  l.unshift({title:titleEl.value||'Untitled',script:scriptEl.value,date:new Date().toLocaleDateString()});
-  localStorage.setItem(KEY,JSON.stringify(l.slice(0,30)));renderSaved();
-  $('save').textContent='✅ Saved';setTimeout(()=>$('save').textContent='💾 Save Project',1500);
+  const l=loadProjects();l.unshift(projectData());
+  localStorage.setItem(KEY,JSON.stringify(l.slice(0,40)));renderSaved();toast('💾 Project saved privately')};
+$('exportJson').onclick=()=>{downloadText(slug()+'-project.json',JSON.stringify(projectData(),null,2));toast('⬇ Project file downloaded')};
+$('importJson').onclick=()=>$('jsonInput').click();
+$('jsonInput').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{applyProject(JSON.parse(await f.text()));toast('📂 Project file opened')}
+  catch(err){toast('⚠️ That file is not a valid project')}
 };
+
+/* ---------- Keyboard shortcuts ---------- */
+document.addEventListener('keydown',e=>{
+  if(/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName))return;
+  if(e.code==='Space'){e.preventDefault();$('play').click()}
+  else if(e.key==='e'||e.key==='E')$('exportBtn').click();
+  else if(e.key==='s'||e.key==='S')$('save').click();
+});
+
 renderSaved();updateStats();
+video.play().catch(()=>{});
 </script>
 </body>
 </html>
