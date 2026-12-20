@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mindful Startup Stack 2027 — Pakistan-Ready Tools | Mindful Designes</title>
+<meta name="description" content="Build a startup in 2027 from Pakistan: coding, backend, deploying, domain, payments without Stripe, auth, analytics and more. Free and paid tools, cost calculator and copy-ready checklist.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#06231c;color:#f4efe2}
+header{padding:44px 20px 26px;text-align:center;background:radial-gradient(900px 420px at 50% -80px,#0e5c46,#06231c)}
+h1{margin:0;font-size:clamp(28px,6vw,52px)}h1 span{color:#e8c15a}.sub{max-width:760px;margin:14px auto;color:#cfe3d8;line-height:1.6}
+.wrap{max-width:1120px;margin:auto;padding:18px}
+.alert{background:#3a2b07;border:1px solid #e8c15a;border-radius:14px;padding:16px 18px;line-height:1.6}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+button,input,select{font:inherit;border-radius:999px;border:1px solid #2b6b57;background:#0a352a;color:#f4efe2;padding:10px 16px}
+button{cursor:pointer}button.on{background:#e8c15a;color:#06231c;font-weight:700;border-color:#e8c15a}
+input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#0a352a;border:1px solid #1d5c48;border-radius:16px;padding:18px}
+.card h3{margin:6px 0 4px;font-size:19px}.cat{color:#e8c15a;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.card p{color:#cfe3d8;line-height:1.55;font-size:14px;min-height:66px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.free{background:#123f2e;color:#5eeaa0}.paid{background:#4a3205;color:#ffc95e}.pk{background:#123a4a;color:#7fd4f7}
+.pick{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:14px}
+.panel{background:#0a352a;border:1px solid #1d5c48;border-radius:16px;padding:22px;margin:26px 0}
+.total{font-size:clamp(26px,5vw,40px);font-weight:800;color:#e8c15a}
+textarea{width:100%;min-height:180px;background:#06231c;color:#f4efe2;border:1px solid #2b6b57;border-radius:12px;padding:14px;font:14px/1.6 monospace}
+footer{padding:30px 20px 50px;text-align:center;color:#9db8ab;line-height:1.7}
+a{color:#e8c15a}li{line-height:1.7;color:#cfe3d8}
+</style></head><body>
+<header><div class="cat">Mindful Designes · Original Guide</div>
+<h1>Mindful Startup Stack <span>2027</span></h1>
+<p class="sub">How to build a startup in 2027 — adapted for Pakistan. Every layer from coding to payments, with honest free/paid labels, a cost calculator and a copy-ready checklist.</p></header>
+<div class="wrap">
+<div class="alert"><strong>Pakistan payments note:</strong> Stripe is not available to businesses based in Pakistan. Do not build your checkout on Stripe. Use a merchant of record that pays out to Pakistan — <strong>Gumroad, Paddle or Polar</strong> — for international sales, and a local gateway such as Safepay, PayFast, JazzCash or Easypaisa for PKR sales.</div>
+
+<div class="controls" id="filters">
+<button data-f="all" class="on">All tools</button><button data-f="free">Free tier</button>
+<button data-f="paid">Paid</button><button data-f="pk">Pakistan-ready</button><button data-f="essential">Essentials</button>
+<input id="q" type="search" placeholder="Search tools or categories…">
+</div>
+<div class="grid" id="grid"></div>
+
+<div class="panel"><h2>💰 Cost calculator</h2>
+<p>Tick “Include in my stack” on any card. Free tiers count as $0 until you outgrow their limits.</p>
+<div class="total" id="total">$0 / month</div>
+<p id="totalpk"></p>
+<label>Exchange rate (PKR per $1): <input id="rate" type="number" value="280" min="1" style="width:110px"></label>
+</div>
+
+<div class="panel"><h2>✅ Copy-ready checklist</h2>
+<textarea id="check" readonly></textarea>
+<p><button id="copy">Copy checklist</button> <span id="copied"></span></p></div>
+
+<div class="panel"><h2>Honest limits — read before you build</h2><ul>
+<li>“Free” means a free tier with limits (projects, bandwidth, rows, seats, sleep/pause rules) — not unlimited forever. Check each tool’s current pricing page before committing.</li>
+<li>Some free tiers are for personal/hobby use only; a commercial product may require a paid plan.</li>
+<li>Prices shown are the commonly listed starting prices from the original stack screenshot era; providers change pricing — verify live before paying.</li>
+<li>Payment platforms approve sellers case by case. Gumroad/Paddle/Polar listing Pakistan does not guarantee approval, and payout minimums, fees and tax forms apply.</li>
+<li>This is a planning guide, not financial, legal or tax advice, and no tool here guarantees customers or income.</li>
+</ul></div>
+</div>
+<footer>Mindful Startup Stack 2027 · Mindful Designes<br>
+<a href="https://drsahmad.github.io/mindfuldesignes.html">Mindful Designes home</a> · <a href="https://mindfuldesignes.gumroad.com/">Gumroad store</a></footer>
+
+<script>
+const T=[
+["Claude","Coding","paid",20,"AI coding assistant for building and debugging your product. Paid plan from $20/mo; free chat tier exists with limits.",0,1],
+["Supabase","Backend","free",0,"Database, auth and storage on Postgres. Generous free tier; projects can pause when idle.",1,1],
+["Vercel","Deploying","free",0,"Deploy websites and apps from GitHub in minutes. Hobby tier is free; commercial use may need Pro.",1,1],
+["Namecheap","Domain","paid",1,"Buy your domain name, roughly $12/year. Renewal prices can rise — check before checkout.",1,1],
+["Gumroad","Payments","pk",0,"Sell digital products worldwide; merchant of record, pays out to Pakistan bank. No monthly fee; takes a percentage per sale.",1,1],
+["Paddle","Payments","pk",0,"Merchant of record for software/SaaS subscriptions; handles global tax. Seller approval required.",1,0],
+["Polar","Payments","pk",0,"Merchant of record for developers and digital products; lists Pakistan for payouts. Approval and fees apply.",1,0],
+["Safepay","Payments","pk",0,"Pakistani gateway for local cards, wallets and Raast in PKR. For customers inside Pakistan.",1,0],
+["GitHub","Version Control","free",0,"Store code, track changes, collaborate. Free for public and private repos with limits.",1,1],
+["Resend","Emails","free",0,"Transactional email API (receipts, password resets). Free tier with monthly sending limits.",1,0],
+["Clerk","Auth","free",0,"User sign-up, login and profiles without building auth yourself. Free tier with user limits.",1,0],
+["Cloudflare","DNS","free",0,"DNS, CDN and basic security for your domain. Free plan covers most small startups.",1,1],
+["PostHog","Analytics","free",0,"Product analytics: see what users actually do. Free tier with event limits.",1,0],
+["Sentry","Error Tracking","free",0,"Catch crashes and errors before users report them. Free tier with event limits.",1,0],
+["Upstash","Redis","free",0,"Serverless Redis for caching and queues. Free tier with request limits.",1,0],
+["Pinecone","Vector DB","free",0,"Vector database for AI search and recommendations. Free starter tier with limits.",1,0]
+];
+let filter="all",picked=new Set(T.filter(t=>t[6]).map(t=>t[0]));
+const grid=document.getElementById("grid");
+function label(t){return t[2]==="paid"?'<span class="badge paid">Paid</span>':t[2]==="pk"?'<span class="badge pk">Pakistan-ready</span> <span class="badge free">No monthly fee</span>':'<span class="badge free">Free tier</span>'}
+function render(){
+ const q=document.getElementById("q").value.toLowerCase();
+ grid.innerHTML=T.filter(t=>{
+  const okF=filter==="all"||(filter==="free"&&t[2]!=="paid")||(filter==="paid"&&t[2]==="paid")||(filter==="pk"&&t[5])||(filter==="essential"&&t[6]);
+  return okF&&(t[0]+" "+t[1]+" "+t[4]).toLowerCase().includes(q);
+ }).map(t=>`<article class="card"><div class="cat">${t[1]}</div><h3>${t[0]}</h3>${label(t)}
+ <p>${t[4]}</p><div>${t[3]?("$"+t[3]+"/mo approx"):"$0 to start"}</div>
+ <label class="pick"><input type="checkbox" data-pick="${t[0]}" ${picked.has(t[0])?"checked":""}> Include in my stack</label></article>`).join("")
+ ||"<p>No tools match. Clear the search or choose All tools.</p>";
+ grid.querySelectorAll("[data-pick]").forEach(c=>c.onchange=()=>{c.checked?picked.add(c.dataset.pick):picked.delete(c.dataset.pick);calc()});
+ calc();
+}
+function calc(){
+ const sel=T.filter(t=>picked.has(t[0])),usd=sel.reduce((s,t)=>s+t[3],0),rate=+document.getElementById("rate").value||280;
+ document.getElementById("total").textContent="$"+usd+" / month  ·  $"+(usd*12)+" / year";
+ document.getElementById("totalpk").textContent="≈ Rs "+Math.round(usd*rate).toLocaleString()+" / month at Rs "+rate+" per $1 (estimate only). Payment-platform percentage fees are extra, per sale.";
+ document.getElementById("check").value="MINDFUL STARTUP STACK 2027 — MY CHECKLIST\n"+
+  sel.map(t=>"[ ] "+t[1]+": "+t[0]+" — "+(t[3]?"$"+t[3]+"/mo":"free to start")).join("\n")+
+  "\n\nEstimated fixed cost: $"+usd+"/month\nNote: Stripe is unavailable in Pakistan — use Gumroad/Paddle/Polar + a local PKR gateway.\nVerify every price and free-tier limit live before paying.";
+}
+document.getElementById("filters").addEventListener("click",e=>{
+ if(e.target.dataset.f){filter=e.target.dataset.f;
+ document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on",b===e.target));render()}});
+document.getElementById("q").oninput=render;
+document.getElementById("rate").oninput=calc;
+document.getElementById("copy").onclick=async()=>{
+ const ta=document.getElementById("check");ta.select();
+ try{await navigator.clipboard.writeText(ta.value)}catch(e){document.execCommand("copy")}
+ document.getElementById("copied").textContent="Copied ✓";};
+render();
+</script></body></html>
