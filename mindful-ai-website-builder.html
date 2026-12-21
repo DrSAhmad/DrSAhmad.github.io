@@ -15,7 +15,9 @@ button.alt{background:#10b981;color:white}iframe{width:100%;height:78vh;border:0
 <section class="card">
 <label>Business / idea name</label><input id="name" value="Mindful Designes">
 <label>What do you offer?</label><textarea id="offer" rows="3">Digital tools, books and teaching for students and creators.</textarea>
-<label>Website type</label><select id="type"><option>Store</option><option>Teaching</option><option>Services</option><option>Portfolio</option><option>Restaurant</option><option>Real Estate</option></select>
+<label>Ready template (10)</label><select id="template" onchange="applyTemplate()">
+<option value="">Custom</option><option>Business</option><option>Professional</option><option>News</option><option>Fashion</option><option>Software Developer</option><option>Education</option><option>Health</option><option>Technology</option><option>Kids</option><option>Social</option></select>
+<label>Website type</label><select id="type"><option>Store</option><option>Teaching</option><option>Services</option><option>Portfolio</option><option>Restaurant</option><option>Real Estate</option><option>Business</option><option>Professional</option><option>News</option><option>Fashion</option><option>Software Developer</option><option>Education</option><option>Health</option><option>Technology</option><option>Kids</option><option>Social</option></select>
 <label>Style</label><select id="style"><option value="emerald">Emerald Gold</option><option value="blue">Blue Professional</option><option value="rose">Rose Warm</option><option value="dark">Dark Premium</option></select>
 <label>Contact email</label><input id="email" value="hello@mindfuldesignes.cv">
 <label>Main button link</label><input id="link" value="https://mindfuldesignes.gumroad.com/">
@@ -37,11 +39,31 @@ function build(){
  const email=esc(document.getElementById('email').value);
  const link=esc(document.getElementById('link').value||'#');
  const p=palettes[document.getElementById('style').value];
- const items={Store:['Featured Products','Best Sellers','New Arrivals'],Teaching:['Courses','Live Classes','Student Results'],Services:['Our Services','Why Choose Us','Book Now'],Portfolio:['Selected Work','About Me','Testimonials'],Restaurant:['Menu','Special Offers','Reserve a Table'], 'Real Estate':['Featured Properties','Areas We Cover','Book a Visit']}[type];
+ const items={Business:['Our Services','Why Choose Us','Client Reviews'],Professional:['About','Expertise','Book a Consultation'],News:['Latest News','Top Stories','Editor Picks'],Fashion:['New Collection','Lookbook','Shop the Style'],'Software Developer':['Projects','Skills','Hire Me'],Education:['Courses','Live Classes','Student Results'],Health:['Services','Wellness Tips','Book Appointment'],Technology:['Products','Features','Support'],Kids:['Fun Learning','Activities','For Parents'],Social:['Community','Events','Join Us'],Store:['Featured Products','Best Sellers','New Arrivals'],Teaching:['Courses','Live Classes','Student Results'],Services:['Our Services','Why Choose Us','Book Now'],Portfolio:['Selected Work','About Me','Testimonials'],Restaurant:['Menu','Special Offers','Reserve a Table'], 'Real Estate':['Featured Properties','Areas We Cover','Book a Visit']}[type];
  current=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title><style>body{margin:0;font-family:system-ui,Arial;color:#17202a}header{background:${p[0]};color:white;padding:70px 20px;text-align:center}h1{font-size:44px;margin:0 0 12px}.btn{display:inline-block;background:${p[1]};color:#111;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:800}section{padding:45px 20px;max-width:1000px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:${p[2]};padding:22px;border-radius:16px}footer{background:${p[0]};color:white;text-align:center;padding:28px}</style></head><body><header><h1>${name}</h1><p>${offer}</p><p><a class="btn" href="${link}">Get Started</a></p></header><section><h2>${type}</h2><div class="grid">${items.map(i=>`<div class="card"><h3>${i}</h3><p>${offer}</p><a href="${link}">Learn more</a></div>`).join('')}</div></section><section><h2>Contact</h2><p>Email: <a href="mailto:${email}">${email}</a></p></section><footer>© ${name}</footer></body></html>`;
  document.getElementById('preview').srcdoc=current;
 }
 function downloadSite(){if(!current)build();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([current],{type:'text/html'}));a.download='my-website.html';a.click()}
 async function copySite(){if(!current)build();await navigator.clipboard.writeText(current);alert('HTML copied')}
+function applyTemplate(){
+ const t=document.getElementById('template').value; if(!t)return;
+ const presets={
+ Business:['Bright Business Co','Trusted services for growing companies.','emerald'],
+ Professional:['Dr. Professional Studio','Expert guidance with personal care.','blue'],
+ News:['Daily News Hub','Latest stories, clear and fast.','dark'],
+ Fashion:['Style Studio','New collection, timeless fashion.','rose'],
+ 'Software Developer':['Dev Portfolio','I build fast, clean web apps.','dark'],
+ Education:['Bright Academy','Learn steadily, remember honestly.','blue'],
+ Health:['Wellness Clinic','Care for body and mind.','emerald'],
+ Technology:['Tech Solutions','Smart tools for modern teams.','blue'],
+ Kids:['Kids Learning Fun','Play, learn and grow every day.','rose'],
+ Social:['Community Connect','Meet people, share moments.','emerald']};
+ const pr=presets[t];
+ document.getElementById('name').value=pr[0];
+ document.getElementById('offer').value=pr[1];
+ document.getElementById('style').value=pr[2];
+ document.getElementById('type').value=t;
+ build();
+}
 build();
 </script></body></html>
