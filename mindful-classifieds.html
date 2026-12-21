@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mindful Classifieds — Free Ads Pakistan</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#f4fbf7;color:#102018}header{background:linear-gradient(135deg,#064e3b,#0b352c);color:white;padding:34px 18px;text-align:center}h1{margin:0;color:#f5d67b}main{max-width:1100px;margin:auto;padding:16px}.bar,.card{background:white;border:1px solid #cfe8da;border-radius:16px;padding:16px;margin:14px 0}input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #b9d8c8;border-radius:10px}button{background:#d4af37;border:0;padding:12px 18px;border-radius:999px;font-weight:800;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.tag{display:inline-block;background:#dcfce7;padding:4px 10px;border-radius:999px;font-size:12px}.price{font-weight:900;color:#065f46}a{color:#065f46;font-weight:700}.small{color:#52665c;font-size:13px}</style></head>
+<body><header><h1>Mindful Classifieds</h1><p>Free ads for jobs, teaching, property, books, services and digital products.</p></header>
+<main>
+<section class="bar"><h2>Search ads</h2><input id="q" placeholder="Search tutor, journal, property, website..." oninput="render()">
+<select id="cat" onchange="render()"><option>All</option><option>Jobs</option><option>Teaching</option><option>Property</option><option>Books</option><option>Services</option><option>Digital Products</option></select></section>
+<section class="grid" id="ads"></section>
+<section class="card"><h2>Post a free ad</h2>
+<input id="title" placeholder="Ad title"><select id="acat"><option>Jobs</option><option>Teaching</option><option>Property</option><option>Books</option><option>Services</option><option>Digital Products</option></select>
+<input id="city" placeholder="City" value="Islamabad"><input id="price" placeholder="Price e.g. Rs 1,500/hr or Free">
+<textarea id="desc" placeholder="Description"></textarea><input id="link" placeholder="Link (optional)">
+<button onclick="postAd()">Publish Ad</button>
+<p class="small">Safety: meet in a public place, inspect before paying, never send money in advance to unverified sellers. Ads saved in this browser; email hello@mindfuldesignes.cv for featured listing review.</p></section>
+</main>
+<script>
+const seed=[
+{t:'Online Maths & Statistics Tutor',c:'Teaching',city:'Islamabad / Online',p:'Rs 1,500/hr',d:'Dr. Saghir Ahmad, almost 30 years experience. Matric, FSc, O/A Level, university statistics.',l:'https://cal.com/saghir-ahmad-diokko'},
+{t:'2027 Mindfulness Journal',c:'Books',city:'Online',p:'$7',d:'Printable self-care journal for a calm, organised 2027.',l:'https://mindfuldesignes.gumroad.com/l/oiegxf'},
+{t:'Mindful AI Website Builder',c:'Digital Products',city:'Online',p:'Free',d:'Turn an idea into a website draft, download HTML.',l:'https://drsahmad.github.io/mindful-ai-website-builder.html'},
+{t:'Mindful Growth Panel',c:'Services',city:'Online',p:'Free',d:'Organic social growth planner. No fake followers.',l:'https://drsahmad.github.io/mindful-growth-panel.html'},
+{t:'HIRE ME — Free Job Marketplace',c:'Jobs',city:'Pakistan',p:'Free',d:'Find work and hire people free.',l:'https://drsahmad.github.io/hireme.html'},
+{t:'Albadar Associates Property',c:'Property',city:'DHA Islamabad',p:'Contact',d:'Plots, houses and rent in DHA Islamabad. Call +92 332 9239355.',l:'https://drsahmad.github.io/karobar/'}
+];
+let mine=JSON.parse(localStorage.getItem('mindfulAds')||'[]');
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const q=document.getElementById('q').value.toLowerCase(),cat=document.getElementById('cat').value;
+ const all=[...mine,...seed].filter(a=>(cat==='All'||a.c===cat)&&(a.t+' '+a.d+' '+a.city).toLowerCase().includes(q));
+ document.getElementById('ads').innerHTML=all.map(a=>`<article class="card"><span class="tag">${esc(a.c)}</span><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p><p class="price">${esc(a.p)}</p><p class="small">${esc(a.city)}</p>${a.l?`<a href="${esc(a.l)}" target="_blank" rel="noopener">View / Contact</a>`:''}</article>`).join('')||'<p>No ads found.</p>';}
+function postAd(){const a={t:title.value,c:acat.value,city:city.value,p:price.value||'Free',d:desc.value,l:link.value};if(!a.t||!a.d){alert('Title and description required');return}mine.unshift(a);localStorage.setItem('mindfulAds',JSON.stringify(mine));render();alert('Ad published on this device')}
+render();
+</script></body></html>
