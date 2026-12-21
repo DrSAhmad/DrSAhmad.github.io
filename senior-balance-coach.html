@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senior Balance Coach</title><style>body{font-family:Arial;margin:0;background:#f4f8f5;color:#123}header{background:#0b5d4e;color:#fff;padding:28px}main{max-width:900px;margin:auto;padding:20px}.card{background:#fff;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 4px 20px #0002}button{background:#0b5d4e;color:#fff;border:0;padding:14px 20px;border-radius:12px;font-size:18px}.big{font-size:28px}</style></head>
+<body><header><h1>Senior Balance Coach</h1><p>2-minute daily balance, chair, bed and counter routines for 50+</p></header>
+<main>
+<div class="card"><h2>Today: Kitchen Counter Balance</h2><p class="big">1. Hold counter, heel raises ×10<br>2. Side steps ×10<br>3. Toe taps ×10</p><button onclick="done()">Mark done</button> <span id="msg"></span></div>
+<div class="card"><h2>7-Day Plan</h2><p>Mon Counter • Tue Chair • Wed Bed • Thu Walking • Fri Legs • Sat Hips • Sun Rest</p></div>
+<div class="card"><h2>Progress</h2><p id="prog">0 days completed</p></div>
+<div class="card"><p><b>Safety:</b> Use sturdy support. Stop if pain, dizziness or unusual breathlessness. Consult a qualified healthcare professional before changing exercise routine.</p>
+<p><a href="https://www.youtube.com/@movewellhealthy">Move Well Healthy on YouTube</a></p></div>
+</main><script>let n=+localStorage.getItem('sbc')||0;prog.textContent=n+' days completed';function done(){n++;localStorage.setItem('sbc',n);prog.textContent=n+' days completed';msg.textContent=' Well done!'}</script></body></html>
