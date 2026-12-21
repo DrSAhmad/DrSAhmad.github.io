@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mindful AI Website Builder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#06231d;color:#eafff5}
+header{padding:20px;background:linear-gradient(135deg,#064e3b,#0b2f27);border-bottom:3px solid #d4af37}
+h1{margin:0;color:#f5d67b}main{display:grid;grid-template-columns:360px 1fr;gap:16px;padding:16px}
+.card{background:#0b352c;border:1px solid #1f6a55;border-radius:16px;padding:16px}
+label{display:block;margin:12px 0 5px;color:#b7f4d8}input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #2b7a63;background:#06231d;color:white}
+button{margin-top:14px;width:100%;padding:13px;border:0;border-radius:12px;background:#d4af37;color:#102018;font-weight:800;cursor:pointer}
+button.alt{background:#10b981;color:white}iframe{width:100%;height:78vh;border:0;border-radius:14px;background:white}
+.small{color:#a7d8c5;font-size:13px;line-height:1.5}@media(max-width:800px){main{grid-template-columns:1fr}iframe{height:65vh}}
+</style></head><body>
+<header><h1>Mindful AI Website Builder</h1><p>Turn an idea into a website draft in minutes. Original Mindful Designes tool.</p></header>
+<main>
+<section class="card">
+<label>Business / idea name</label><input id="name" value="Mindful Designes">
+<label>What do you offer?</label><textarea id="offer" rows="3">Digital tools, books and teaching for students and creators.</textarea>
+<label>Website type</label><select id="type"><option>Store</option><option>Teaching</option><option>Services</option><option>Portfolio</option><option>Restaurant</option><option>Real Estate</option></select>
+<label>Style</label><select id="style"><option value="emerald">Emerald Gold</option><option value="blue">Blue Professional</option><option value="rose">Rose Warm</option><option value="dark">Dark Premium</option></select>
+<label>Contact email</label><input id="email" value="hello@mindfuldesignes.cv">
+<label>Main button link</label><input id="link" value="https://mindfuldesignes.gumroad.com/">
+<button onclick="build()">Build Website</button>
+<button class="alt" onclick="downloadSite()">Download HTML</button>
+<button class="alt" onclick="copySite()">Copy HTML</button>
+<p class="small">Honest note: this creates a complete editable website draft in your browser. Publish the downloaded HTML on GitHub Pages, Netlify or your hosting. No fake income promise.</p>
+</section>
+<section class="card"><iframe id="preview" title="Website preview"></iframe></section>
+</main>
+<script>
+let current='';
+const palettes={emerald:['#064e3b','#d4af37','#ecfdf5'],blue:['#1e3a8a','#38bdf8','#eff6ff'],rose:['#881337','#fb7185','#fff1f2'],dark:['#111827','#f59e0b','#f9fafb']};
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function build(){
+ const name=esc(document.getElementById('name').value||'My Business');
+ const offer=esc(document.getElementById('offer').value||'Quality service you can trust.');
+ const type=document.getElementById('type').value;
+ const email=esc(document.getElementById('email').value);
+ const link=esc(document.getElementById('link').value||'#');
+ const p=palettes[document.getElementById('style').value];
+ const items={Store:['Featured Products','Best Sellers','New Arrivals'],Teaching:['Courses','Live Classes','Student Results'],Services:['Our Services','Why Choose Us','Book Now'],Portfolio:['Selected Work','About Me','Testimonials'],Restaurant:['Menu','Special Offers','Reserve a Table'], 'Real Estate':['Featured Properties','Areas We Cover','Book a Visit']}[type];
+ current=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title><style>body{margin:0;font-family:system-ui,Arial;color:#17202a}header{background:${p[0]};color:white;padding:70px 20px;text-align:center}h1{font-size:44px;margin:0 0 12px}.btn{display:inline-block;background:${p[1]};color:#111;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:800}section{padding:45px 20px;max-width:1000px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:${p[2]};padding:22px;border-radius:16px}footer{background:${p[0]};color:white;text-align:center;padding:28px}</style></head><body><header><h1>${name}</h1><p>${offer}</p><p><a class="btn" href="${link}">Get Started</a></p></header><section><h2>${type}</h2><div class="grid">${items.map(i=>`<div class="card"><h3>${i}</h3><p>${offer}</p><a href="${link}">Learn more</a></div>`).join('')}</div></section><section><h2>Contact</h2><p>Email: <a href="mailto:${email}">${email}</a></p></section><footer>© ${name}</footer></body></html>`;
+ document.getElementById('preview').srcdoc=current;
+}
+function downloadSite(){if(!current)build();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([current],{type:'text/html'}));a.download='my-website.html';a.click()}
+async function copySite(){if(!current)build();await navigator.clipboard.writeText(current);alert('HTML copied')}
+build();
+</script></body></html>
