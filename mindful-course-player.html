@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Mindful Course Player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f3f1fa;
+        --surface: #ffffff;
+        --surface-2: #ece7f7;
+        --ink: #221a3d;
+        --muted: #5d5478;
+        --line: #ddd4ef;
+        --purple: #5b2ea6;
+        --purple-deep: #3d1a73;
+        --purple-soft: #ede6fb;
+        --gold: #b97f06;
+        --gold-bright: #e9b93c;
+        --green: #177245;
+        --green-soft: #e2f3e9;
+        --danger: #b3261e;
+        --shadow: 0 18px 44px rgba(61, 26, 115, 0.13);
+        --radius: 20px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #130f20;
+          --surface: #1e1832;
+          --surface-2: #292040;
+          --ink: #f3effd;
+          --muted: #c0b5dc;
+          --line: #3a2f5c;
+          --purple: #a982f2;
+          --purple-deep: #cdb4ff;
+          --purple-soft: #2c2149;
+          --gold: #eec25e;
+          --gold-bright: #e9b93c;
+          --green: #6fd598;
+          --green-soft: #173526;
+          --danger: #ff9d97;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input, textarea { font: inherit; color: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      a { color: var(--purple); }
+      :focus-visible {
+        outline: 3px solid var(--gold-bright);
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
+
+      .wrap {
+        width: min(1180px, 100% - 2rem);
+        margin-inline: auto;
+        padding: 1.4rem 0 3rem;
+      }
+
+      /* ---------- Header ---------- */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        max-width: 100%;
+        padding: 0.45rem 0.85rem;
+        border: 1.5px solid var(--gold);
+        border-radius: 999px;
+        color: var(--gold);
+        font-weight: 800;
+        font-size: 0.86rem;
+        line-height: 1.35;
+        background: var(--surface);
+      }
+      .badge svg { flex: none; }
+      h1 {
+        font-family: "Sora", "Manrope", system-ui, sans-serif;
+        font-size: clamp(1.9rem, 5.4vw, 3.1rem);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin: 1rem 0 0.6rem;
+        max-width: 16ch;
+      }
+      h1 .accent { color: var(--purple); }
+      .lede {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 62ch;
+      }
+
+      .progress-card {
+        margin-top: 1.5rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 1.15rem 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.6rem;
+      }
+      .progress-figure { display: flex; align-items: baseline; gap: 0.55rem; }
+      .progress-pct {
+        font-family: "Sora", sans-serif;
+        font-size: 2.3rem;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--purple);
+        font-variant-numeric: tabular-nums;
+      }
+      .progress-label { color: var(--muted); font-weight: 700; }
+      .progress-track-wrap { flex: 1 1 220px; min-width: 180px; }
+      .progress-track {
+        height: 14px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--purple), var(--gold-bright));
+        transition: width 0.45s ease;
+      }
+      .progress-note { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+      .progress-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 2.9rem;
+        padding: 0.6rem 1.15rem;
+        border-radius: 999px;
+        border: 1.5px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 0.98rem;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:hover { border-color: var(--purple); }
+      .btn:active { transform: translateY(1px); }
+      .btn-primary {
+        background: var(--purple);
+        border-color: var(--purple);
+        color: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        .btn-primary { background: #6d3fd1; border-color: #6d3fd1; color: #ffffff; }
+      }
+      .btn-primary:hover { background: var(--purple-deep); border-color: var(--purple-deep); }
+      @media (prefers-color-scheme: dark) {
+        .btn-primary:hover { background: #7d4fe0; border-color: #7d4fe0; }
+      }
+      .btn-gold {
+        background: var(--gold-bright);
+        border-color: var(--gold-bright);
+        color: #2b1d02;
+      }
+      .btn-gold:hover { border-color: var(--gold); }
+      .btn-danger-ghost { color: var(--danger); }
+      .btn-danger-ghost:hover { border-color: var(--danger); }
+      .btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+      .btn-small { min-height: 2.75rem; padding: 0.45rem 0.95rem; font-size: 0.93rem; }
+
+      /* ---------- Layout ---------- */
+      .layout {
+        margin-top: 1.6rem;
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 1.4rem;
+        align-items: start;
+      }
+      @media (max-width: 880px) {
+        .layout { grid-template-columns: minmax(0, 1fr); }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .player-card { overflow: hidden; }
+      @media (min-width: 881px) {
+        .player-card { position: sticky; top: 1rem; }
+      }
+
+      /* ---------- Player panel ---------- */
+      .stage {
+        position: relative;
+        aspect-ratio: 16 / 8.2;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(120% 140% at 85% -10%, rgba(233, 185, 60, 0.5), rgba(233, 185, 60, 0) 55%),
+          linear-gradient(135deg, #2c1458 0%, #5b2ea6 58%, #7a45c9 100%);
+        color: #ffffff;
+        overflow: hidden;
+      }
+      .stage-number {
+        position: absolute;
+        right: 0.4rem;
+        bottom: -1.7rem;
+        font-family: "Sora", sans-serif;
+        font-weight: 800;
+        font-size: 8.5rem;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.14);
+        pointer-events: none;
+        user-select: none;
+      }
+      .stage-inner { position: relative; text-align: center; padding: 1rem; }
+      .play-link {
+        display: inline-grid;
+        place-items: center;
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: var(--gold-bright);
+        color: #2b1d02;
+        text-decoration: none;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+        transition: transform 0.15s ease;
+      }
+      .play-link:hover { transform: scale(1.05); }
+      .play-link svg { margin-left: 5px; }
+      .stage-caption { margin: 0.85rem 0 0; font-weight: 800; font-size: 1.02rem; }
+      .stage-sub { margin: 0.15rem 0 0; color: rgba(255, 255, 255, 0.82); font-size: 0.92rem; font-weight: 600; }
+
+      .player-body { padding: 1.2rem 1.25rem 1.35rem; }
+      .now-label {
+        margin: 0;
+        color: var(--gold);
+        font-weight: 800;
+        font-size: 0.9rem;
+      }
+      .now-title {
+        font-family: "Sora", sans-serif;
+        font-size: 1.55rem;
+        line-height: 1.2;
+        margin: 0.25rem 0 0.35rem;
+      }
+      .now-status { margin: 0; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+      .now-status .done-word { color: var(--green); font-weight: 800; }
+
+      .player-controls {
+        margin-top: 1.05rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+      .player-controls .btn-primary { flex: 1 1 170px; }
+      @media (max-width: 560px) {
+        .player-controls {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .player-controls .btn-primary {
+          grid-column: 1 / -1;
+          order: -1;
+        }
+      }
+
+      .complete-toggle {
+        margin-top: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 3.4rem;
+        padding: 0.65rem 0.95rem;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        cursor: pointer;
+        font-weight: 800;
+        background: var(--surface);
+      }
+      .complete-toggle:hover { border-color: var(--purple); }
+      .complete-toggle input {
+        width: 26px;
+        height: 26px;
+        flex: none;
+        accent-color: var(--green);
+        cursor: pointer;
+      }
+      .complete-toggle.is-done {
+        background: var(--green-soft);
+        border-color: var(--green);
+      }
+
+      .notes { margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 1.15rem; }
+      .notes-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.3rem 1rem;
+      }
+      .notes label {
+        font-family: "Sora", sans-serif;
+        font-weight: 700;
+        font-size: 1.08rem;
+      }
+      .save-state { color: var(--muted); font-size: 0.88rem; font-weight: 700; }
+      .notes textarea {
+        width: 100%;
+        min-height: 132px;
+        margin-top: 0.6rem;
+        padding: 0.85rem 0.95rem;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        background: var(--bg);
+        resize: vertical;
+        line-height: 1.55;
+      }
+      .notes textarea::placeholder { color: var(--muted); }
+      .notes textarea:focus { border-color: var(--purple); outline: none; box-shadow: 0 0 0 3px var(--purple-soft); }
+      .notes-actions {
+        margin-top: 0.7rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+      }
+      .notes-hint { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.88rem; }
+
+      /* ---------- Lesson list ---------- */
+      .list-card { padding: 1.2rem 1.25rem 1.35rem; }
+      .list-head h2 {
+        font-family: "Sora", sans-serif;
+        font-size: 1.35rem;
+        margin: 0 0 0.25rem;
+      }
+      .list-head p { margin: 0; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+
+      .search-row { margin-top: 1.05rem; position: relative; }
+      .search-row svg {
+        position: absolute;
+        left: 0.95rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        pointer-events: none;
+      }
+      .search-row input {
+        width: 100%;
+        min-height: 3.2rem;
+        padding: 0.7rem 2.9rem 0.7rem 2.85rem;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        background: var(--bg);
+        font-size: 1rem;
+      }
+      .search-row input::placeholder { color: var(--muted); }
+      .search-row input:focus { border-color: var(--purple); outline: none; box-shadow: 0 0 0 3px var(--purple-soft); }
+      .clear-search {
+        position: absolute;
+        right: 0.35rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        min-height: 44px;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--muted);
+        font-size: 1.25rem;
+        cursor: pointer;
+        display: none;
+        place-items: center;
+      }
+      .clear-search.show { display: grid; }
+
+      .filters {
+        margin-top: 0.85rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .chip {
+        min-height: 2.75rem;
+        padding: 0.5rem 1.05rem;
+        border-radius: 999px;
+        border: 1.5px solid var(--line);
+        background: var(--surface);
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--purple);
+        border-color: var(--purple);
+        color: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        .chip[aria-pressed="true"] { background: #6d3fd1; border-color: #6d3fd1; }
+      }
+      .result-count { margin: 0.85rem 0 0; color: var(--muted); font-weight: 700; font-size: 0.93rem; }
+
+      ol.lessons {
+        list-style: none;
+        margin: 0.7rem 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+      .lesson {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 0.7rem 0.8rem;
+        border: 1.5px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .lesson:hover { border-color: var(--purple); }
+      .lesson.selected {
+        border-color: var(--purple);
+        background: var(--purple-soft);
+        box-shadow: inset 0 0 0 1px var(--purple);
+      }
+      .lesson.done .lesson-title { color: var(--muted); }
+      .lesson-check {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        flex: none;
+        cursor: pointer;
+        border-radius: 12px;
+      }
+      .lesson-check input {
+        width: 27px;
+        height: 27px;
+        accent-color: var(--green);
+        cursor: pointer;
+        margin: 0;
+      }
+      .lesson-num {
+        flex: none;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-family: "Sora", sans-serif;
+        font-weight: 800;
+        font-size: 1.02rem;
+        background: var(--purple-soft);
+        color: var(--purple-deep);
+        font-variant-numeric: tabular-nums;
+      }
+      .lesson.done .lesson-num { background: var(--green-soft); color: var(--green); }
+      .lesson-main { flex: 1 1 auto; min-width: 0; }
+      .lesson-select {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        padding: 0.15rem 0;
+        border: none;
+        background: none;
+        text-align: left;
+        cursor: pointer;
+      }
+      .lesson-title {
+        display: block;
+        font-weight: 800;
+        font-size: 1.03rem;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+      .lesson-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.7rem;
+        color: var(--muted);
+        font-size: 0.87rem;
+        font-weight: 700;
+        margin-top: 0.12rem;
+      }
+      .lesson-meta .done-tag { color: var(--green); }
+      .lesson-meta .note-tag { color: var(--gold); }
+      .watch-btn {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 48px;
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        background: var(--purple);
+        color: #ffffff;
+        font-weight: 800;
+        text-decoration: none;
+        font-size: 0.95rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        .watch-btn { background: #6d3fd1; }
+      }
+      .watch-btn:hover { background: var(--purple-deep); }
+      @media (prefers-color-scheme: dark) {
+        .watch-btn:hover { background: #7d4fe0; }
+      }
+      @media (max-width: 560px) {
+        .lesson { gap: 0.45rem; padding: 0.6rem 0.55rem; }
+        .lesson-num { width: 40px; height: 40px; border-radius: 12px; font-size: 0.95rem; }
+        .lesson-check { width: 44px; height: 44px; }
+        .watch-btn { padding: 0.55rem 0.8rem; }
+        .watch-btn .watch-word { display: none; }
+      }
+
+      .empty {
+        margin-top: 0.9rem;
+        padding: 1.6rem 1.2rem;
+        text-align: center;
+        border: 1.5px dashed var(--line);
+        border-radius: 16px;
+        color: var(--muted);
+      }
+      .empty p { margin: 0 0 0.9rem; font-weight: 700; }
+
+      footer {
+        margin-top: 1.8rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 600;
+        max-width: 75ch;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px; height: 1px;
+        padding: 0; margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.2"/>
+          </svg>
+          private course library - confirm rights before selling/publishing
+        </span>
+        <h1>Your 20 lessons, <span class="accent">in order.</span></h1>
+        <p class="lede">
+          Open each lesson on Google Drive, tick it off when you finish, and keep your
+          notes beside it. The videos stay on Drive — nothing here is copied,
+          downloaded, or rehosted.
+        </p>
+
+        <div class="progress-card" aria-label="Course progress">
+          <div class="progress-figure">
+            <span class="progress-pct" id="progressPct">0%</span>
+            <span class="progress-label" id="progressLabel">0 of 20 completed</span>
+          </div>
+          <div class="progress-track-wrap">
+            <div
+              class="progress-track"
+              role="progressbar"
+              id="progressBar"
+              aria-label="Lessons completed"
+              aria-valuemin="0"
+              aria-valuemax="20"
+              aria-valuenow="0"
+            >
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-note" id="progressNote">Start with Lesson 01 whenever you are ready.</p>
+          </div>
+          <div class="progress-actions">
+            <button type="button" class="btn btn-gold" id="continueBtn">Continue</button>
+            <button type="button" class="btn btn-danger-ghost" id="resetBtn">Reset progress</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <!-- Player / notes -->
+        <section class="card player-card" aria-label="Selected lesson" id="playerCard">
+          <div class="stage">
+            <span class="stage-number" id="stageNumber" aria-hidden="true">01</span>
+            <div class="stage-inner">
+              <a
+                class="play-link"
+                id="stagePlay"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Watch selected lesson on Google Drive"
+              >
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.15 1.15 0 0 0 0-2L8.8 3.8C8 3.3 7 3.9 7 4.8Z"/>
+                </svg>
+              </a>
+              <p class="stage-caption" id="stageCaption">Watch Lesson 01</p>
+              <p class="stage-sub">Opens on Google Drive in a new tab</p>
+            </div>
+          </div>
+
+          <div class="player-body">
+            <p class="now-label" id="nowLabel">Now selected · Lesson 1 of 20</p>
+            <h2 class="now-title" id="nowTitle">Introduction — Lesson 01</h2>
+            <p class="now-status" id="nowStatus">Not completed yet.</p>
+
+            <div class="player-controls">
+              <button type="button" class="btn" id="prevBtn">← Previous</button>
+              <a class="btn btn-primary" id="watchBtn" href="#" target="_blank" rel="noopener noreferrer">
+                Watch on Drive
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <button type="button" class="btn" id="nextBtn">Next →</button>
+            </div>
+
+            <label class="complete-toggle" id="completeToggle">
+              <input type="checkbox" id="completeCheckbox" />
+              <span id="completeToggleText">Mark this lesson complete</span>
+            </label>
+
+            <div class="notes">
+              <div class="notes-head">
+                <label for="notesBox" id="notesLabel">Notes for Lesson 01</label>
+                <span class="save-state" id="saveState" aria-live="polite"></span>
+              </div>
+              <textarea
+                id="notesBox"
+                placeholder="Write what you learned, questions to revisit, or timestamps to return to…"
+              ></textarea>
+              <div class="notes-actions">
+                <button type="button" class="btn btn-small" id="downloadNotesBtn">Download all notes (.txt)</button>
+                <button type="button" class="btn btn-small btn-danger-ghost" id="clearNoteBtn">Clear this note</button>
+              </div>
+              <p class="notes-hint">
+                Progress and notes save automatically in this browser on this device only.
+                Download your notes if you want a copy that survives clearing browser data.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lesson list -->
+        <section class="card list-card" aria-label="All lessons">
+          <div class="list-head">
+            <h2>All lessons</h2>
+            <p>Tap a lesson to select it, tick the box when you finish, or press Watch to open it on Drive.</p>
+          </div>
+
+          <div class="search-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
+              <path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <label class="sr-only" for="searchInput">Search lessons by number or title</label>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search — try 7, lesson 12, introduction, end…"
+              autocomplete="off"
+            />
+            <button type="button" class="clear-search" id="clearSearchBtn" aria-label="Clear search">×</button>
+          </div>
+
+          <div class="filters" role="group" aria-label="Filter lessons">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">All 20</button>
+            <button type="button" class="chip" data-filter="todo" aria-pressed="false">To watch</button>
+            <button type="button" class="chip" data-filter="done" aria-pressed="false">Completed</button>
+          </div>
+
+          <p class="result-count" id="resultCount" aria-live="polite"></p>
+          <ol class="lessons" id="lessonList"></ol>
+          <div class="empty" id="emptyState" hidden>
+            <p id="emptyText">No lessons match that search.</p>
+            <button type="button" class="btn btn-small" id="emptyClearBtn">Show all lessons</button>
+          </div>
+          <noscript>
+            <p>Turn on JavaScript to see the lesson list and track your progress.</p>
+          </noscript>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          Private course library - confirm rights before selling/publishing. This page only
+          links to the videos on Google Drive; it does not host, copy, or claim ownership of them.
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var LESSONS = [
+          { n: 1,  title: "Introduction — Lesson 01", id: "1cfteg1yBx-GujzronrpO9UjjdUoRQvOy" },
+          { n: 2,  title: "Lesson 02", id: "1DXVy0Oy7WdzTd6If-6ZYHm5-4OgobBNH" },
+          { n: 3,  title: "Lesson 03", id: "1wuNB1fSWfJ3wCvtW0i5IGKA8RM3d1CXC" },
+          { n: 4,  title: "Lesson 04", id: "1e25atkEF5ojhri1rrTOZiG6XHyJmKMMh" },
+          { n: 5,  title: "Lesson 05", id: "1HRqZrVSyAp-g5CLDGAvhqPjRHdYOIInF" },
+          { n: 6,  title: "Lesson 06", id: "1Y4S3ccF-6v2qVgjzwVBNIMFHlK9GLnqq" },
+          { n: 7,  title: "Lesson 07", id: "15ubCFIbEhhAmFuix7uV3mnUbNR643qwJ" },
+          { n: 8,  title: "Lesson 08", id: "1asBUqohrI3JVYhWgZHEQ8tDtzPcjRCvX" },
+          { n: 9,  title: "Lesson 09", id: "1qteWNy7LS7joq5nEPPFjJPNJyDz1TIjb" },
+          { n: 10, title: "Lesson 10", id: "16apWOa76B74MWLK3CEQ0Nh3yn8NwFcN2" },
+          { n: 11, title: "Lesson 11", id: "1W6jgMFEjUUlrWm6sm3w1fdDRL7ZwZCG7" },
+          { n: 12, title: "Lesson 12", id: "1iEzH9iFJTl7ltEBQcY7hurNv8HglR3Zf" },
+          { n: 13, title: "Lesson 13", id: "1C9nABeNFEQgEk4T5mGQrCAwxnT0u7Lsv" },
+          { n: 14, title: "Lesson 14", id: "17NblJgDyX_kI8Kbx7PX9htS_2Wrfazad" },
+          { n: 15, title: "Lesson 15", id: "1RocNTA2v1ueq4t2VyXYdxtGj3tYRU06u" },
+          { n: 16, title: "Lesson 16", id: "1JH0AyEB2BQwCauSZhtbwA-VfmUBFxTGG" },
+          { n: 17, title: "Lesson 17", id: "1LpjnswF4YNOaNmZq2zDKXs-sp9GEOGy8" },
+          { n: 18, title: "Lesson 18", id: "1-ej0jcms25RGDYj7RYh-s3Xtn1BNOuoj" },
+          { n: 19, title: "Lesson 19", id: "1IdnwpeEpvZ_w-w8ouhQH8JM-xF2rFAuM" },
+          { n: 20, title: "Lesson 20 — End", id: "1ev4n7TZ9IvVn5w17eBPRcL1RlsUvDvL-" }
+        ];
+
+        var STORAGE_KEY = "mindful-course-player-v1";
+
+        function driveUrl(lesson) {
+          return "https://drive.google.com/file/d/" + lesson.id + "/view?usp=drivesdk";
+        }
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+        /* ---------- State ---------- */
+        var state = { completed: {}, notes: {}, selected: 1 };
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              if (parsed.completed && typeof parsed.completed === "object") state.completed = parsed.completed;
+              if (parsed.notes && typeof parsed.notes === "object") state.notes = parsed.notes;
+              if (typeof parsed.selected === "number" && parsed.selected >= 1 && parsed.selected <= 20) {
+                state.selected = parsed.selected;
+              }
+            }
+          }
+        } catch (e) { /* storage unavailable: keep in-memory state */ }
+
+        function save() {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        var filter = "all";
+        var query = "";
+
+        /* ---------- Elements ---------- */
+        function $(id) { return document.getElementById(id); }
+        var els = {
+          pct: $("progressPct"),
+          label: $("progressLabel"),
+          bar: $("progressBar"),
+          fill: $("progressFill"),
+          note: $("progressNote"),
+          continueBtn: $("continueBtn"),
+          resetBtn: $("resetBtn"),
+          stageNumber: $("stageNumber"),
+          stagePlay: $("stagePlay"),
+          stageCaption: $("stageCaption"),
+          nowLabel: $("nowLabel"),
+          nowTitle: $("nowTitle"),
+          nowStatus: $("nowStatus"),
+          watchBtn: $("watchBtn"),
+          prevBtn: $("prevBtn"),
+          nextBtn: $("nextBtn"),
+          completeToggle: $("completeToggle"),
+          completeCheckbox: $("completeCheckbox"),
+          completeToggleText: $("completeToggleText"),
+          notesLabel: $("notesLabel"),
+          notesBox: $("notesBox"),
+          saveState: $("saveState"),
+          downloadNotesBtn: $("downloadNotesBtn"),
+          clearNoteBtn: $("clearNoteBtn"),
+          searchInput: $("searchInput"),
+          clearSearchBtn: $("clearSearchBtn"),
+          resultCount: $("resultCount"),
+          list: $("lessonList"),
+          emptyState: $("emptyState"),
+          emptyText: $("emptyText"),
+          emptyClearBtn: $("emptyClearBtn"),
+          playerCard: $("playerCard")
+        };
+        var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+
+        function lessonByNumber(n) {
+          for (var i = 0; i < LESSONS.length; i++) {
+            if (LESSONS[i].n === n) return LESSONS[i];
+          }
+          return LESSONS[0];
+        }
+        function completedCount() {
+          var c = 0;
+          LESSONS.forEach(function (l) { if (state.completed[l.n]) c++; });
+          return c;
+        }
+        function firstIncomplete() {
+          for (var i = 0; i < LESSONS.length; i++) {
+            if (!state.completed[LESSONS[i].n]) return LESSONS[i];
+          }
+          return null;
+        }
+        function hasNote(n) {
+          return !!(state.notes[n] && String(state.notes[n]).trim());
+        }
+
+        /* ---------- Rendering ---------- */
+        function renderProgress() {
+          var done = completedCount();
+          var pct = Math.round((done / LESSONS.length) * 100);
+          els.pct.textContent = pct + "%";
+          els.label.textContent = done + " of " + LESSONS.length + " completed";
+          els.fill.style.width = pct + "%";
+          els.bar.setAttribute("aria-valuenow", String(done));
+          var next = firstIncomplete();
+          if (done === 0) {
+            els.note.textContent = "Start with Lesson 01 whenever you are ready.";
+            els.continueBtn.textContent = "Start Lesson 01";
+          } else if (!next) {
+            els.note.textContent = "All 20 lessons completed. Well done — revisit any lesson any time.";
+            els.continueBtn.textContent = "Review Lesson 01";
+          } else {
+            els.note.textContent = "Next up: " + next.title + ".";
+            els.continueBtn.textContent = "Continue: Lesson " + pad(next.n);
+          }
+        }
+
+        function renderPlayer() {
+          var lesson = lessonByNumber(state.selected);
+          var done = !!state.completed[lesson.n];
+          els.stageNumber.textContent = pad(lesson.n);
+          els.stagePlay.href = driveUrl(lesson);
+          els.stagePlay.setAttribute("aria-label", "Watch " + lesson.title + " on Google Drive");
+          els.stageCaption.textContent = "Watch " + lesson.title;
+          els.nowLabel.textContent = "Now selected · Lesson " + lesson.n + " of 20";
+          els.nowTitle.textContent = lesson.title;
+          els.nowStatus.innerHTML = done
+            ? '<span class="done-word">Completed ✓</span> — you can rewatch it any time.'
+            : "Not completed yet. Tick it off below when you finish.";
+          els.watchBtn.href = driveUrl(lesson);
+          els.prevBtn.disabled = lesson.n <= 1;
+          els.nextBtn.disabled = lesson.n >= LESSONS.length;
+          els.completeCheckbox.checked = done;
+          els.completeToggle.classList.toggle("is-done", done);
+          els.completeToggleText.textContent = done
+            ? "Completed — untick if you want to redo it"
+            : "Mark this lesson complete";
+          els.notesLabel.textContent = "Notes for " + lesson.title;
+          var noteText = state.notes[lesson.n] || "";
+          if (els.notesBox.value !== noteText) els.notesBox.value = noteText;
+          els.saveState.textContent = hasNote(lesson.n) ? "Saved on this device" : "";
+          els.clearNoteBtn.disabled = !hasNote(lesson.n);
+        }
+
+        function matchesQuery(lesson) {
+          var q = query.trim().toLowerCase();
+          if (!q) return true;
+          if (/^\d+$/.test(q)) return lesson.n === parseInt(q, 10);
+          var haystack = (
+            lesson.title + " lesson " + lesson.n + " lesson " + pad(lesson.n) + " " + pad(lesson.n)
+          ).toLowerCase();
+          return q.split(/\s+/).every(function (word) {
+            if (/^\d+$/.test(word)) return lesson.n === parseInt(word, 10);
+            return haystack.indexOf(word) !== -1;
+          });
+        }
+
+        function visibleLessons() {
+          return LESSONS.filter(function (lesson) {
+            if (filter === "done" && !state.completed[lesson.n]) return false;
+            if (filter === "todo" && state.completed[lesson.n]) return false;
+            return matchesQuery(lesson);
+          });
+        }
+
+        var playSvg =
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+          '<path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.15 1.15 0 0 0 0-2L8.8 3.8C8 3.3 7 3.9 7 4.8Z"/></svg>';
+
+        function renderList() {
+          var visible = visibleLessons();
+          els.list.innerHTML = "";
+
+          visible.forEach(function (lesson) {
+            var done = !!state.completed[lesson.n];
+            var li = document.createElement("li");
+            li.className = "lesson" + (done ? " done" : "") + (lesson.n === state.selected ? " selected" : "");
+            if (lesson.n === state.selected) li.setAttribute("aria-current", "true");
+
+            var checkLabel = document.createElement("label");
+            checkLabel.className = "lesson-check";
+            var checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = done;
+            checkbox.setAttribute(
+              "aria-label",
+              (done ? "Mark " : "Mark ") + lesson.title + (done ? " as not completed" : " as completed")
+            );
+            checkbox.addEventListener("change", function () {
+              setCompleted(lesson.n, checkbox.checked, true);
+            });
+            checkLabel.appendChild(checkbox);
+            li.appendChild(checkLabel);
+
+            var num = document.createElement("span");
+            num.className = "lesson-num";
+            num.textContent = pad(lesson.n);
+            num.setAttribute("aria-hidden", "true");
+            li.appendChild(num);
+
+            var main = document.createElement("div");
+            main.className = "lesson-main";
+            var selectBtn = document.createElement("button");
+            selectBtn.type = "button";
+            selectBtn.className = "lesson-select";
+            selectBtn.setAttribute("aria-label", "Select " + lesson.title);
+            var title = document.createElement("span");
+            title.className = "lesson-title";
+            title.textContent = lesson.title;
+            selectBtn.appendChild(title);
+            var meta = document.createElement("span");
+            meta.className = "lesson-meta";
+            var status = document.createElement("span");
+            if (done) {
+              status.className = "done-tag";
+              status.textContent = "Completed ✓";
+            } else {
+              status.textContent = lesson.n === state.selected ? "Selected · to watch" : "To watch";
+            }
+            meta.appendChild(status);
+            if (hasNote(lesson.n)) {
+              var noteTag = document.createElement("span");
+              noteTag.className = "note-tag";
+              noteTag.textContent = "Has notes";
+              meta.appendChild(noteTag);
+            }
+            selectBtn.appendChild(meta);
+            selectBtn.addEventListener("click", function () {
+              selectLesson(lesson.n, true);
+            });
+            main.appendChild(selectBtn);
+            li.appendChild(main);
+
+            var watch = document.createElement("a");
+            watch.className = "watch-btn";
+            watch.href = driveUrl(lesson);
+            watch.target = "_blank";
+            watch.rel = "noopener noreferrer";
+            watch.setAttribute("aria-label", "Watch " + lesson.title + " on Google Drive");
+            watch.innerHTML = playSvg + '<span class="watch-word">Watch</span>';
+            watch.addEventListener("click", function () {
+              if (state.selected !== lesson.n) selectLesson(lesson.n, false);
+            });
+            li.appendChild(watch);
+
+            els.list.appendChild(li);
+          });
+
+          var done = completedCount();
+          if (visible.length === LESSONS.length) {
+            els.resultCount.textContent =
+              "Showing all 20 lessons · " + done + " completed, " + (LESSONS.length - done) + " to watch.";
+          } else {
+            els.resultCount.textContent =
+              "Showing " + visible.length + " of 20 lessons.";
+          }
+
+          if (visible.length === 0) {
+            els.emptyState.hidden = false;
+            if (filter === "done" && !query.trim()) {
+              els.emptyText.textContent = "No completed lessons yet. Finish Lesson 01 and tick it off.";
+            } else if (filter === "todo" && !query.trim()) {
+              els.emptyText.textContent = "Nothing left to watch — all 20 lessons are completed.";
+            } else {
+              els.emptyText.textContent = "No lessons match that search.";
+            }
+          } else {
+            els.emptyState.hidden = true;
+          }
+        }
+
+        function renderAll() {
+          renderProgress();
+          renderPlayer();
+          renderList();
+        }
+
+        /* ---------- Actions ---------- */
+        function selectLesson(n, scrollToPlayer) {
+          state.selected = n;
+          save();
+          renderPlayer();
+          renderList();
+          if (scrollToPlayer && window.innerWidth <= 880) {
+            els.playerCard.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+
+        function setCompleted(n, done, restoreFocus) {
+          if (done) state.completed[n] = true;
+          else delete state.completed[n];
+          save();
+          renderAll();
+          if (restoreFocus) {
+            var boxes = els.list.querySelectorAll(".lesson-check input");
+            var visible = visibleLessons();
+            for (var i = 0; i < visible.length; i++) {
+              if (visible[i].n === n && boxes[i]) {
+                boxes[i].focus();
+                break;
+              }
+            }
+          }
+        }
+
+        els.completeCheckbox.addEventListener("change", function () {
+          setCompleted(state.selected, els.completeCheckbox.checked, false);
+        });
+
+        els.prevBtn.addEventListener("click", function () {
+          if (state.selected > 1) selectLesson(state.selected - 1, false);
+        });
+        els.nextBtn.addEventListener("click", function () {
+          if (state.selected < LESSONS.length) selectLesson(state.selected + 1, false);
+        });
+
+        els.continueBtn.addEventListener("click", function () {
+          var next = firstIncomplete() || LESSONS[0];
+          selectLesson(next.n, false);
+          els.playerCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        var resetArmed = false;
+        var resetTimer = null;
+        els.resetBtn.addEventListener("click", function () {
+          if (!resetArmed) {
+            resetArmed = true;
+            els.resetBtn.textContent = "Tap again to reset ticks";
+            resetTimer = window.setTimeout(function () {
+              resetArmed = false;
+              els.resetBtn.textContent = "Reset progress";
+            }, 4000);
+            return;
+          }
+          window.clearTimeout(resetTimer);
+          resetArmed = false;
+          els.resetBtn.textContent = "Reset progress";
+          state.completed = {};
+          save();
+          renderAll();
+        });
+
+        /* Search + filters */
+        els.searchInput.addEventListener("input", function () {
+          query = els.searchInput.value;
+          els.clearSearchBtn.classList.toggle("show", !!query);
+          renderList();
+        });
+        function clearSearchAndFilter() {
+          query = "";
+          els.searchInput.value = "";
+          els.clearSearchBtn.classList.remove("show");
+          filter = "all";
+          chips.forEach(function (chip) {
+            chip.setAttribute("aria-pressed", chip.getAttribute("data-filter") === "all" ? "true" : "false");
+          });
+          renderList();
+        }
+        els.clearSearchBtn.addEventListener("click", function () {
+          query = "";
+          els.searchInput.value = "";
+          els.clearSearchBtn.classList.remove("show");
+          renderList();
+          els.searchInput.focus();
+        });
+        els.emptyClearBtn.addEventListener("click", clearSearchAndFilter);
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            filter = chip.getAttribute("data-filter");
+            chips.forEach(function (c) {
+              c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+            });
+            renderList();
+          });
+        });
+
+        /* Notes */
+        var noteTimer = null;
+        els.notesBox.addEventListener("input", function () {
+          var n = state.selected;
+          state.notes[n] = els.notesBox.value;
+          els.saveState.textContent = "Saving…";
+          window.clearTimeout(noteTimer);
+          noteTimer = window.setTimeout(function () {
+            var ok = save();
+            if (state.selected === n) {
+              els.saveState.textContent = ok
+                ? (hasNote(n) ? "Saved on this device" : "")
+                : "Could not save in this browser";
+              els.clearNoteBtn.disabled = !hasNote(n);
+            }
+            renderList();
+          }, 350);
+        });
+
+        var clearArmed = false;
+        var clearTimer = null;
+        els.clearNoteBtn.addEventListener("click", function () {
+          if (!clearArmed) {
+            clearArmed = true;
+            els.clearNoteBtn.textContent = "Tap again to clear note";
+            clearTimer = window.setTimeout(function () {
+              clearArmed = false;
+              els.clearNoteBtn.textContent = "Clear this note";
+            }, 4000);
+            return;
+          }
+          window.clearTimeout(clearTimer);
+          clearArmed = false;
+          els.clearNoteBtn.textContent = "Clear this note";
+          delete state.notes[state.selected];
+          save();
+          renderPlayer();
+          renderList();
+        });
+
+        els.downloadNotesBtn.addEventListener("click", function () {
+          var lines = [
+            "Mindful Course Player — my notes",
+            "private course library - confirm rights before selling/publishing",
+            "Progress: " + completedCount() + " of 20 lessons completed",
+            ""
+          ];
+          var anyNotes = false;
+          LESSONS.forEach(function (lesson) {
+            var note = (state.notes[lesson.n] || "").trim();
+            lines.push(
+              lesson.title + (state.completed[lesson.n] ? "  [completed]" : "  [to watch]")
+            );
+            lines.push(driveUrl(lesson));
+            if (note) {
+              anyNotes = true;
+              lines.push(note);
+            }
+            lines.push("");
+          });
+          if (!anyNotes) lines.push("(No notes written yet.)");
+          var blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "mindful-course-notes.txt";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        });
+
+        renderAll();
+      })();
+    </script>
+  </body>
+</html>
