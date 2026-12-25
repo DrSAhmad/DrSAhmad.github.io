@@ -1,27 +1,55 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>English Speaking Fluency Course — Dr Saghir Ahmad</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#17102e;color:#fff}
-header{padding:18px;background:linear-gradient(135deg,#3b1d7a,#7c3aed 55%,#d4a017);text-align:center}
-h1{margin:0;font-size:clamp(24px,5vw,42px)}header p{opacity:.92}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#17102e;color:#fff;overflow-x:hidden}
+header{padding:16px;background:linear-gradient(135deg,#3b1d7a,#7c3aed 55%,#d4a017);text-align:center}
+h1{margin:0;font-size:clamp(24px,5vw,42px)}header p{opacity:.95;margin:6px}
 .wrap{max-width:1100px;margin:auto;padding:14px;display:grid;grid-template-columns:1fr 280px;gap:14px;align-items:start}
-main{order:1}aside{order:2}summary{cursor:pointer;font-size:20px;font-weight:800;padding:4px 0}
-@media(max-width:760px){.wrap{grid-template-columns:1fr;padding:10px}main{order:1}aside{order:2}header{padding:12px}.slide{min-height:340px;padding:20px 14px}}
+main{order:1;min-width:0}aside{order:2}summary{cursor:pointer;font-size:20px;font-weight:800}
+@media(max-width:760px){.wrap{grid-template-columns:1fr;padding:10px}header{padding:12px}.slide{min-height:520px;padding:16px 12px}.doodle{height:190px}}
 .panel{background:#241847;border:1px solid #ffffff2a;border-radius:18px;padding:14px}
 .lesson{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border-radius:12px;border:1px solid #ffffff2a;background:#2e1f5c;color:#fff;cursor:pointer}
 .lesson.active{background:#d4a017;color:#1b1235;font-weight:700}.lesson.done:after{content:" ✓"}
-.slide{min-height:420px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:28px;border-radius:22px;background:radial-gradient(circle at top,#7c3aed,#241847 65%);animation:pop .45s ease}
-@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-.slide h2{font-size:clamp(28px,6vw,52px);margin:8px}.slide p,.slide li{font-size:clamp(17px,3vw,23px);line-height:1.55}
-.slide ul{text-align:left;max-width:720px;margin:auto}.kicker{letter-spacing:2px;color:#ffd65c;font-weight:700}
+.slide{position:relative;overflow:hidden;min-height:560px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px;border-radius:22px;background:radial-gradient(circle at 50% 0,#8b5cf6,#241847 68%)}
+.slide:before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,#ffffff10 0 8deg,transparent 8deg 18deg);animation:spin 36s linear infinite;pointer-events:none}
+.slide>*{position:relative;z-index:1}
+.slide.next{animation:slideNext .55s cubic-bezier(.2,.9,.25,1)}
+.slide.prev{animation:slidePrev .55s cubic-bezier(.2,.9,.25,1)}
+@keyframes slideNext{from{opacity:0;transform:translateX(70px) rotate(1.2deg) scale(.97)}to{opacity:1;transform:none}}
+@keyframes slidePrev{from{opacity:0;transform:translateX(-70px) rotate(-1.2deg) scale(.97)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slide h2{font-size:clamp(28px,6vw,50px);margin:6px}.slide p,.slide li{font-size:clamp(17px,3vw,22px);line-height:1.55}
+.slide ul{text-align:left;max-width:720px;margin:8px auto}.kicker{letter-spacing:2px;color:#ffd65c;font-weight:800}
+.reveal{display:inline-block;opacity:0;animation:rise .5s forwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.word{border-radius:6px;padding:0 2px;transition:.2s}.word.speaking{background:#ffd65c;color:#1b1235;box-shadow:0 0 0 3px #ffd65c66;transform:scale(1.06)}
+.doodle{width:min(430px,94%);height:230px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.doodle .draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s ease forwards}
+.doodle .draw2{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.8s .35s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.float{animation:float 2.6s ease-in-out infinite}.float2{animation:float 3.2s .4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.bounce{animation:bounce 1.5s ease-in-out infinite;transform-origin:center}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.05)}}
+.pulse{animation:pulse 1.6s ease-in-out infinite;transform-origin:center}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+.rays{animation:spin 14s linear infinite;transform-origin:200px 105px}
+.pop{animation:popIn .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.tapPhrase{min-height:34px;font-weight:800;color:#ffd65c;font-size:19px}
+.tapBtn{background:#fff;color:#3b1d7a;box-shadow:0 5px 0 #d4a017}.tapBtn:active{transform:translateY(4px);box-shadow:0 1px 0 #d4a017}
 .controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
 button,select{padding:11px 16px;border-radius:999px;border:0;cursor:pointer;font-weight:700}
 .primary{background:#d4a017}.ghost{background:#3b2a73;color:#fff}
 .bar{height:12px;background:#ffffff2a;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#ffd65c;transition:.4s}
-.timer{font-size:42px;font-weight:800;text-align:center;color:#ffd65c}
+.timerWrap{position:relative;width:150px;height:150px;margin:auto}
+.timerWrap svg{transform:rotate(-90deg)}.timerRing{stroke-dasharray:408;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.timer{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800;color:#ffd65c}
 footer{text-align:center;opacity:.8;padding:18px}
+.confetti{position:absolute;width:9px;height:14px;border-radius:3px;pointer-events:none;animation:fall 1s ease-out forwards;z-index:5}
+@keyframes fall{to{transform:translate(var(--x),180px) rotate(540deg);opacity:0}}
 </style></head><body>
-<header><h1>English Speaking Fluency</h1><p>20 lessons • dynamic slides • listen and speak • by Dr Saghir Ahmad</p>
+<header><h1>English Speaking Fluency</h1><p>20 lessons • animated doodle slides • listen, tap and speak • by Dr Saghir Ahmad</p>
 <div class="bar"><i id="prog"></i></div><p id="progText"></p></header>
 <div class="wrap"><main class="panel"><div class="slide" id="slide"></div>
 <div class="controls">
@@ -32,42 +60,78 @@ footer{text-align:center;opacity:.8;padding:18px}
 <select id="rate"><option value="0.8">Slow</option><option value="0.95" selected>Normal</option><option value="1.1">Fast</option></select>
 <button class="ghost" onclick="move(1)">Next ▶</button>
 <button class="primary" onclick="complete()">✓ Complete lesson</button></div>
-<h3 style="text-align:center">Speaking practice timer</h3><div class="timer" id="timer">01:00</div>
+<h3 style="text-align:center">Speaking practice timer</h3>
+<div class="timerWrap"><svg width="150" height="150"><circle cx="75" cy="75" r="65" fill="none" stroke="#ffffff2a" stroke-width="12"/><circle id="ring" class="timerRing" cx="75" cy="75" r="65" fill="none" stroke="#ffd65c" stroke-width="12" stroke-linecap="round"/></svg><div class="timer" id="timer">01:00</div></div>
 <div class="controls"><button class="ghost" onclick="startTimer(60)">1 min</button><button class="ghost" onclick="startTimer(120)">2 min</button><button class="ghost" onclick="startTimer(300)">5 min</button><button class="ghost" onclick="stopTimer()">Stop timer</button></div>
-<p style="text-align:center">Tip: press Listen, then repeat aloud. Use arrow keys to move slides.</p>
-</main><aside class="panel"><details id="lessonsBox" open><summary>Lessons — tap to open / close</summary><div id="list"></div></details></aside></div><footer>Original course material. Audio is generated by your browser voice; no files needed.</footer>
+<p style="text-align:center">Tap the doodle. Press Listen and follow the highlighted words. Repeat aloud.</p>
+</main><aside class="panel"><details id="lessonsBox" open><summary>Lessons — tap to open / close</summary><div id="list"></div></details></aside></div>
+<footer>Original course material. Audio is generated by your browser voice; no files needed.</footer>
 <script>
 const LESSONS=[{"title": "Start Speaking Today", "sub": "Your voice is the classroom", "points": ["Fluency grows when your mouth moves, not only when your eyes read.", "Use simple words you already know; a short true sentence beats a long silent plan."], "prompt": "In Lahore traffic or at a Karachi tea stall, describe what you see for one minute.", "homework": "Describe your morning in 8 sentences."}, {"title": "Small Sentences, Strong Start", "sub": "One clear line at a time", "points": ["Begin with who, what and where: I am going to the market.", "Add one detail at a time instead of searching for a perfect paragraph."], "prompt": "Say: I teach maths. I teach maths online. I teach maths online to school students.", "homework": "Make 10 growing sentences."}, {"title": "Mistakes Are Information", "sub": "Errors show the next step", "points": ["A mistake is feedback, not failure; note it and keep talking.", "Correct one repeated error each week, not twenty at once."], "prompt": "Record a voice note, listen once, fix only the most common word.", "homework": "Speak 2 minutes; list 3 fixes."}, {"title": "Build an English Corner", "sub": "Change your surroundings gently", "points": ["Label five objects at home and say their names aloud daily.", "Keep one English song, story or short talk in your daily routine."], "prompt": "Put sticky notes on fridge, door, mirror, bag and phone charger.", "homework": "Label 10 objects and speak about each."}, {"title": "Listen, Then Echo", "sub": "Train your ear", "points": ["Listen to a short clip, pause, and repeat the rhythm aloud.", "Short daily listening is stronger than one long weekly session."], "prompt": "Echo a weather report sentence three times with the same stress.", "homework": "Echo 10 sentences."}, {"title": "Talk to Yourself on Purpose", "sub": "Solo practice that works", "points": ["Narrate actions: I am making tea. Now I am adding milk.", "Use photos in your phone as speaking prompts."], "prompt": "Open a family photo and tell its story for two minutes.", "homework": "Narrate your evening routine."}, {"title": "Your Reason Keeps You Going", "sub": "Motivation with a plan", "points": ["Write one personal reason: travel, teaching, work or confidence.", "Attach practice to a habit you already do, like after Fajr or tea."], "prompt": "Place your reason on your phone lock screen.", "homework": "Write your reason and speak it daily."}, {"title": "Speak While Nervous", "sub": "Courage before comfort", "points": ["Nervousness means you care; slow breathing steadies your voice.", "Prepare opening lines for common situations."], "prompt": "Practise: Assalamualaikum, I would like to ask about this course.", "homework": "Rehearse 5 opening lines."}, {"title": "Stop Translating Every Word", "sub": "Think in pictures", "points": ["Picture the object or action instead of translating each word.", "Learn useful chunks: as soon as possible, by the way, in my opinion."], "prompt": "When you see rain, say: It is raining heavily today.", "homework": "Learn 10 chunks and use each aloud."}, {"title": "Grammar Beside Speaking", "sub": "Rules support, not block", "points": ["Study one grammar point, then use it in five spoken sentences.", "Past tense today: yesterday I went, I met, I learned."], "prompt": "Tell yesterday's story using five past-tense verbs.", "homework": "Speak about yesterday for 2 minutes."}, {"title": "Topics Everywhere", "sub": "Never run out of ideas", "points": ["Use letters A to Z: apple, bus, cricket, school, weather.", "Pick three objects around you and connect them in a story."], "prompt": "Chair, book and window become a one-minute story.", "homework": "Do A to J topics, 30 seconds each."}, {"title": "Count Your Speaking Minutes", "sub": "What you measure grows", "points": ["Track minutes spoken each day in a simple notebook.", "Aim for steady daily minutes before chasing perfection."], "prompt": "Ten minutes after breakfast and ten after dinner.", "homework": "Log 7 days of speaking minutes."}, {"title": "Slow Down to Sound Clear", "sub": "Pauses are powerful", "points": ["A calm pause is better than filling silence with noise.", "Speak in short groups of words with natural pauses."], "prompt": "Read a paragraph slowly, pausing at commas.", "homework": "Record and compare two speeds."}, {"title": "Questions Keep Conversation Alive", "sub": "Ask, listen, respond", "points": ["Good speakers ask simple follow-up questions.", "Use: Why? How? What happened next?"], "prompt": "Ask a friend about their weekend and follow up twice.", "homework": "Prepare 10 questions."}, {"title": "Stories Make You Memorable", "sub": "Beginning, middle, end", "points": ["Tell what happened, what went wrong, and how it ended.", "Personal stories are easier than abstract opinions."], "prompt": "Tell about a journey to Islamabad or your hometown.", "homework": "Tell a 3-minute story."}, {"title": "Pronunciation Through Rhythm", "sub": "Stress carries meaning", "points": ["English rhythm stresses important words: I WANT to LEARN.", "Clap the stressed words while speaking."], "prompt": "Practise: I teach STUDENTS in PAKISTAN and ABROAD.", "homework": "Mark stress in 10 sentences."}, {"title": "Vocabulary in Families", "sub": "Words travel together", "points": ["Learn groups: price, discount, receipt, change, cash.", "Use new words the same day in your own sentence."], "prompt": "At a bazaar, practise asking price and discount politely.", "homework": "Learn one word family daily."}, {"title": "Confidence in Public", "sub": "Short talks, big growth", "points": ["Prepare a one-minute talk on a topic you love.", "Stand, smile, breathe, and speak to one friendly face."], "prompt": "Talk about why mathematics matters in daily life.", "homework": "Give a 1-minute talk; record it."}, {"title": "English for Work and Teaching", "sub": "Useful professional lines", "points": ["Prepare lines for introducing yourself and your services.", "Clear simple English builds trust with students and clients."], "prompt": "I help students understand maths step by step.", "homework": "Write and rehearse your introduction."}, {"title": "Your 30-Day Speaking Plan", "sub": "Finish with a system", "points": ["Daily: listen 10, echo 10, speak 10, record 5 minutes.", "Review weekly: keep what works, change what does not."], "prompt": "Make a wall chart and tick each day with a green pen.", "homework": "Complete Day 1 today and log it."}];
-let li=+localStorage.getItem('esc_lesson')||0, si=0;
+let li=Math.min(19,+localStorage.getItem('esc_lesson')||0),si=0,dir=1,tapCount=0,highlightTimer=null;
 let done=JSON.parse(localStorage.getItem('esc_done')||'[]');
+const COLORS=['#ffd65c','#7dd3fc','#f9a8d4','#86efac','#fca5a5'];
+const PHRASES=['Say it aloud!','Great — again, louder!','Simple English is strong English.','Your voice is learning.','One more sentence!'];
+function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function words(text,start){return text.split(/\s+/).map((w,i)=>'<span class="word" data-w="'+(start+i)+'">'+esc(w)+'</span>').join(' ')}
+function reveal(text){return text.split(' ').map((w,i)=>'<span class="reveal" style="animation-delay:'+(i*0.07)+'s">'+esc(w)+'&nbsp;</span>').join('')}
+function doodle(){
+ const c=COLORS[li%5],c2=COLORS[(li+2)%5],n=li+1;
+ let scene='';
+ if(si===0)scene='<g class="rays" stroke="'+c+'" stroke-width="5" stroke-linecap="round"><path d="M200 18v22M128 42l16 16M272 42l-16 16M105 105h24M271 105h24"/></g><circle class="draw" cx="200" cy="105" r="58" fill="#ffffff18" stroke="'+c+'" stroke-width="6"/><rect class="float" x="182" y="62" width="36" height="66" rx="18" fill="'+c2+'" stroke="#fff" stroke-width="4"/><path class="draw2" d="M164 105a36 36 0 0 0 72 0M200 142v28M176 174h48" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path class="pulse" d="M118 82q-18 23 0 46M282 82q18 23 0 46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>';
+ else if(si===1)scene='<path class="draw" d="M200 62c-34-24-78-28-118-14v112c40-14 84-10 118 14 34-24 78-28 118-14V48c-40-14-84-10-118 14z" fill="#ffffff18" stroke="'+c+'" stroke-width="6" stroke-linejoin="round"/><path class="draw2" d="M200 62v112M112 78c22-6 44-4 64 6M112 108c22-6 44-4 64 6M224 84c20-10 42-12 64-6M224 114c20-10 42-12 64-6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g class="bounce"><circle cx="200" cy="42" r="24" fill="'+c2+'" stroke="#fff" stroke-width="4"/><path d="M200 28v18M188 38h24" stroke="#241847" stroke-width="5" stroke-linecap="round"/></g>';
+ else if(si===2)scene='<g class="pop"><path d="M62 48h150v78H112l-34 34v-34H62z" fill="'+c+'" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle class="bounce" cx="105" cy="87" r="9" fill="#241847"/><circle class="bounce" cx="137" cy="87" r="9" fill="#241847" style="animation-delay:.2s"/><circle class="bounce" cx="169" cy="87" r="9" fill="#241847" style="animation-delay:.4s"/></g><g class="pop" style="animation-delay:.25s"><path d="M205 105h145v70h-48v30l-36-30h-61z" fill="'+c2+'" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path class="draw2" d="M232 132h92M232 152h64" stroke="#241847" stroke-width="7" stroke-linecap="round"/></g><path class="draw" d="M48 190q76-34 152 0t152 0" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>';
+ else scene='<rect class="draw" x="118" y="34" width="164" height="158" rx="18" fill="#ffffff18" stroke="'+c+'" stroke-width="6"/><rect x="170" y="20" width="60" height="30" rx="12" fill="'+c2+'" stroke="#fff" stroke-width="4"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="draw2" d="M146 82l14 14 26-30"/><path d="M204 84h52"/><path class="draw2" d="M146 128l14 14 26-30"/><path d="M204 130h52"/><path d="M146 168h84"/></g><circle class="pulse" cx="308" cy="62" r="24" fill="none" stroke="'+c2+'" stroke-width="6"/><path d="M308 48v16l12 8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>';
+ return '<svg class="doodle" viewBox="0 0 400 220" role="img" aria-label="Animated doodle for lesson '+n+'" onclick="tapDoodle(event)">'+scene+'<text x="200" y="212" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">Lesson '+n+' • tap the doodle</text></svg>';
+}
 function slides(l){return[
-{k:'LESSON '+(li+1)+' OF 20',t:l.title,body:'<p><b>'+l.sub+'</b></p><p>Listen, repeat aloud, then practise with the timer.</p>'},
-{k:'LEARN',t:'Key ideas',body:'<ul>'+l.points.map(x=>'<li>'+x+'</li>').join('')+'</ul>'},
-{k:'SPEAK NOW',t:'Your turn',body:'<p>'+l.prompt+'</p><p>Start the timer and keep speaking. Simple English is welcome.</p>'},
-{k:'HOMEWORK',t:'Before next lesson',body:'<p>'+l.homework+'</p><p>Tick Complete lesson when finished.</p>'}]}
+{k:'LESSON '+(li+1)+' OF 20',t:l.title,lines:[l.sub,'Listen, repeat aloud, then practise with the timer.']},
+{k:'LEARN',t:'Key ideas',lines:l.points},
+{k:'SPEAK NOW',t:'Your turn',lines:[l.prompt,'Start the timer and keep speaking. Simple English is welcome.']},
+{k:'HOMEWORK',t:'Before next lesson',lines:[l.homework,'Tick Complete lesson when finished.']}]}
 function render(){
- const l=LESSONS[li], s=slides(l)[si];
- document.getElementById('slide').innerHTML='<div class="kicker">'+s.k+'</div><h2>'+s.t+'</h2>'+s.body;
- document.getElementById('slide').style.animation='none';void document.getElementById('slide').offsetWidth;document.getElementById('slide').style.animation='';
+ const l=LESSONS[li],s=slides(l)[si];let start=0;
+ const body=s.lines.map(line=>{const h='<p>'+words(line,start)+'</p>';start+=line.split(/\s+/).length;return h}).join('');
+ const el=document.getElementById('slide');
+ el.className='slide '+(dir>=0?'next':'prev');
+ el.innerHTML='<div class="kicker">'+s.k+' • SLIDE '+(si+1)+'/4</div><h2>'+reveal(s.t)+'</h2>'+doodle()+'<div id="narration">'+body+'</div><div class="tapPhrase" id="tapPhrase">Tap the doodle or button</div><button class="tapBtn" onclick="tapDoodle(event)">👆 Tap &amp; say it</button>';
  document.getElementById('list').innerHTML=LESSONS.map((x,i)=>'<button class="lesson '+(i==li?'active':'')+(done.includes(i)?' done':'')+'" onclick="go('+i+')">'+(i+1)+'. '+x.title+'</button>').join('');
  let pct=Math.round(done.length/20*100);
  document.getElementById('prog').style.width=pct+'%';
  document.getElementById('progText').textContent=done.length+' of 20 lessons complete ('+pct+'%) • Lesson '+(li+1)+', slide '+(si+1)+' of 4';
  localStorage.setItem('esc_lesson',li);
 }
-function go(i){stopSpeak();li=i;si=0;render()}
-function move(d){stopSpeak();si+=d;if(si>3){if(li<19){li++;si=0}else si=3}if(si<0){if(li>0){li--;si=3}else si=0}render()}
-function complete(){if(!done.includes(li))done.push(li);localStorage.setItem('esc_done',JSON.stringify(done));render()}
-function speak(){stopSpeak();const s=slides(LESSONS[li])[si];const text=s.t+'. '+s.body.replace(/<[^>]+>/g,' ');
+function tapDoodle(e){
+ const phrase=PHRASES[tapCount++%PHRASES.length];
+ document.getElementById('tapPhrase').textContent=phrase;
+ const slide=document.getElementById('slide');
+ for(let i=0;i<16;i++){const d=document.createElement('i');d.className='confetti';d.style.left=(35+Math.random()*30)+'%';d.style.top='38%';d.style.background=COLORS[i%5];d.style.setProperty('--x',(Math.random()*240-120)+'px');slide.appendChild(d);setTimeout(()=>d.remove(),1050)}
+ if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(phrase);u.lang='en-US';u.rate=1;speechSynthesis.speak(u)}
+}
+function go(i){stopSpeak();dir=i>=li?1:-1;li=i;si=0;render()}
+function move(d){stopSpeak();dir=d;si+=d;if(si>3){if(li<19){li++;si=0}else si=3}if(si<0){if(li>0){li--;si=3}else si=0}render()}
+function complete(){if(!done.includes(li))done.push(li);localStorage.setItem('esc_done',JSON.stringify(done));render();tapDoodle()}
+function clearHighlight(){document.querySelectorAll('.word.speaking').forEach(x=>x.classList.remove('speaking'));clearInterval(highlightTimer)}
+function speak(){
+ stopSpeak();const s=slides(LESSONS[li])[si],text=s.lines.join(' '),all=text.split(/\s+/);
  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=+document.getElementById('rate').value;
- const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('en'));if(v)u.voice=v;speechSynthesis.speak(u)}
-function pauseSpeak(){speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()}
-function stopSpeak(){if(window.speechSynthesis)speechSynthesis.cancel()}
-let timerInt;
-function startTimer(sec){stopTimer();let left=sec;const el=document.getElementById('timer');
- const show=()=>el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');show();
- timerInt=setInterval(()=>{left--;show();if(left<=0){stopTimer();el.textContent='Done ✓';try{new AudioContext().createOscillator()}catch(e){}}},1000)}
+ const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('en'));if(v)u.voice=v;
+ let boundary=false;
+ u.onboundary=e=>{if(e.charIndex==null)return;boundary=true;const idx=text.slice(0,e.charIndex).trim().split(/\s+/).filter(Boolean).length;highlight(idx)};
+ u.onend=clearHighlight;u.onerror=clearHighlight;
+ speechSynthesis.speak(u);
+ let idx=0;const ms=Math.max(220,430/u.rate);
+ highlightTimer=setInterval(()=>{if(!boundary)highlight(idx++);if(idx>all.length)clearInterval(highlightTimer)},ms);
+}
+function highlight(idx){document.querySelectorAll('.word').forEach(x=>x.classList.toggle('speaking',+x.dataset.w===idx))}
+function pauseSpeak(){if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause()}
+function stopSpeak(){clearHighlight();if(window.speechSynthesis)speechSynthesis.cancel()}
+let timerInt,totalSec=60;
+function startTimer(sec){stopTimer();totalSec=sec;let left=sec;const el=document.getElementById('timer'),ring=document.getElementById('ring');
+ const show=()=>{el.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');ring.style.strokeDashoffset=408*(1-left/totalSec)};show();
+ timerInt=setInterval(()=>{left--;show();if(left<=0){stopTimer();el.textContent='Done ✓';ring.style.strokeDashoffset=408}},1000)}
 function stopTimer(){clearInterval(timerInt)}
 document.addEventListener('keydown',e=>{if(e.key=='ArrowRight')move(1);if(e.key=='ArrowLeft')move(-1);if(e.key==' '){e.preventDefault();speak()}});
-if(window.innerWidth<=760)document.getElementById('lessonsBox').removeAttribute('open');render();
+if(window.innerWidth<=760)document.getElementById('lessonsBox').removeAttribute('open');
+render();
 </script></body></html>
