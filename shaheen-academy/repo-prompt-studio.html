@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepoPrompt Studio — Turn a Public GitHub Repo into a Build Prompt | Shaheen Academy</title>
+<meta name="description" content="Free tool by Dr. Saghir Ahmad: paste a public GitHub repository and generate a structured, template-based build prompt from its metadata, file tree and README. Copy or download as Markdown.">
+<meta property="og:title" content="RepoPrompt Studio — GitHub Repo to Build Prompt">
+<meta property="og:description" content="Paste owner/repo, fetch public GitHub data, and generate an honest starting brief for Cursor, Claude Code, Codex or any AI coding tool.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#0b1020;--panel:#121a33;--panel2:#182242;--text:#eef2ff;--muted:#aab6d8;--accent:#f5c542;--accent2:#4cc9f0;--border:#2a3766;--ok:#51e6a8;--err:#ff7b8a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 20% -10%,#22306b,transparent),var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent2)}header,main,footer{max-width:1080px;margin:auto;padding:20px}
+nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:20px}.brand span{color:var(--accent)}
+nav .links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:28px 0 10px}h1 em{color:var(--accent);font-style:normal}
+.lead{color:var(--muted);font-size:18px;max-width:760px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+label{font-weight:700;display:block;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--border);background:#0d1430;color:var(--text);font-size:16px}
+textarea{min-height:420px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;white-space:pre-wrap}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:15px;background:var(--accent);color:#1a1400}
+button.secondary{background:#24305e;color:var(--text);border:1px solid var(--border)}button:disabled{opacity:.55;cursor:wait}
+.chip{display:inline-block;margin:4px 6px 0 0;padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:#0d1430;color:var(--muted);font-size:13px;cursor:pointer}
+.chip:hover{color:var(--text);border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.stat{background:#0d1430;border:1px solid var(--border);border-radius:14px;padding:14px}.stat b{font-size:22px;display:block}.stat span{color:var(--muted);font-size:13px}
+pre{background:#070b1a;border:1px solid var(--border);border-radius:14px;padding:14px;overflow:auto;max-height:320px;white-space:pre-wrap;word-break:break-word}
+.muted{color:var(--muted)}.small{font-size:13px}.status{min-height:24px;margin-top:10px}.err{color:var(--err)}.ok{color:var(--ok)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.hidden{display:none}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--border);margin-top:30px}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Main">
+<div class="brand">RepoPrompt <span>Studio</span></div>
+<div class="links">
+<a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a>
+<a href="https://cal.com/saghir-ahmad-diokko">Book a Session</a>
+<a href="https://drsahmad.github.io/mindfuldesignes.html">Mindful Designes</a>
+</div>
+</nav>
+<h1>Turn a public GitHub repo into a <em>build prompt</em>.</h1>
+<p class="lead">Paste a repository. This free tool fetches its public metadata, root file tree and README from the GitHub API, then builds a structured starting brief you can paste into your AI coding tool.</p>
+<p class="muted small">Honest note: the prompt is <strong>template-generated locally in your browser</strong> from fetched data — it is not written by an LLM, and it is a starting brief, not an exact clone. Always respect the original repository licence.</p>
+</header>
+
+<main>
+<section class="card" aria-labelledby="tool-h">
+<h2 id="tool-h">1. Choose a repository</h2>
+<form id="form">
+<label for="repo">GitHub URL or owner/repo</label>
+<div class="row">
+<input id="repo" name="repo" placeholder="e.g. facebook/react or https://github.com/facebook/react" autocomplete="off" required>
+<button id="go" type="submit">Generate Prompt</button>
+</div>
+<div aria-label="Examples">
+<button type="button" class="chip" data-ex="facebook/react">facebook/react</button>
+<button type="button" class="chip" data-ex="microsoft/vscode">microsoft/vscode</button>
+<button type="button" class="chip" data-ex="vuejs/core">vuejs/core</button>
+<button type="button" class="chip" data-ex="torvalds/linux">torvalds/linux</button>
+</div>
+<div class="grid">
+<div><label for="style">Prompt length</label>
+<select id="style"><option value="detailed">Detailed</option><option value="short">Short</option></select></div>
+<div><label for="target">Target tool</label>
+<select id="target"><option value="generic">Generic AI coding tool</option><option value="Cursor">Cursor</option><option value="Claude Code">Claude Code</option><option value="Codex">Codex</option></select></div>
+<div><label for="tree">File tree</label>
+<select id="tree"><option value="yes">Include root file tree</option><option value="no">Exclude file tree</option></select></div>
+</div>
+</form>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+</section>
+
+<section id="summary" class="card hidden" aria-labelledby="sum-h">
+<h2 id="sum-h">2. Repository summary</h2>
+<div id="repoHead"></div>
+<div class="stats" id="stats"></div>
+<h3>Root files</h3><div id="files"></div>
+<h3>README preview</h3><pre id="readmePreview">No README loaded.</pre>
+</section>
+
+<section id="outputCard" class="card hidden" aria-labelledby="out-h">
+<h2 id="out-h">3. Your build prompt</h2>
+<label for="output">Generated prompt (editable)</label>
+<textarea id="output"></textarea>
+<div class="actions">
+<button type="button" id="copyBtn">Copy Prompt</button>
+<button type="button" class="secondary" id="dlMd">Download .md</button>
+<button type="button" class="secondary" id="dlTxt">Download .txt</button>
+<button type="button" class="secondary" id="shareBtn">Copy Share Link</button>
+</div>
+<p id="copyStatus" class="status" aria-live="polite"></p>
+</section>
+
+<section class="card" aria-labelledby="hist-h">
+<h2 id="hist-h">Recent repositories</h2>
+<div id="history"><p class="muted">None yet. Generated repositories will appear here on this device.</p></div>
+<div class="actions"><button type="button" class="secondary" id="clearHist">Clear History</button></div>
+</section>
+
+<section class="card">
+<h2>How it works</h2>
+<ol>
+<li>Your browser calls the public GitHub API for repository metadata, root contents and README.</li>
+<li>Headings and bullet points are extracted from the README; language, topics and files suggest the stack.</li>
+<li>A structured template turns that evidence into purpose, features, requirements, constraints and acceptance tests.</li>
+</ol>
+<p class="muted">Private repositories cannot be fetched. GitHub limits unauthenticated API use (about 60 requests/hour per IP), so a rate-limit message means wait and try again. No data is sent anywhere except GitHub's public API.</p>
+</section>
+</main>
+
+<footer>
+<p>RepoPrompt Studio by Dr. Saghir Ahmad — <a href="https://drsahmad.github.io/shaheen-academy/">Shaheen Academy</a> · <a href="https://cal.com/saghir-ahmad-diokko">Cal.com booking</a> · <a href="https://drsahmad.github.io/mindfuldesignes.html">Mindful Designes</a></p>
+<p>Learn by studying structure, then build your own original version. Check each repository's licence before reusing code.</p>
+</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function parseRepo(v){
+  v=String(v||"").trim();
+  v=v.replace(/^git@github\.com:/i,"").replace(/\.git$/i,"");
+  let m=v.match(/github\.com\/([^\/\s]+)\/([^\/\s#?]+)/i);
+  if(m)return{owner:m[1],repo:m[2].replace(/\.git$/i,"")};
+  m=v.match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/);
+  if(m)return{owner:m[1],repo:m[2]};
+  return null;
+}
+async function gh(path,accept){
+  const r=await fetch("https://api.github.com"+path,{headers:{"Accept":accept||"application/vnd.github+json"}});
+  if(r.status===403||r.status===429)throw new Error("GitHub API rate limit reached for unauthenticated requests. Please wait a while and try again.");
+  if(r.status===404)throw new Error("Repository not found. It may be private, renamed, or the owner/repo may be misspelled.");
+  if(!r.ok)throw new Error("GitHub API error ("+r.status+"). Please try again later.");
+  return r;
+}
+function cleanMd(s){
+  return s.replace(/!\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1")
+    .replace(/<[^>]+>/g," ").replace(/[`*_>#]/g,"").replace(/\s+/g," ").trim();
+}
+function extract(readme){
+  const lines=String(readme||"").split(/\r?\n/);
+  const headings=[],bullets=[];
+  for(const raw of lines){
+    const line=raw.trim();
+    let m=line.match(/^#{1,3}\s+(.+)/);
+    if(m){const h=cleanMd(m[1]);if(h&&h.length<90&&!/^(contents|table of contents|license|contributing)$/i.test(h))headings.push(h);continue;}
+    m=line.match(/^[-*+]\s+(.+)/);
+    if(m){const b=cleanMd(m[1]);if(b&&b.length>12&&b.length<180)bullets.push(b);}
+  }
+  return{headings:[...new Set(headings)].slice(0,14),bullets:[...new Set(bullets)].slice(0,16)};
+}
+function inferStack(meta,files){
+  const names=files.map(f=>f.name.toLowerCase());const stack=[];
+  if(meta.language)stack.push(meta.language);
+  const map={"package.json":"Node.js / JavaScript ecosystem","tsconfig.json":"TypeScript","requirements.txt":"Python","pyproject.toml":"Python","cargo.toml":"Rust","go.mod":"Go","composer.json":"PHP","gemfile":"Ruby","pom.xml":"Java / Maven","build.gradle":"Java / Gradle","dockerfile":"Docker","docker-compose.yml":"Docker Compose","index.html":"Static HTML/CSS/JavaScript"};
+  for(const n of names)if(map[n]&&!stack.includes(map[n]))stack.push(map[n]);
+  (meta.topics||[]).slice(0,8).forEach(t=>{if(!stack.includes(t))stack.push(t);});
+  return stack;
+}
+function buildPrompt(meta,files,readme,opts){
+  const {headings,bullets}=extract(readme);
+  const stack=inferStack(meta,files);
+  const purpose=meta.description||headings[0]||"A software project described in its README (review the README before building).";
+  const lic=meta.license?meta.license.spdx_id||meta.license.name:"No licence detected — do not copy code; build an original implementation and check rights first.";
+  const fileList=files.slice(0,60).map(f=>(f.type==="dir"?"[dir] ":"")+f.name).join("\n");
+  const feats=(bullets.length?bullets:headings).slice(0,opts.style==="short"?6:14);
+  const targetLine=opts.target==="generic"?"your AI coding tool":opts.target;
+  let p="";
+  p+="# Build Brief: an original project inspired by "+meta.full_name+"\n\n";
+  p+="Paste this brief into "+targetLine+". It was template-generated from public GitHub metadata, the root file tree and README headings/bullets — not by an LLM. Treat it as a starting brief, verify details against the original README, and write original code.\n\n";
+  p+="## Purpose\n"+purpose+"\n\n";
+  p+="## Source reference\n- Repository: "+meta.html_url+"\n- Licence: "+lic+"\n";
+  if(meta.homepage)p+="- Homepage: "+meta.homepage+"\n";
+  p+="- Primary language: "+(meta.language||"not reported")+"\n";
+  if(meta.topics&&meta.topics.length)p+="- Topics: "+meta.topics.join(", ")+"\n";
+  p+="\n## Likely audience\nInfer cautiously from the purpose above: users who need this capability, plus developers who will maintain it. Confirm the audience before adding accounts, payments or admin features.\n\n";
+  p+="## Features to build\n";
+  p+=feats.length?feats.map(f=>"- "+f).join("\n")+"\n":"- Core workflow described in the README purpose\n- Clean, responsive user interface\n- Clear empty, loading and error states\n";
+  if(headings.length&&opts.style==="detailed")p+="\n## README sections to cover\n"+headings.map(h=>"- "+h).join("\n")+"\n";
+  p+="\n## Suggested stack\n"+(stack.length?stack.map(s=>"- "+s).join("\n"):"- Choose a simple, maintainable stack suited to the purpose")+"\n";
+  if(opts.tree==="yes")p+="\n## Root file structure (reference only)\n```\n"+(fileList||"(no root files returned)")+"\n```\nUse this to understand organisation; do not copy file contents unless the licence allows it.\n";
+  p+="\n## Requirements\n- Build an original implementation with your own name, branding and wording.\n- Make the main workflow work end to end before adding extras.\n- Handle invalid input, empty states and network/API errors honestly.\n- Make it responsive and keyboard accessible.\n- Add a README with setup, usage and licence notes.\n";
+  if(opts.style==="detailed")p+="- Keep secrets out of client code and the repository.\n- Prefer small, testable modules over one large file where practical.\n- Document any third-party APIs, rate limits and costs.\n";
+  p+="\n## Constraints\n- Respect the source licence: "+lic+"\n- Do not claim features that are only demos or placeholders.\n- Do not copy logos, screenshots, copy or code unless the licence clearly permits it.\n";
+  p+="\n## Acceptance tests\n- [ ] A new user can complete the main workflow without instructions from the developer.\n- [ ] Invalid or empty input shows a clear, honest message.\n- [ ] The layout works on a small mobile screen and a desktop screen.\n- [ ] README setup steps work from a clean checkout.\n- [ ] No copied branding or unlicensed code is present.\n";
+  if(opts.style==="detailed")p+="- [ ] Keyboard-only navigation reaches every control.\n- [ ] Errors from external APIs are shown, not hidden.\n- [ ] Tests or a manual test checklist cover the main workflow.\n";
+  p+="\nStart by summarising your plan, then build step by step and verify each acceptance test.\n";
+  return p;
+}
+function saveHistory(full){
+  let h=[];try{h=JSON.parse(localStorage.getItem("rps-history")||"[]");}catch(e){}
+  h=[full,...h.filter(x=>x!==full)].slice(0,8);
+  try{localStorage.setItem("rps-history",JSON.stringify(h));}catch(e){}
+  renderHistory();
+}
+function renderHistory(){
+  let h=[];try{h=JSON.parse(localStorage.getItem("rps-history")||"[]");}catch(e){}
+  $("history").innerHTML=h.length?h.map(x=>'<button type="button" class="chip" data-hist="'+esc(x)+'">'+esc(x)+'</button>').join(""):'<p class="muted">None yet. Generated repositories will appear here on this device.</p>';
+  document.querySelectorAll("[data-hist]").forEach(b=>b.onclick=()=>{$("repo").value=b.dataset.hist;$("form").requestSubmit();});
+}
+let currentFull="";
+async function generate(ev){
+  if(ev)ev.preventDefault();
+  const parsed=parseRepo($("repo").value);
+  const st=$("status");
+  if(!parsed){st.innerHTML='<span class="err">Please enter a valid GitHub URL or owner/repo, for example facebook/react.</span>';return;}
+  const full=parsed.owner+"/"+parsed.repo;currentFull=full;
+  $("go").disabled=true;st.textContent="Fetching public data for "+full+" from GitHub…";
+  try{
+    const meta=await (await gh("/repos/"+encodeURIComponent(parsed.owner)+"/"+encodeURIComponent(parsed.repo))).json();
+    let files=[];try{files=await (await gh("/repos/"+meta.full_name+"/contents")).json();if(!Array.isArray(files))files=[];}catch(e){files=[];}
+    let readme="";
+    try{readme=await (await gh("/repos/"+meta.full_name+"/readme","application/vnd.github.raw+json")).text();}
+    catch(e){readme="";}
+    const opts={style:$("style").value,target:$("target").value,tree:$("tree").value};
+    $("output").value=buildPrompt(meta,files,readme,opts);
+    $("repoHead").innerHTML="<h3><a href=\""+esc(meta.html_url)+"\" target=\"_blank\" rel=\"noopener\">"+esc(meta.full_name)+"</a></h3><p class=\"muted\">"+esc(meta.description||"No description provided.")+"</p>";
+    const lic=meta.license?(meta.license.spdx_id||meta.license.name):"None detected";
+    $("stats").innerHTML=
+      [["Stars",meta.stargazers_count],["Forks",meta.forks_count],["Language",meta.language||"—"],["Licence",lic],["Open issues",meta.open_issues_count],["Default branch",meta.default_branch||"—"]]
+      .map(x=>'<div class="stat"><b>'+esc(x[1])+'</b><span>'+esc(x[0])+'</span></div>').join("")+
+      (meta.topics&&meta.topics.length?'<div class="stat"><b style="font-size:15px">'+esc(meta.topics.join(", "))+'</b><span>Topics</span></div>':"")+
+      (meta.homepage?'<div class="stat"><b style="font-size:15px"><a href="'+esc(meta.homepage)+'" target="_blank" rel="noopener">Visit</a></b><span>Homepage</span></div>':"");
+    $("files").innerHTML=files.length?files.slice(0,80).map(f=>'<span class="chip">'+esc((f.type==="dir"?"📁 ":"")+f.name)+'</span>').join(""):'<p class="muted">No root files returned.</p>';
+    $("readmePreview").textContent=readme?readme.slice(0,4000)+(readme.length>4000?"\n\n… truncated preview …":""):"No README found for this repository. The prompt was generated from metadata and file names only.";
+    $("summary").classList.remove("hidden");$("outputCard").classList.remove("hidden");
+    const url=new URL(location.href);url.searchParams.set("repo",full);history.replaceState(null,"",url);
+    saveHistory(full);
+    st.innerHTML='<span class="ok">Prompt generated for '+esc(full)+'.</span>';
+    $("outputCard").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){
+    st.innerHTML='<span class="err">'+esc(e.message||"Something went wrong. Please try again.")+'</span>';
+  }finally{$("go").disabled=false;}
+}
+function download(name,text){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));
+  a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$("form").addEventListener("submit",generate);
+document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("repo").value=b.dataset.ex;$("form").requestSubmit();});
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("output").value);$("copyStatus").textContent="Prompt copied.";}catch(e){$("output").select();document.execCommand("copy");$("copyStatus").textContent="Prompt copied.";}};
+$("dlMd").onclick=()=>download((currentFull||"repo").replace("/","-")+"-build-prompt.md",$("output").value);
+$("dlTxt").onclick=()=>download((currentFull||"repo").replace("/","-")+"-build-prompt.txt",$("output").value);
+$("shareBtn").onclick=async()=>{const u=location.origin+location.pathname+"?repo="+encodeURIComponent(currentFull);try{await navigator.clipboard.writeText(u);$("copyStatus").textContent="Share link copied: "+u;}catch(e){$("copyStatus").textContent=u;}};
+$("clearHist").onclick=()=>{try{localStorage.removeItem("rps-history");}catch(e){}renderHistory();};
+["style","target","tree"].forEach(id=>$(id).addEventListener("change",()=>{if(currentFull&&!$("outputCard").classList.contains("hidden"))generate();}));
+renderHistory();
+const q=new URLSearchParams(location.search).get("repo");
+if(q){$("repo").value=q;generate();}
+</script>
+</body>
+</html>
