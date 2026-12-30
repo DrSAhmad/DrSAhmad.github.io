@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindful ASO Planner — Plan Your App Store Listing Honestly</title>
+<meta name="description" content="A free, original ASO planner: score your own keywords, check title and description lengths, audit your listing, track competitors you research yourself, and generate a 30-day action plan. No fake store data, no ranking promises.">
+<style>
+:root{--emerald:#06392b;--emerald2:#0a5c44;--gold:#c9a24b;--gold2:#e8c877;--purple:#3b1454;--cream:#fdf8ec;--ink:#17211c;--muted:#5b6a62;--card:#ffffff;--line:#e5dcc4;--bad:#b3261e;--ok:#0a7a4b;--warn:#b26a00}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(180deg,#f7f1dd,#fdf8ec 40%,#f3ecd7)}
+a{color:var(--emerald2)}
+header{background:radial-gradient(900px 420px at 50% -80px,#146b4f,var(--emerald) 60%,#04231a);color:var(--cream);text-align:center;padding:54px 18px 44px;border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:14px;border:1px solid rgba(201,162,75,.55);border-radius:190px 190px 18px 18px;pointer-events:none}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--gold2);font-family:Arial,sans-serif}
+h1{font-size:clamp(34px,7vw,62px);margin:10px 0 4px;line-height:1.05}
+h1 .gold{color:var(--gold2)}
+.sub{font-size:clamp(16px,2.6vw,21px);color:#f0e6c8;max-width:760px;margin:8px auto}
+.badge{display:inline-block;margin-top:14px;padding:7px 16px;border:1px solid var(--gold);border-radius:999px;font-family:Arial,sans-serif;font-size:13px;color:var(--gold2)}
+main{max-width:1080px;margin:0 auto;padding:26px 16px 60px}
+.notice{background:#fff7df;border:1px solid var(--gold);border-left:6px solid var(--gold);border-radius:12px;padding:14px 18px;font-size:15px;margin-bottom:22px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:0 8px 26px rgba(6,57,43,.08)}
+h2{margin:0 0 6px;color:var(--emerald);font-size:26px}
+h2 .n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--emerald);color:var(--gold2);align-items:center;justify-content:center;font-size:17px;margin-right:10px;vertical-align:middle}
+.lead{color:var(--muted);margin:0 0 16px;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+label{font-family:Arial,sans-serif;font-size:13px;font-weight:bold;color:var(--emerald);display:block;margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfc4a3;border-radius:10px;font-size:15px;font-family:Arial,sans-serif;background:#fffdf6}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+textarea{min-height:84px;resize:vertical}
+.count{font-family:Arial,sans-serif;font-size:12.5px;margin-top:4px;color:var(--muted)}
+.count.over{color:var(--bad);font-weight:bold}.count.ok{color:var(--ok)}
+button{background:linear-gradient(180deg,var(--emerald2),var(--emerald));color:#fff;border:1px solid var(--gold);padding:12px 20px;border-radius:999px;font-size:15px;font-family:Arial,sans-serif;font-weight:bold;cursor:pointer;margin:6px 6px 6px 0}
+button:hover{filter:brightness(1.12)}
+button.secondary{background:#fff;color:var(--emerald)}
+button.small{padding:6px 13px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;margin-top:12px}
+th{background:var(--emerald);color:var(--gold2);text-align:left;padding:10px}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+.score{font-weight:bold;color:var(--emerald2)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:bold}
+.pill.high{background:#dff3e7;color:var(--ok)}.pill.mid{background:#fdf0d3;color:var(--warn)}.pill.low{background:#fbe3e1;color:var(--bad)}
+.check{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.check input{width:auto;margin-top:4px;transform:scale(1.25)}
+.meter{height:18px;background:#eee4c8;border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.meter>div{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--emerald2),var(--gold));transition:width .4s}
+.big{font-size:34px;color:var(--emerald);font-weight:bold}
+pre{white-space:pre-wrap;background:#0b2e23;color:#f5eccf;border-radius:14px;padding:18px;font-size:14.5px;line-height:1.55;max-height:560px;overflow:auto}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 16px 40px}
+.wave{height:10px;background:linear-gradient(90deg,var(--emerald),var(--purple),var(--gold),var(--emerald2));border-radius:999px;margin:0 0 22px}
+@media(max-width:640px){section{padding:18px 14px}table{font-size:12.5px}th,td{padding:7px 5px}}
+@media print{button,.no-print{display:none}section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">Mindful Designes · Original Planner</div>
+<h1>Mindful <span class="gold">ASO</span> Planner</h1>
+<p class="sub">Plan your App Store and Google Play listing with your own research — keywords, titles, screenshots, competitors and a 30-day action plan.</p>
+<span class="badge">Honest planner · No fake store data · No ranking promises</span>
+</header>
+<main>
+<div class="notice"><strong>Please read first:</strong> This is a planning tool, not a data service. It does <strong>not</strong> fetch live App Store or Google Play data, does not estimate any app's revenue or downloads, and cannot guarantee rankings or installs. Every score below comes only from numbers <em>you</em> enter from your own research. Always confirm current rules and limits in App Store Connect and Play Console before you submit.</div>
+<div class="wave"></div>
+
+<section id="profile">
+<h2><span class="n">1</span>Your App Profile</h2>
+<p class="lead">Start with who the app is for. Every later step uses this.</p>
+<div class="grid">
+<div><label for="appName">App name</label><input id="appName" placeholder="e.g. Focus Garden"></div>
+<div><label for="store">Store</label><select id="store"><option>Google Play</option><option>Apple App Store</option><option>Both</option></select></div>
+<div><label for="category">Category</label><input id="category" placeholder="e.g. Education, Health, Productivity"></div>
+<div><label for="country">Main country / language</label><input id="country" placeholder="e.g. Pakistan / English + Urdu"></div>
+<div><label for="audience">Who is it for?</label><input id="audience" placeholder="e.g. Students preparing for exams"></div>
+<div><label for="benefit">One main benefit</label><input id="benefit" placeholder="e.g. Revise in 10 calm minutes a day"></div>
+</div>
+</section>
+
+<section id="keywords">
+<h2><span class="n">2</span>Keyword Planner</h2>
+<p class="lead">Add keywords from your own research (store search suggestions, your users' words, competitor listings you read yourself). Rate each 1–10. Score = relevance × 5 + search interest × 3 + (11 − difficulty) × 2, out of 100. It is a sorting aid, not store data.</p>
+<div class="grid">
+<div><label for="kw">Keyword / phrase</label><input id="kw" placeholder="e.g. maths practice app"></div>
+<div><label for="kwRel">Relevance to your app (1–10)</label><input id="kwRel" type="number" min="1" max="10" value="8"></div>
+<div><label for="kwVol">Search interest, your estimate (1–10)</label><input id="kwVol" type="number" min="1" max="10" value="6"></div>
+<div><label for="kwDiff">Difficulty, your estimate (1–10)</label><input id="kwDiff" type="number" min="1" max="10" value="5"></div>
+</div>
+<button onclick="addKeyword()">Add keyword</button>
+<button class="secondary" onclick="seedKeywords()">Try example keywords</button>
+<div id="kwTable"></div>
+<p class="count" id="kwHint">Tip: favour relevant, medium-interest, lower-difficulty phrases first. One clear phrase per screenshot caption works better than stuffing.</p>
+</section>
+
+<section id="listing">
+<h2><span class="n">3</span>Title &amp; Description Checker</h2>
+<p class="lead">Character counters for the common limits. Limits change — confirm in your store console.</p>
+<div class="grid">
+<div><label for="title">App title (30 characters)</label><input id="title" maxlength="60" placeholder="App name + main keyword"><div class="count" id="titleCount"></div></div>
+<div><label for="subtitle">Apple subtitle / Play short description</label><input id="subtitle" maxlength="120" placeholder="One clear benefit line"><div class="count" id="subtitleCount"></div></div>
+</div>
+<div style="margin-top:14px"><label for="shortDesc">Google Play short description (80 characters)</label><input id="shortDesc" maxlength="140"><div class="count" id="shortCount"></div></div>
+<div style="margin-top:14px"><label for="fullDesc">Full description draft (Google Play 4,000 characters)</label><textarea id="fullDesc" placeholder="First two lines: who it helps and the main benefit. Then features as short lines. End with a calm call to action. No keyword stuffing, no claims you cannot prove."></textarea><div class="count" id="fullCount"></div></div>
+<div style="margin-top:14px"><label for="appleKw">Apple keyword field (100 characters, comma-separated, no spaces needed)</label><input id="appleKw" maxlength="160" placeholder="maths,practice,exam,revision"><div class="count" id="appleKwCount"></div></div>
+<button onclick="suggestTitle()">Suggest title options from my profile</button>
+<div id="titleIdeas"></div>
+</section>
+
+<section id="competitors">
+<h2><span class="n">4</span>Competitor Tracker (your own research)</h2>
+<p class="lead">Record only what you personally observe on public listings: their title words, screenshot style, rating shown, and one gap you can serve better. Do not copy their text, icon or screenshots.</p>
+<div class="grid">
+<div><label for="compName">Competitor app</label><input id="compName" placeholder="App name you looked at"></div>
+<div><label for="compWords">Title words they use</label><input id="compWords" placeholder="e.g. quiz, offline, class 10"></div>
+<div><label for="compGap">Gap / weakness you noticed</label><input id="compGap" placeholder="e.g. No Urdu support, cluttered screenshots"></div>
+<div><label for="compIdea">Your honest difference</label><input id="compIdea" placeholder="e.g. Calm design, works offline"></div>
+</div>
+<button onclick="addCompetitor()">Add competitor</button>
+<div id="compTable"></div>
+</section>
+
+<section id="audit">
+<h2><span class="n">5</span>Listing Audit Checklist</h2>
+<p class="lead">Tick only what is truly done. Your score is a readiness guide, not a store grade.</p>
+<div id="checks"></div>
+<div class="meter"><div id="auditBar"></div></div>
+<div><span class="big" id="auditScore">0%</span> <span id="auditMsg" class="count"></span></div>
+</section>
+
+<section id="plan">
+<h2><span class="n">6</span>Your 30-Day ASO Action Plan</h2>
+<p class="lead">Generated from your profile, top keywords, competitors and audit gaps. Small, steady, honest steps.</p>
+<button onclick="buildPlan()">Generate my 30-day plan</button>
+<button class="secondary" onclick="copyPlan()">Copy plan</button>
+<button class="secondary" onclick="downloadPlan()">Download plan (.txt)</button>
+<button class="secondary no-print" onclick="window.print()">Print / save PDF</button>
+<pre id="planOut">Fill in sections 1–5, then generate your plan here.</pre>
+</section>
+
+<section>
+<h2><span class="n">7</span>Save &amp; Continue Later</h2>
+<p class="lead">Your entries save in this browser on this device only. Nothing is uploaded.</p>
+<button onclick="saveAll(true)">Save now</button>
+<button class="secondary" onclick="clearAll()">Clear everything</button>
+<p class="count" id="saveMsg"></p>
+</section>
+</main>
+<footer>
+Mindful ASO Planner · An original planning tool by Mindful Designes<br>
+Planner only — no live store data, no revenue estimates, no ranking or install guarantees. Confirm all store rules in App Store Connect / Play Console.
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+let keywords=[],competitors=[];
+const AUDIT=[
+"Title contains app name + one clear keyword, within limit",
+"Subtitle / short description states one benefit, no hype",
+"First two description lines say who it helps and why",
+"Icon is simple, readable at small size, original artwork",
+"First screenshot shows the main benefit with a short caption",
+"Screenshots use your own app screens, no copied competitor art",
+"Preview video (if any) shows real app use in first 5 seconds",
+"Keywords come from real user words, no stuffing or rival brand names",
+"Category and age rating are accurate",
+"Privacy policy link works and matches what the app collects",
+"Support email / contact is monitored",
+"Review replies are calm, honest and within store policy",
+"Listing checked on a real phone, light and dark mode",
+"Localisation checked by a fluent speaker, not machine-only",
+"No claim in the listing that you cannot prove"
+];
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function clamp10(v){v=parseInt(v,10);if(isNaN(v))return 5;return Math.max(1,Math.min(10,v))}
+function kwScore(k){return k.rel*5+k.vol*3+(11-k.diff)*2}
+function addKeyword(){
+ const name=$("kw").value.trim();if(!name){alert("Type a keyword first.");return}
+ keywords.push({name,rel:clamp10($("kwRel").value),vol:clamp10($("kwVol").value),diff:clamp10($("kwDiff").value)});
+ $("kw").value="";renderKeywords();saveAll(false);
+}
+function seedKeywords(){
+ [["maths practice app",9,7,6],["exam revision planner",8,6,5],["offline study app",7,5,4],["urdu learning app",8,5,3]].forEach(a=>keywords.push({name:a[0],rel:a[1],vol:a[2],diff:a[3]}));
+ renderKeywords();saveAll(false);
+}
+function delKeyword(i){keywords.splice(i,1);renderKeywords();saveAll(false)}
+function renderKeywords(){
+ if(!keywords.length){$("kwTable").innerHTML="";return}
+ const rows=[...keywords].map((k,i)=>({...k,i,s:kwScore(k)})).sort((a,b)=>b.s-a.s)
+ .map(k=>`<tr><td><strong>${esc(k.name)}</strong></td><td>${k.rel}</td><td>${k.vol}</td><td>${k.diff}</td><td class="score">${k.s}/100</td><td><span class="pill ${k.s>=70?"high":k.s>=50?"mid":"low"}">${k.s>=70?"Prioritise":k.s>=50?"Test later":"Low priority"}</span></td><td><button class="small secondary" onclick="delKeyword(${k.i})">Remove</button></td></tr>`).join("");
+ $("kwTable").innerHTML=`<table><tr><th>Keyword</th><th>Relevance</th><th>Interest</th><th>Difficulty</th><th>Score</th><th>Guide</th><th></th></tr>${rows}</table>`;
+}
+function addCompetitor(){
+ const name=$("compName").value.trim();if(!name){alert("Type the competitor app name first.");return}
+ competitors.push({name,words:$("compWords").value.trim(),gap:$("compGap").value.trim(),idea:$("compIdea").value.trim()});
+ ["compName","compWords","compGap","compIdea"].forEach(id=>$(id).value="");
+ renderCompetitors();saveAll(false);
+}
+function delCompetitor(i){competitors.splice(i,1);renderCompetitors();saveAll(false)}
+function renderCompetitors(){
+ if(!competitors.length){$("compTable").innerHTML="";return}
+ $("compTable").innerHTML=`<table><tr><th>App</th><th>Their title words</th><th>Gap you noticed</th><th>Your honest difference</th><th></th></tr>${
+ competitors.map((c,i)=>`<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.words)}</td><td>${esc(c.gap)}</td><td>${esc(c.idea)}</td><td><button class="small secondary" onclick="delCompetitor(${i})">Remove</button></td></tr>`).join("")}</table>`;
+}
+function counter(inputId,outId,limit,label){
+ const el=$(inputId),out=$(outId);const n=el.value.length;
+ out.textContent=`${n} / ${limit} characters — ${label}`+(n>limit?` — ${n-limit} over, shorten it.`:" — within limit.");
+ out.className="count "+(n>limit?"over":"ok");
+}
+function counters(){
+ counter("title","titleCount",30,"Apple & Play title");
+ counter("subtitle","subtitleCount",30,"Apple subtitle (Play short description is 80, below)");
+ counter("shortDesc","shortCount",80,"Play short description");
+ counter("fullDesc","fullCount",4000,"Play full description");
+ counter("appleKw","appleKwCount",100,"Apple keyword field");
+}
+function suggestTitle(){
+ const name=$("appName").value.trim()||"Your App",benefit=$("benefit").value.trim(),aud=$("audience").value.trim();
+ const top=[...keywords].sort((a,b)=>kwScore(b)-kwScore(a))[0];
+ const ideas=[
+  `${name}: ${top?top.name:"main keyword"}`,
+  `${name} — ${benefit||"one clear benefit"}`,
+  `${name} for ${aud||"your audience"}`
+ ].map(t=>{const c=t.length;return `<div class="check"><div><strong>${esc(t)}</strong><div class="count ${c>30?"over":"ok"}">${c}/30 characters${c>30?" — shorten before use":""}</div></div></div>`}).join("");
+ $("titleIdeas").innerHTML="<p class='lead' style='margin-top:14px'>Options to edit — check trademark and store rules before using any title:</p>"+ideas;
+}
+function renderAudit(){
+ $("checks").innerHTML=AUDIT.map((t,i)=>`<label class="check" style="font-weight:normal;color:var(--ink)"><input type="checkbox" id="chk${i}" onchange="auditScore();saveAll(false)"><span>${t}</span></label>`).join("");
+ auditScore();
+}
+function auditScore(){
+ const done=AUDIT.filter((_,i)=>$("chk"+i)&&$("chk"+i).checked).length;
+ const pct=Math.round(done/AUDIT.length*100);
+ $("auditBar").style.width=pct+"%";$("auditScore").textContent=pct+"%";
+ $("auditMsg").textContent=`${done} of ${AUDIT.length} done. `+(pct===100?"Ready for a careful final check in your store console.":pct>=70?"Nearly there — finish the gaps below in your plan.":pct>=40?"Good start — work through the unticked items.":"Begin with title, icon and first screenshot.");
+ return {done,pct,missing:AUDIT.filter((_,i)=>!($("chk"+i)&&$("chk"+i).checked))};
+}
+function buildPlan(){
+ const name=$("appName").value.trim()||"Your app",store=$("store").value,cat=$("category").value.trim()||"your category",
+ country=$("country").value.trim()||"your main country",aud=$("audience").value.trim()||"your audience",
+ benefit=$("benefit").value.trim()||"its main benefit";
+ const top=[...keywords].sort((a,b)=>kwScore(b)-kwScore(a)).slice(0,5);
+ const audit=auditScore();
+ const lines=[];
+ lines.push(`MINDFUL ASO PLAN — ${name}`);
+ lines.push(`Store: ${store} | Category: ${cat} | Market: ${country}`);
+ lines.push(`Audience: ${aud} | Main benefit: ${benefit}`);
+ lines.push(`Listing audit today: ${audit.pct}% (${audit.done}/${AUDIT.length})`);
+ lines.push("");
+ lines.push("TOP KEYWORDS (your scores, your research):");
+ if(top.length)top.forEach((k,i)=>lines.push(`${i+1}. ${k.name} — score ${kwScore(k)}/100`));
+ else lines.push("None added yet — add 10 phrases from store search suggestions and user words.");
+ lines.push("");
+ lines.push("COMPETITORS YOU RESEARCHED:");
+ if(competitors.length)competitors.forEach(c=>lines.push(`- ${c.name}: gap "${c.gap||"—"}" → your difference "${c.idea||"—"}"`));
+ else lines.push("None recorded yet — study 3 public listings yourself; note gaps, never copy.");
+ lines.push("");
+ lines.push("WEEK 1 — FOUNDATIONS");
+ lines.push("Day 1–2: Finalise title + subtitle/short description within limits. One keyword, one benefit.");
+ lines.push("Day 3: Rewrite first two description lines for "+aud+".");
+ lines.push("Day 4: Icon check at small size on a real phone.");
+ lines.push("Day 5–7: Screenshots 1–3, each one benefit, short caption, your own screens.");
+ lines.push("");
+ lines.push("WEEK 2 — KEYWORDS & LOCALISATION");
+ lines.push("Day 8–10: Place top keywords naturally: title, subtitle, screenshot captions, description.");
+ lines.push("Day 11–12: Localise listing for "+country+" with a fluent speaker's check.");
+ lines.push("Day 13–14: Read every review; reply calmly; list repeated complaints as fixes.");
+ lines.push("");
+ lines.push("WEEK 3 — TRUST & CONVERSION");
+ lines.push("Day 15–17: Close audit gaps"+(audit.missing.length?": "+audit.missing.slice(0,4).join("; "):" — audit complete, do a final console check")+".");
+ lines.push("Day 18–20: Improve weakest screenshot; test one change at a time where the store allows.");
+ lines.push("Day 21: Check privacy policy, support email and age rating accuracy.");
+ lines.push("");
+ lines.push("WEEK 4 — LEARN & ITERATE");
+ lines.push("Day 22–25: Compare your own store-console numbers before/after each change. One change at a time.");
+ lines.push("Day 26–28: Refresh keyword list from real search terms in your console, if provided.");
+ lines.push("Day 29: Update screenshots if the app changed. Day 30: Write lessons; plan next month.");
+ lines.push("");
+ lines.push("HONEST RULES: No bought installs, reviews or rankings. No rival brand keywords. No unprovable claims. Confirm current store rules in App Store Connect / Play Console.");
+ $("planOut").textContent=lines.join("\n");
+ saveAll(false);
+}
+function copyPlan(){
+ const t=$("planOut").textContent;
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert("Plan copied."));
+ else alert("Select the plan text and copy it manually.");
+}
+function downloadPlan(){
+ const blob=new Blob([$("planOut").textContent],{type:"text/plain"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mindful-aso-plan.txt";a.click();URL.revokeObjectURL(a.href);
+}
+const FIELDS=["appName","store","category","country","audience","benefit","title","subtitle","shortDesc","fullDesc","appleKw"];
+function saveAll(show){
+ const data={fields:{},keywords,competitors,checks:AUDIT.map((_,i)=>$("chk"+i)?$("chk"+i).checked:false)};
+ FIELDS.forEach(id=>data.fields[id]=$(id).value);
+ try{localStorage.setItem("mindful-aso-planner",JSON.stringify(data));if(show)$("saveMsg").textContent="Saved in this browser.";}catch(e){if(show)$("saveMsg").textContent="Saving is blocked in this browser.";}
+}
+function loadAll(){
+ try{
+  const data=JSON.parse(localStorage.getItem("mindful-aso-planner")||"null");if(!data)return;
+  FIELDS.forEach(id=>{if(data.fields&&data.fields[id]!=null)$(id).value=data.fields[id]});
+  keywords=data.keywords||[];competitors=data.competitors||[];
+  renderKeywords();renderCompetitors();
+  (data.checks||[]).forEach((v,i)=>{if($("chk"+i))$("chk"+i).checked=!!v});
+ }catch(e){}
+}
+function clearAll(){
+ if(!confirm("Clear all entries saved in this browser?"))return;
+ localStorage.removeItem("mindful-aso-planner");location.reload();
+}
+FIELDS.forEach(id=>$(id).addEventListener("input",()=>{counters();saveAll(false)}));
+renderAudit();loadAll();counters();auditScore();
+</script>
+</body>
+</html>
